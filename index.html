@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
 <title>Mission CM2 — Cap sur la 6e</title>
-<meta name="application-version" content="71">
+<meta name="application-version" content="72">
 <style>
 :root{--bg:#0b1020;--panel:#151d32;--panel2:#1d2943;--text:#f7f8ff;--muted:#aab5cc;--line:#2c3956;--accent:#8b7cff;--green:#42d6a4;--yellow:#ffd166;--red:#ff7b89}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#20274c 0,#0b1020 42%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -149,7 +149,7 @@ select{background:#0d1527;color:var(--text);border:1px solid #435170;padding:9px
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Ton aventure pour réussir l'entrée en 6e • Version 71</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Ton aventure pour réussir l'entrée en 6e • Version 72</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button class="btn secondary" onclick="showParent()">👨‍👩‍👧 Parent</button></div>
 </header>
 <section class="hero">
@@ -1081,6 +1081,27 @@ function renameLearnerProfile(){
  save();showParent();
 }
 
+function deleteLearnerProfile(){
+ const profile=learnerProfiles.find(x=>x.id===activeLearnerId);
+ if(!profile)return;
+ if(learnerProfiles.length<=1){alert("Impossible de supprimer le dernier profil. L'application doit conserver au moins un enfant.");return;}
+ const expected=String(profile.name||"Enfant");
+ const typed=prompt("Pour supprimer définitivement le profil de "+expected+", saisis exactement son prénom :");
+ if(typed===null)return;
+ if(typed.trim().toLocaleLowerCase("fr")!==expected.trim().toLocaleLowerCase("fr")){
+  alert("Le prénom ne correspond pas. Aucune donnée n'a été supprimée.");return;
+ }
+ // Enregistrer les dernières données avant de retirer le profil.
+ save();
+ learnerProfiles=learnerProfiles.filter(x=>x.id!==activeLearnerId);
+ const next=learnerProfiles[0];
+ activeLearnerId=next.id;
+ state=cloneLearnerData(next.data);
+ activeSubject=courses[0].id;currentLesson=null;answers={};shownHints={};
+ save();renderMain();updateDaily();showParent();
+ alert("Le profil de "+expected+" a été supprimé de cet appareil.");
+}
+
 
 function showFamilyComparison(){
  currentLesson=null;
@@ -1520,7 +1541,7 @@ function showParent(){
   <div class="parentMetric"><span class="tiny">Progression totale</span><strong>${pct}%</strong><span class="tiny">${state.completed.length} missions sur ${total}</span></div>
   <div class="parentMetric"><span class="tiny">Points gagnés</span><strong>⭐ ${state.xp}</strong><span class="tiny">30 XP par mission validée</span></div>
  </div>
- <div class="parentPanel"><h3>👨‍👩‍👧‍👦 Profils des enfants</h3><p class="miniNote">Chaque enfant dispose de sa propre progression, de ses devoirs, de son planning, de ses évaluations et de son carnet de travaux. Les données restent enregistrées sur cet appareil.</p><div class="weeklyForm"><div class="wide"><label for="learnerProfileSelect">Enfant actif</label><select id="learnerProfileSelect">${learnerProfiles.map(x=>`<option value="${escapeHTML(x.id)}" ${x.id===activeLearnerId?"selected":""}>${escapeHTML(x.name||"Enfant")}</option>`).join("")}</select></div><div><button class="btn" onclick="switchLearnerProfile()">Changer de profil</button></div><div><label for="newLearnerName">Prénom du nouvel enfant</label><input id="newLearnerName" maxlength="40" placeholder="Prénom"></div><div><button class="smallBtn" onclick="addLearnerProfile()">Ajouter un enfant</button></div><div class="wide"><label for="renameLearnerName">Renommer le profil actif</label><input id="renameLearnerName" maxlength="40" value="${escapeHTML(state.familyProfile?.learnerName||"")}"></div><div class="wide"><button class="smallBtn" onclick="renameLearnerProfile()">Enregistrer le prénom</button></div></div><p class="tiny">Maximum : 8 profils sur cet appareil. Pense à exporter régulièrement les sauvegardes de chaque enfant.</p></div>
+ <div class="parentPanel"><h3>👨‍👩‍👧‍👦 Profils des enfants</h3><p class="miniNote">Chaque enfant dispose de sa propre progression, de ses devoirs, de son planning, de ses évaluations et de son carnet de travaux. Les données restent enregistrées sur cet appareil.</p><div class="weeklyForm"><div class="wide"><label for="learnerProfileSelect">Enfant actif</label><select id="learnerProfileSelect">${learnerProfiles.map(x=>`<option value="${escapeHTML(x.id)}" ${x.id===activeLearnerId?"selected":""}>${escapeHTML(x.name||"Enfant")}</option>`).join("")}</select></div><div><button class="btn" onclick="switchLearnerProfile()">Changer de profil</button></div><div><label for="newLearnerName">Prénom du nouvel enfant</label><input id="newLearnerName" maxlength="40" placeholder="Prénom"></div><div><button class="smallBtn" onclick="addLearnerProfile()">Ajouter un enfant</button></div><div class="wide"><label for="renameLearnerName">Renommer le profil actif</label><input id="renameLearnerName" maxlength="40" value="${escapeHTML(state.familyProfile?.learnerName||"")}"></div><div class="wide"><button class="smallBtn" onclick="renameLearnerProfile()">Enregistrer le prénom</button></div><div class="wide"><button class="smallBtn" style="background:#5b2635;border-color:#9b4357;color:#fff" onclick="deleteLearnerProfile()">Supprimer le profil actif</button></div></div><p class="tiny">Maximum : 8 profils sur cet appareil. La suppression efface définitivement les données locales de cet enfant. Exporte une sauvegarde avant toute suppression.</p></div>
 <div class="parentPanel"><h3>🧭 Parcours pédagogique personnalisé</h3><p class="miniNote">Propositions selon le niveau renseigné, les matières prioritaires et les leçons déjà validées.</p><button class="btn" onclick="showPersonalLearningPath()">Voir le parcours de cet enfant</button></div>
  <div class="parentPanel"><h3>🎓 Profil scolaire de l’enfant actif</h3><p class="miniNote">Renseigne son niveau, les matières à privilégier et ses objectifs personnels.</p><button class="btn" onclick="showLearnerSchoolProfile()">Personnaliser le profil scolaire</button></div>
 <div class="parentPanel"><h3>📊 Vue d’ensemble de la famille</h3><p class="miniNote">Compare les repères de progression des profils enregistrés. Chaque enfant conserve ses données privées dans son propre espace ; cette vue rassemble uniquement quelques indicateurs de suivi.</p><button class="btn" onclick="showFamilyComparison()">Ouvrir le bilan familial</button></div>
