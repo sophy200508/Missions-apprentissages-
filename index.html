@@ -503,7 +503,7 @@ try{
  }
 }catch(e){learnerProfiles=[];activeLearnerId="";}
 if(!learnerProfiles.length){
- const firstName=state.familyProfile?.learnerName||"Enfant 1";
+ const firstName=state.familyProfile?.learnerName||"Mon enfant";
  activeLearnerId="child-"+Date.now();
  learnerProfiles=[{id:activeLearnerId,name:String(firstName).slice(0,40),data:cloneLearnerData(state)}];
 } 
