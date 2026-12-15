@@ -1,17 +1,18 @@
 # État du projet — Mission École (15 décembre 2026)
 
-## Fait (V142, branche `claude/elegant-turing-x73y2s`, commits locaux non poussés)
+## Fait (V142, fusionnée dans `main` et publiée le 15 décembre 2026)
 - Plantage au chargement corrigé (`cpOfficialLessonMap` utilisé avant sa déclaration) : « Ouvrir son espace », défis et ateliers refonctionnent.
 - Leçons CE2 et CM1 réparées (variables inexistantes dans le gabarit).
 - CM2 : emplacements vides fr:19 et math:22 neutralisés sans décaler les numéros (162 leçons réelles).
 - 9 identifiants de leçons en double rendus uniques (CP `…-2`, CM1 `cm1-51b` à `cm1-56b`).
 - Dossier annuel imprimable, réinitialisation (niveau conservé), suppression du dernier enfant corrigés.
 - Version harmonisée en V142 (`APP_VERSION`).
-- Tests Playwright (Chromium) : 0 échec sur les 9 niveaux.
+- Tests Playwright (Chromium) : 0 échec sur les 9 niveaux, en local puis sur le site publié.
+- Site publié vérifié : pied de page V142, fichier identique à celui testé, plantage d'origine disparu.
 
 ## Non fait
-- **Rien n'est publié** : envoi sur GitHub refusé (403, pas d'accès en écriture), pas de demande de fusion. `main` reste en V141.
-- Non testé : site publié, Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
+- Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
+- Exploration systématique des écrans (`crawl.js`) non relancée sur le site publié (fichier identique au local).
 - Zip V141 et passation jamais reçus (travail fait sur le `index.html` du dépôt).
 
 ## Décisions prises
@@ -33,8 +34,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-1. Reconnecter GitHub (https://claude.ai/connect-github) puis pousser la branche et ouvrir la demande de fusion ;
-   **ou** déposer à la main le `index.html` V142 sur `main`.
-2. Attendre 1 à 2 minutes, recharger le site en forçant le cache : le pied de page doit afficher « Mission École V142 ».
-3. Vérifier sur l'appareil de la famille : écran des enfants, « Ouvrir son espace », une dictée.
-Retour arrière : remettre le `index.html` du commit `6adad20`.
+1. Sur l'appareil de la famille, recharger le site en forçant le cache (iPhone : fermer l'onglet puis le rouvrir).
+2. Vérifier : pied de page « Mission École V142 », « Ouvrir son espace » pour chaque enfant, une dictée.
+3. En cas de souci : capture d'écran + message d'erreur affiché en bas de l'écran.
+Retour arrière : remettre le `index.html` du commit `6adad20` (les données des enfants ne sont pas touchées).
