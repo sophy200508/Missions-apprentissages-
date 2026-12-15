@@ -1,5 +1,20 @@
 # Journal des modifications — Mission École
 
+## V145 — récupération du code parent oublié (15 décembre 2026)
+
+### Ajouté
+
+- **Mot de secours** : à la création du code parent, le parent choisit aussi un mot de secours (au moins 4 lettres ou chiffres ; majuscules, accents et espaces ne comptent pas).
+- Bouton **« Code oublié ? »** sur l'écran du code : le mot de secours permet de choisir un nouveau code.
+- Un code créé en V144 n'a pas de mot de secours : une fois la correction ouverte, un avertissement et le bouton « Ajouter un mot de secours » s'affichent. Le mot peut ensuite être changé.
+- Le mot est gardé brouillé dans une clé à part (`missionEcoleCodeParentSecours`), hors des données des enfants.
+- **Limite** : code et mot de secours oubliés tous les deux, ou code V144 oublié avant d'avoir ajouté un mot → il faut effacer la clé `missionEcoleCodeParent` à la main.
+
+### Vérifié
+
+- `tests/dictation.test.js` : 94/94 PASS dans Chromium. Profils, parent, colonne, parcours aléatoires CM2 : 0 échec.
+- **Non vérifié** : saisie sur tablette et iPhone/iPad.
+
 ## V144 — correction sous code parent, dictées plus longues (15 décembre 2026)
 
 Demandé après l'essai sur tablette (la voix fonctionne bien).
