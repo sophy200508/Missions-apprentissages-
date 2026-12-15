@@ -2,11 +2,9 @@
 
 ## Fait (V142, fusionnée dans `main` et publiée le 15 décembre 2026)
 - Plantage au chargement corrigé (`cpOfficialLessonMap` utilisé avant sa déclaration) : « Ouvrir son espace », défis et ateliers refonctionnent.
-- Leçons CE2 et CM1 réparées (variables inexistantes dans le gabarit).
-- CM2 : emplacements vides fr:19 et math:22 neutralisés sans décaler les numéros (162 leçons réelles).
+- Leçons CE2 et CM1 réparées ; CM2 : emplacements vides fr:19 et math:22 neutralisés sans décaler les numéros (162 leçons réelles).
 - 9 identifiants de leçons en double rendus uniques (CP `…-2`, CM1 `cm1-51b` à `cm1-56b`).
 - Dossier annuel imprimable, réinitialisation (niveau conservé), suppression du dernier enfant corrigés.
-- Version harmonisée en V142 (`APP_VERSION`).
 - Tests Playwright (Chromium) : 0 échec sur les 9 niveaux, en local puis sur le site publié.
 - Site publié vérifié (V142) et confirmé par la famille sur tablette Samsung : tout fonctionne.
 
@@ -31,8 +29,7 @@
 
 ## Fichiers importants
 - `index.html` : toute l'application.
-- `CHANGELOG.md` : détail des correctifs.
-- `docs/DIAGNOSTIC_V142.md` : diagnostic, problèmes restants, déploiement.
+- `CHANGELOG.md` : détail des changements ; `docs/DIAGNOSTIC_V142.md` : diagnostic, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
