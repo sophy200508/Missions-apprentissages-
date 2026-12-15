@@ -8,9 +8,9 @@
 - Tests Playwright (Chromium) : 0 échec sur les 9 niveaux, en local puis sur le site publié.
 - Site publié vérifié (V142) et confirmé par la famille sur tablette Samsung : tout fonctionne.
 
-## En attente de fusion (V143, branche `claude/elegant-turing-x73y2s`)
-- Atelier Dictées : lecture à voix haute, lente par défaut, passage par passage (dit deux fois, ponctuation annoncée).
-- Testé dans Chromium avec une voix simulée (47/47) ; voix réelle non vérifiée.
+## V143 publiée, V144 en attente de fusion (branche `claude/elegant-turing-x73y2s`)
+- V143 : dictée lue à voix haute, lente, passage par passage ; voix validée par la famille sur tablette Samsung.
+- V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots. Chromium 84/84, non vérifié sur tablette.
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
@@ -34,7 +34,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-1. Fusionner la demande V143 sur GitHub, puis recharger le site sur la tablette (pied de page « V143 »).
-2. Ateliers → Dictées : essayer « Écouter tout le texte » puis « Commencer la dictée » ; juger la voix et la vitesse.
+1. Fusionner la demande V144 sur GitHub, puis recharger le site sur la tablette (pied de page « V144 »).
+2. Ateliers → Dictées → « Afficher le texte modèle » : créer le code parent tout de suite (avant l'enfant).
 3. En cas de souci : capture d'écran + message affiché sous les boutons.
-Retour arrière : `index.html` du commit `e77189a` (V142) ; les données des enfants ne sont pas touchées.
+Retour arrière : `index.html` du commit de la V143 sur `main` ; les données des enfants ne sont pas touchées.

@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 143</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 144</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -215,11 +215,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V143 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V144 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="143";
+const APP_VERSION="144";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -3403,9 +3403,12 @@ function resetProgress(){
 
 
 const dictationBank=[
- {title:"Le jardin après la pluie",level:"Facile",text:"Après la pluie, le jardin brille sous les premiers rayons du soleil. Les feuilles vertes gardent quelques gouttes d'eau. Un merle cherche des vers près du vieux pommier.",focus:"Accords dans le groupe nominal, pluriel des noms et ponctuation."},
- {title:"Une journée au musée",level:"Intermédiaire",text:"Mercredi matin, notre classe a visité un musée passionnant. La guide nous a présenté des objets anciens et de magnifiques tableaux. Nous avons observé chaque détail avant de prendre des notes.",focus:"Accords, passé composé et homophones."},
- {title:"Le voyage inattendu",level:"Défi",text:"Lorsque le train entra dans la petite gare, Élise aperçut un sac oublié sur le quai. Elle prévint aussitôt le contrôleur, qui rechercha son propriétaire avant le départ du prochain train.",focus:"Imparfait, passé simple en lecture, accords et ponctuation."}
+ // V144 — textes allongés (les trois premiers prolongent les anciens : même début, même numéro) et deux dictées ajoutées.
+ {title:"Le jardin après la pluie",level:"Facile",text:"Après la pluie, le jardin brille sous les premiers rayons du soleil. Les feuilles vertes gardent quelques gouttes d'eau. Un merle cherche des vers près du vieux pommier. Les escargots sortent lentement de leur cachette et traversent l'allée mouillée. Dans le potager, les salades redressent leurs larges feuilles. Mon petit frère enfile ses bottes jaunes, puis il saute joyeusement dans les flaques. Une douce odeur de terre humide monte du sol.",focus:"Accords dans le groupe nominal, pluriel des noms, présent et ponctuation."},
+ {title:"Une journée au musée",level:"Intermédiaire",text:"Mercredi matin, notre classe a visité un musée passionnant. La guide nous a présenté des objets anciens et de magnifiques tableaux. Nous avons observé chaque détail avant de prendre des notes. Dans la dernière salle, des statues immenses semblaient nous regarder. Mes camarades ont posé de nombreuses questions, et la guide leur a répondu avec patience. À midi, nous avons mangé nos sandwichs dans le parc. Le soir, j'ai raconté cette belle sortie à mes parents, qui m'ont écouté attentivement.",focus:"Accords, passé composé et homophones."},
+ {title:"Le voyage inattendu",level:"Défi",text:"Lorsque le train entra dans la petite gare, Élise aperçut un sac oublié sur le quai. Elle prévint aussitôt le contrôleur, qui rechercha son propriétaire avant le départ du prochain train. Les voyageurs pressés passaient sans rien remarquer. Soudain, une vieille dame accourut, essoufflée et inquiète. Elle avait posé ses affaires pour acheter un billet, puis elle les avait oubliées. Quand elle reconnut son sac, son visage s'éclaira. Elle remercia chaleureusement la jeune fille et lui offrit quelques bonbons à la menthe. Élise remonta dans son wagon, fière d'avoir rendu service.",focus:"Imparfait, passé simple, accords et ponctuation."},
+ {title:"La tempête sur la côte",level:"Intermédiaire",text:"Depuis hier soir, un vent violent souffle sur la côte. Les vagues énormes se brisent contre les rochers noirs et projettent de l'écume jusqu'au phare. Les pêcheurs ont attaché solidement leurs bateaux dans le port. Derrière les vitres, les habitants regardent le ciel gris avec inquiétude. Les mouettes, courageuses, luttent contre les rafales. Demain, quand la mer sera calmée, les enfants iront ramasser les coquillages et les algues sur la plage.",focus:"Présent, futur, accord sujet-verbe et accords de l'adjectif."},
+ {title:"Les explorateurs de la forêt",level:"Défi",text:"Chaque automne, mes cousins et moi partons explorer la grande forêt derrière la ferme de nos grands-parents. Nous marchons longtemps sur des sentiers étroits, couverts de feuilles rousses et dorées. Parfois, un écureuil traverse le chemin et disparaît dans les branches. L'année dernière, nous avions découvert une vieille cabane abandonnée, dont le toit était recouvert de mousse. Nous y avons installé un banc, une table et une petite lanterne. Désormais, c'est notre refuge secret, et personne ne connaît son emplacement.",focus:"Temps du passé, accords dans le groupe nominal, mots invariables."}
 ];
 const writingPrompts=[
  {title:"Raconter une aventure",prompt:"Tu découvres une porte mystérieuse dans un endroit que tu connais. Raconte ce qui se passe ensuite.",checks:["J'ai un début qui présente le lieu et les personnages","Les événements sont racontés dans un ordre logique","J'utilise des paragraphes et des connecteurs","Mes verbes sont conjugués correctement","J'ai relu l'orthographe et la ponctuation"]},
@@ -3460,10 +3463,10 @@ function showWorkshop(type){
  const titles={dictation:"✍️ Atelier dictées",writing:"📝 Atelier rédaction ; réviser et améliorer un texte",tests:"🎓 Bilans trimestriels",review:"🧠 Révisions ciblées",week:"📅 Planning de travail"};
  let content="";
  if(type==="dictation"){
-  dictationStopAudio();dictationAudio.index=-1;
-  content=`<p>Choisis une dictée. Écoute-la, puis écris-la dans ton cahier ou dans la zone ci-dessous. Le texte modèle reste caché jusqu'à ce que tu demandes la correction.</p>
-  <div class="workArea"><label>Choisir une dictée </label><select id="dictSelect" onchange="dictationChanged()">${dictationBank.map((d,i)=>`<option value="${i}">${d.title} — ${d.level}</option>`).join("")}</select><h3 id="dictTitle">${dictationBank[0].title}</h3><p class="miniNote">Objectif : ${dictationBank[0].focus}</p>${dictationAudioPanelHTML()}<textarea id="dictInput" placeholder="Écris ta dictée ici…"></textarea><div class="actions"><button class="btn" onclick="revealDictation()">Afficher le texte modèle</button><button class="btn secondary" onclick="saveDictation()">Enregistrer mon travail</button><button class="btn secondary" onclick="analyzeDictation()">Analyser mes erreurs</button></div><div id="dictModel" class="callout" style="display:none"></div><div id="dictAnalysis"></div><div class="miniNote" id="dictSaved"></div></div>
-  <div class="callout"><strong>Comment te corriger :</strong> compare mot à mot avec le modèle. Souligne les erreurs, recopie les mots correctement et explique la règle pour chaque erreur. L'application ne prétend pas corriger automatiquement l'orthographe de ton texte.</div>`;
+  dictationStopAudio();dictationAudio.index=-1;dictationUnlocked=false;
+  content=`<p>Choisis une dictée. Écoute-la, puis écris-la dans ton cahier ou dans la zone ci-dessous. Quand tu as fini, appelle un parent : la correction s'ouvre avec le code parent.</p>
+  <div class="workArea"><label>Choisir une dictée </label><select id="dictSelect" onchange="dictationChanged()">${dictationBank.map((d,i)=>`<option value="${i}">${d.title} — ${d.level}</option>`).join("")}</select><h3 id="dictTitle">${dictationBank[0].title}</h3><p class="miniNote" id="dictFocus">Objectif : ${dictationBank[0].focus}</p>${dictationAudioPanelHTML()}<textarea id="dictInput" placeholder="Écris ta dictée ici…"></textarea><div class="actions"><button class="btn" onclick="saveDictation()">Enregistrer mon travail</button><button class="btn secondary" onclick="revealDictation()">🔒 Afficher le texte modèle</button><button class="btn secondary" onclick="analyzeDictation()">🔒 Analyser mes erreurs</button></div><div id="dictLock"></div><div id="dictModel" class="callout" style="display:none"></div><div id="dictAnalysis"></div><div class="miniNote" id="dictSaved"></div></div>
+  <div class="callout"><strong>Comment te corriger :</strong> une fois la correction ouverte par un parent, compare mot à mot avec le modèle. Souligne les erreurs, recopie les mots correctement et explique la règle pour chaque erreur. L'application ne prétend pas corriger automatiquement l'orthographe de ton texte.</div>`;
  }else if(type==="writing"){
   content=`<p>Écris un texte complet. Prends le temps de préparer tes idées, rédiger puis relire.</p><div class="workArea"><label>Choisir un sujet </label><select id="writeSelect" onchange="writingChanged()">${writingPrompts.map((d,i)=>`<option value="${i}">${d.title}</option>`).join("")}</select><h3 id="writeTitle">${writingPrompts[0].title}</h3><div class="callout" id="writePrompt">${writingPrompts[0].prompt}</div><textarea id="writeInput" oninput="updateWordCount()" placeholder="Commence ton texte ici…">${escapeHTML(state.writing[0]||"")}</textarea><p class="miniNote"><span id="wordCount">0</span> mot(s) • Conseil : vise 100 à 180 mots pour un texte développé.</p><h3>Ma checklist de relecture</h3><div id="writeChecks">${writingPrompts[0].checks.map((c,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox"> ${c}</label>`).join("")}</div><div class="actions"><button class="btn" onclick="saveWriting()">Enregistrer mon texte</button></div><div class="miniNote" id="writeSaved"></div><div id="writeReviewHost">${writingReviewHTML(0)}</div></div>`;
  }else if(type==="tests"){
@@ -3486,11 +3489,57 @@ function showWorkshop(type){
 function dictationChanged(){
  const i=Number($("dictSelect").value),d=dictationBank[i];
  dictationStopAudio();dictationAudio.index=-1;dictationSetStatus("Choisis une étape pour commencer.");
+ dictationUnlocked=false;if($("dictLock"))$("dictLock").innerHTML="";if($("dictFocus"))$("dictFocus").textContent="Objectif : "+d.focus;
  $("dictTitle").textContent=d.title;$("dictModel").style.display="none";$("dictModel").textContent="";
  $("dictInput").value=state.dictations[i]||"";$("dictSaved").textContent="";
- $("dictAnalysis").innerHTML=state.dictationReports[i]?.html||"";
+ // V144 — une analyse enregistrée contient les mots corrigés : elle reste masquée tant que le code parent n'est pas saisi.
+ $("dictAnalysis").innerHTML=state.dictationReports[i]?.html?'<p class="miniNote">Une analyse est enregistrée pour cette dictée. Elle s\'affiche avec le code parent (bouton « Analyser mes erreurs »).</p>':"";
+}
+// V144 — code parent : la correction (texte modèle et analyse) ne s'ouvre qu'avec un code choisi par le parent.
+// Le code est commun à toute la famille, gardé sur cet appareil sous forme brouillée, hors des données des enfants.
+const PARENT_CODE_KEY="missionEcoleCodeParent";
+let dictationUnlocked=false;
+function parentCodeScramble(code){let h=5381;const t="mission-ecole:"+String(code);for(let k=0;k<t.length;k++)h=((h*33)^t.charCodeAt(k))>>>0;return "c1:"+h.toString(36);}
+function parentCodeStored(){try{return localStorage.getItem(PARENT_CODE_KEY)||"";}catch(e){return "";}}
+function parentCodeValid(code){return /^\d{4,8}$/.test(String(code));}
+function dictationLockMessage(text){const el=$("dictLockMsg");if(el)el.textContent=text;}
+function dictationShowLock(pending,changing){
+ const box=$("dictLock");if(!box)return;
+ const field=(id,label)=>`<label for="${id}">${label} </label><input id="${id}" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:9em">`;
+ if(!parentCodeStored()||changing){
+  box.innerHTML=`<div class="callout"><strong>🔒 ${changing?"Changer le code parent":"Créer le code parent"}</strong><p class="miniNote">${changing?"Choisis le nouveau code.":"Réservé au parent : aucun code n'existe encore sur cet appareil."} 4 à 8 chiffres. Il sera demandé pour afficher la correction des dictées.</p>${field("dictCodeNew","Nouveau code")} ${field("dictCodeNew2","Encore une fois")}<div class="actions"><button class="btn" type="button" onclick="dictationCreateCode('${pending}')">Enregistrer le code</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
+  $("dictCodeNew").focus();return;
+ }
+ box.innerHTML=`<div class="callout"><strong>🔒 Correction réservée au parent</strong><p class="miniNote">Saisis le code parent pour afficher la correction.</p>${field("dictCodeInput","Code parent")}<div class="actions"><button class="btn" type="button" onclick="dictationCheckCode('${pending}')">Valider</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
+ $("dictCodeInput").addEventListener("keydown",event=>{if(event.key==="Enter")dictationCheckCode(pending);});
+ $("dictCodeInput").focus();
+}
+function dictationOpenCorrection(pending){
+ dictationUnlocked=true;
+ $("dictLock").innerHTML=`<div class="miniNote">🔓 Correction ouverte pour cette dictée. <button class="smallBtn" type="button" onclick="dictationRelock()">Reverrouiller</button> <button class="smallBtn" type="button" onclick="dictationShowLock('',true)">Changer le code parent</button></div>`;
+ if(pending==="model")revealDictation();
+ if(pending==="analysis")analyzeDictation();
+}
+function dictationCreateCode(pending){
+ const a=$("dictCodeNew").value.trim(),b=$("dictCodeNew2").value.trim();
+ if(!parentCodeValid(a)){dictationLockMessage("Le code doit contenir 4 à 8 chiffres.");return;}
+ if(a!==b){dictationLockMessage("Les deux saisies sont différentes. Recommence.");return;}
+ if(parentCodeStored()&&!dictationUnlocked){dictationLockMessage("Saisis d'abord le code actuel.");return;}
+ try{localStorage.setItem(PARENT_CODE_KEY,parentCodeScramble(a));}catch(e){dictationLockMessage("Impossible d'enregistrer le code sur cet appareil.");return;}
+ dictationOpenCorrection(pending);
+}
+function dictationCheckCode(pending){
+ const typed=$("dictCodeInput").value.trim();
+ if(parentCodeScramble(typed)!==parentCodeStored()){$("dictCodeInput").value="";dictationLockMessage("Code incorrect.");return;}
+ dictationOpenCorrection(pending);
+}
+function dictationRelock(){
+ dictationUnlocked=false;$("dictLock").innerHTML="";
+ $("dictModel").style.display="none";$("dictModel").textContent="";
+ $("dictAnalysis").innerHTML="";
 }
 function revealDictation(){
+ if(!dictationUnlocked){dictationShowLock("model");return;}
  const i=Number($("dictSelect").value),d=dictationBank[i];
  $("dictModel").style.display="block";$("dictModel").innerHTML="<strong>Texte modèle :</strong><p>"+d.text+"</p><span class='miniNote'>Point d'attention : "+d.focus+"</span>";
 }
@@ -3514,7 +3563,7 @@ function dictationAudioPanelHTML(){
 }
 function dictationSetStatus(text){const el=$("dictSpeakStatus");if(el)el.textContent=text;}
 function dictationCurrentText(){const d=dictationBank[Number($("dictSelect")?.value||0)];return d?String(d.text):"";}
-// Découpe le texte en passages courts : à chaque signe de ponctuation, puis en deux si le passage dépasse 8 mots.
+// Découpe le texte en passages courts : à chaque signe de ponctuation, puis en morceaux égaux si le passage dépasse 8 mots.
 function dictationSegments(text){
  const parts=String(text).match(/[^,;:.!?…]+[,;:.!?…]*/g)||[];
  const out=[];
@@ -3522,8 +3571,8 @@ function dictationSegments(text){
   const m=part.trim().match(/^(.*?)([,;:.!?…]*)$/);
   const words=(m?m[1]:part).trim().split(/\s+/).filter(Boolean),punct=m?m[2]:"";
   if(!words.length)return;
-  if(words.length>8){const half=Math.ceil(words.length/2);out.push({words:words.slice(0,half).join(" "),punct:""});out.push({words:words.slice(half).join(" "),punct});}
-  else out.push({words:words.join(" "),punct});
+  const pieces=Math.ceil(words.length/8),size=Math.ceil(words.length/pieces);
+  for(let k=0;k<pieces;k++)out.push({words:words.slice(k*size,(k+1)*size).join(" "),punct:k===pieces-1?punct:""});
  });
  return out;
 }
@@ -3595,6 +3644,7 @@ function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 function analyzeDictation(){
+ if(!dictationUnlocked){state.dictations[Number($("dictSelect").value)]=$("dictInput").value;save();dictationShowLock("analysis");return;}
  const i=Number($("dictSelect").value),model=dictationBank[i].text,typed=$("dictInput").value.trim();
  if(!typed){$("dictAnalysis").innerHTML='<p style="color:var(--yellow)">Écris d’abord la dictée avant de lancer l’analyse.</p>';return;}
  const words=s=>s.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)||[];
