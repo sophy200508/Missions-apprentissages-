@@ -1,4 +1,4 @@
-// Atelier dictées : lecture à voix haute (V143). La voix du navigateur est simulée : on enregistre ce qui serait dit.
+// Atelier dictées : lecture à voix haute (V143), code parent sur la correction et dictées longues (V144). La voix du navigateur est simulée : on enregistre ce qui serait dit.
 // Ce test vérifie la logique (passages, répétition, ponctuation, vitesse, texte caché), pas la qualité réelle de la voix.
 const {chromium,open,alertBox,createChild}=require('./lib.js');
 const stub=()=>{
@@ -25,6 +25,8 @@ const stub=()=>{
  check('vitesse lente par défaut',await p.inputValue('#dictSpeed')==='0.7');
  check('texte modèle caché au départ',!(await p.locator('#dictModel').isVisible()));
  const bank=await p.evaluate(()=>dictationBank.map(d=>d.text));
+ const counts=bank.map(t=>t.split(/\s+/).length);
+ check('5 dictées, chacune de 70 mots au moins',bank.length===5&&counts.every(c=>c>=70),counts.join(','));
  for(let d=0;d<bank.length;d++){
   await p.selectOption('#dictSelect',String(d));
   const segs=await p.evaluate(()=>dictationSegments(dictationCurrentText()));
@@ -60,7 +62,42 @@ const stub=()=>{
  await p.selectOption('#dictSelect','0');check('changer de dictée repart du début',await p.evaluate(()=>dictationAudio.index)===-1);
  await p.fill('#dictInput','Après la pluie');await p.click('text=Enregistrer mon travail');
  check('enregistrement inchangé',await p.evaluate(()=>state.dictations[0])==='Après la pluie');
- await p.click('text=Afficher le texte modèle');check('texte modèle affiché à la demande',await p.locator('#dictModel').isVisible());
+ // code parent : la correction reste fermée sans code
+ const txt=async sel=>(await p.locator(sel).count())?await p.innerText(sel):'';
+ const hidden=async()=>!(await p.locator('#dictModel').isVisible())&&!/Analyse indicative/.test(await txt('#dictAnalysis'))&&!(await txt('#main')).includes('Un merle cherche');
+ await p.click('text=Afficher le texte modèle');
+ check('sans code : création du code demandée, texte caché',/Créer le code parent/.test(await txt('#dictLock'))&&await hidden());
+ await p.fill('#dictCodeNew','12');await p.fill('#dictCodeNew2','12');await p.click('text=Enregistrer le code');
+ check('code trop court refusé',/4 à 8 chiffres/.test(await txt('#dictLockMsg'))&&await hidden());
+ await p.fill('#dictCodeNew','2580');await p.fill('#dictCodeNew2','2581');await p.click('text=Enregistrer le code');
+ check('deux saisies différentes refusées',/différentes/.test(await txt('#dictLockMsg'))&&await hidden());
+ await p.fill('#dictCodeNew','2580');await p.fill('#dictCodeNew2','2580');await p.click('text=Enregistrer le code');
+ check('code créé : texte modèle affiché',await p.locator('#dictModel').isVisible()&&(await txt('#dictModel')).includes('Un merle cherche'));
+ const stored=await p.evaluate(()=>localStorage.getItem('missionEcoleCodeParent'));
+ check('code gardé brouillé, hors des données enfants',!!stored&&!stored.includes('2580')&&!(await p.evaluate(()=>localStorage.getItem('missionCM2Profiles'))).includes('2580'),stored);
+ await p.click('text=Reverrouiller');check('reverrouiller cache la correction',await hidden());
+ await p.click('text=Analyser mes erreurs');
+ check('analyse : code demandé, rien affiché',/Correction réservée au parent/.test(await txt('#dictLock'))&&await hidden());
+ await p.fill('#dictCodeInput','0000');await p.click('#dictLock >> text=Valider');
+ check('mauvais code refusé',/Code incorrect/.test(await txt('#dictLockMsg'))&&await hidden());
+ await p.fill('#dictCodeInput','2580');await p.press('#dictCodeInput','Enter');
+ check('bon code : analyse affichée',/Analyse indicative/.test(await txt('#dictAnalysis')));
+ await p.click('text=Afficher le texte modèle');check('déverrouillé : texte modèle sans redemander',await p.locator('#dictModel').isVisible());
+ await p.selectOption('#dictSelect','1');await p.selectOption('#dictSelect','0');
+ check('changer de dictée reverrouille (analyse enregistrée masquée)',await hidden()&&/code parent/.test(await txt('#dictAnalysis')));
+ await p.reload();await p.waitForTimeout(150);await p.evaluate(()=>runAppAction('showWorkshop','dictation'));
+ await p.click('text=Afficher le texte modèle');
+ check('après rechargement : code toujours demandé',/Correction réservée au parent/.test(await txt('#dictLock'))&&await hidden());
+ await p.fill('#dictCodeInput','2580');await p.click('#dictLock >> text=Valider');
+ await p.click('text=Changer le code parent');await p.fill('#dictCodeNew','13579');await p.fill('#dictCodeNew2','13579');await p.click('text=Enregistrer le code');
+ await p.click('text=Reverrouiller');await p.click('text=Afficher le texte modèle');
+ await p.fill('#dictCodeInput','2580');await p.click('#dictLock >> text=Valider');const oldRefused=/Code incorrect/.test(await txt('#dictLockMsg'));
+ await p.fill('#dictCodeInput','13579');await p.click('#dictLock >> text=Valider');
+ check('changement de code : ancien refusé, nouveau accepté',oldRefused&&await p.locator('#dictModel').isVisible());
+ // un autre enfant de la famille est soumis au même code
+ await createChild(p,'Autre','CM2');await p.evaluate(()=>runAppAction('showWorkshop','dictation'));
+ await p.click('text=Afficher le texte modèle');
+ check('autre enfant : même code demandé',/Correction réservée au parent/.test(await txt('#dictLock'))&&await hidden());
  // quitter l'atelier coupe la voix
  await p.selectOption('#dictSelect','1');await p.click('#dictNextBtn');await p.evaluate(()=>showFamilyHome());await p.waitForTimeout(2500);
  sp=await spoken(p);check('quitter l\'atelier arrête la lecture',sp.length<=1,JSON.stringify(sp));
@@ -72,7 +109,7 @@ const stub=()=>{
  await createChild(p,'Sans voix','CM2');await p.evaluate(()=>runAppAction('showWorkshop','dictation'));
  check('sans voix : message d\'indisponibilité',/indisponible/.test(await p.innerText('#dictAudioPanel')));
  check('sans voix : pas de bouton d\'écoute',!(await p.locator('#dictNextBtn').count()));
- await p.selectOption('#dictSelect','2');await p.click('text=Afficher le texte modèle');
+ await p.selectOption('#dictSelect','2');await p.click('text=Afficher le texte modèle');check('sans voix : code parent demandé aussi',/code parent/i.test(await p.innerText('#dictLock')));
  check('sans voix : aucune erreur',!p.errs.length&&!(await alertBox(p)),p.errs.join(';'));
  await p.context().close();
 

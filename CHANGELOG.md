@@ -1,5 +1,26 @@
 # Journal des modifications — Mission École
 
+## V144 — correction sous code parent, dictées plus longues (15 décembre 2026)
+
+Demandé après l'essai sur tablette (la voix fonctionne bien).
+
+### Modifié
+
+- **Correction réservée au parent** : « Afficher le texte modèle » et « Analyser mes erreurs » demandent maintenant un **code parent** (4 à 8 chiffres).
+  - Au premier usage, le parent crée le code. Il vaut pour tous les enfants de l'appareil.
+  - La correction se referme dès qu'on change de dictée ou qu'on quitte l'atelier ; bouton « Reverrouiller » ; « Changer le code parent » une fois la correction ouverte.
+  - Une analyse déjà enregistrée reste masquée tant que le code n'est pas saisi (elle contient les mots corrigés).
+  - Le code est gardé sur l'appareil sous forme brouillée, dans une clé à part (`missionEcoleCodeParent`), hors des données des enfants. C'est une barrière pour un enfant, pas une protection forte.
+  - **Code oublié** : pas de récupération prévue pour l'instant (il faut effacer la clé `missionEcoleCodeParent`).
+- **Dictées plus longues** : les trois dictées passent d'environ 30 mots à 75–95 mots (même début qu'avant, texte prolongé), et deux dictées sont ajoutées (« La tempête sur la côte », « Les explorateurs de la forêt »). 5 dictées de 75 à 95 mots.
+- L'objectif affiché suit maintenant la dictée choisie (il restait celui de la première).
+- Lecture à voix haute : un long passage est coupé en morceaux égaux de 8 mots au plus.
+
+### Vérifié
+
+- `tests/dictation.test.js` : 84/84 PASS dans Chromium (voix simulée). Tests profils, parent, colonne, leçons des 9 niveaux et parcours aléatoires : 0 échec.
+- **Non vérifié** : saisie du code sur tablette et iPhone/iPad.
+
 ## V143 — dictée lue à voix haute (15 décembre 2026)
 
 Nouvelle fonctionnalité demandée : un enfant peut faire sa dictée seul.
