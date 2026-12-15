@@ -8,15 +8,18 @@
 - Dossier annuel imprimable, réinitialisation (niveau conservé), suppression du dernier enfant corrigés.
 - Version harmonisée en V142 (`APP_VERSION`).
 - Tests Playwright (Chromium) : 0 échec sur les 9 niveaux, en local puis sur le site publié.
-- Site publié vérifié : pied de page V142, fichier identique à celui testé, plantage d'origine disparu.
+- Site publié vérifié (V142) et confirmé par la famille sur tablette Samsung : tout fonctionne.
+
+## En attente de fusion (V143, branche `claude/elegant-turing-x73y2s`)
+- Atelier Dictées : lecture à voix haute, lente par défaut, passage par passage (dit deux fois, ponctuation annoncée).
+- Testé dans Chromium avec une voix simulée (47/47) ; voix réelle non vérifiée.
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
-- Exploration systématique des écrans (`crawl.js`) non relancée sur le site publié (fichier identique au local).
 - Zip V141 et passation jamais reçus (travail fait sur le `index.html` du dépôt).
 
 ## Décisions prises
-- Aucune nouvelle fonctionnalité, correctifs minimaux uniquement.
+- V142 : correctifs uniquement. V143 : une seule nouveauté, demandée (dictée lue à voix haute).
 - Clés et format du stockage inchangés ; aucun effacement automatique.
 - Numéros de leçons CM2 conservés (ils servent d'identifiants de progression).
 - Sauvegarde illisible : copie conservée dans `…_illisible` avant remplacement.
@@ -31,10 +34,10 @@
 - `CHANGELOG.md` : détail des correctifs.
 - `docs/DIAGNOSTIC_V142.md` : diagnostic, problèmes restants, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
-- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `crawl`, `matrice`).
+- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-1. Sur l'appareil de la famille, recharger le site en forçant le cache (iPhone : fermer l'onglet puis le rouvrir).
-2. Vérifier : pied de page « Mission École V142 », « Ouvrir son espace » pour chaque enfant, une dictée.
-3. En cas de souci : capture d'écran + message d'erreur affiché en bas de l'écran.
-Retour arrière : remettre le `index.html` du commit `6adad20` (les données des enfants ne sont pas touchées).
+1. Fusionner la demande V143 sur GitHub, puis recharger le site sur la tablette (pied de page « V143 »).
+2. Ateliers → Dictées : essayer « Écouter tout le texte » puis « Commencer la dictée » ; juger la voix et la vitesse.
+3. En cas de souci : capture d'écran + message affiché sous les boutons.
+Retour arrière : `index.html` du commit `e77189a` (V142) ; les données des enfants ne sont pas touchées.

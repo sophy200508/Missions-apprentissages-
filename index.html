@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 142</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 143</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -215,11 +215,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V142 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V143 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="142";
+const APP_VERSION="143";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -3460,8 +3460,9 @@ function showWorkshop(type){
  const titles={dictation:"✍️ Atelier dictées",writing:"📝 Atelier rédaction ; réviser et améliorer un texte",tests:"🎓 Bilans trimestriels",review:"🧠 Révisions ciblées",week:"📅 Planning de travail"};
  let content="";
  if(type==="dictation"){
-  content=`<p>Choisis une dictée. Écris-la dans ton cahier ou dans la zone ci-dessous. Le texte modèle reste caché jusqu'à ce que tu demandes la correction.</p>
-  <div class="workArea"><label>Choisir une dictée </label><select id="dictSelect" onchange="dictationChanged()">${dictationBank.map((d,i)=>`<option value="${i}">${d.title} — ${d.level}</option>`).join("")}</select><h3 id="dictTitle">${dictationBank[0].title}</h3><p class="miniNote">Objectif : ${dictationBank[0].focus}</p><textarea id="dictInput" placeholder="Écris ta dictée ici…"></textarea><div class="actions"><button class="btn" onclick="revealDictation()">Afficher le texte modèle</button><button class="btn secondary" onclick="saveDictation()">Enregistrer mon travail</button><button class="btn secondary" onclick="analyzeDictation()">Analyser mes erreurs</button></div><div id="dictModel" class="callout" style="display:none"></div><div id="dictAnalysis"></div><div class="miniNote" id="dictSaved"></div></div>
+  dictationStopAudio();dictationAudio.index=-1;
+  content=`<p>Choisis une dictée. Écoute-la, puis écris-la dans ton cahier ou dans la zone ci-dessous. Le texte modèle reste caché jusqu'à ce que tu demandes la correction.</p>
+  <div class="workArea"><label>Choisir une dictée </label><select id="dictSelect" onchange="dictationChanged()">${dictationBank.map((d,i)=>`<option value="${i}">${d.title} — ${d.level}</option>`).join("")}</select><h3 id="dictTitle">${dictationBank[0].title}</h3><p class="miniNote">Objectif : ${dictationBank[0].focus}</p>${dictationAudioPanelHTML()}<textarea id="dictInput" placeholder="Écris ta dictée ici…"></textarea><div class="actions"><button class="btn" onclick="revealDictation()">Afficher le texte modèle</button><button class="btn secondary" onclick="saveDictation()">Enregistrer mon travail</button><button class="btn secondary" onclick="analyzeDictation()">Analyser mes erreurs</button></div><div id="dictModel" class="callout" style="display:none"></div><div id="dictAnalysis"></div><div class="miniNote" id="dictSaved"></div></div>
   <div class="callout"><strong>Comment te corriger :</strong> compare mot à mot avec le modèle. Souligne les erreurs, recopie les mots correctement et explique la règle pour chaque erreur. L'application ne prétend pas corriger automatiquement l'orthographe de ton texte.</div>`;
  }else if(type==="writing"){
   content=`<p>Écris un texte complet. Prends le temps de préparer tes idées, rédiger puis relire.</p><div class="workArea"><label>Choisir un sujet </label><select id="writeSelect" onchange="writingChanged()">${writingPrompts.map((d,i)=>`<option value="${i}">${d.title}</option>`).join("")}</select><h3 id="writeTitle">${writingPrompts[0].title}</h3><div class="callout" id="writePrompt">${writingPrompts[0].prompt}</div><textarea id="writeInput" oninput="updateWordCount()" placeholder="Commence ton texte ici…">${escapeHTML(state.writing[0]||"")}</textarea><p class="miniNote"><span id="wordCount">0</span> mot(s) • Conseil : vise 100 à 180 mots pour un texte développé.</p><h3>Ma checklist de relecture</h3><div id="writeChecks">${writingPrompts[0].checks.map((c,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox"> ${c}</label>`).join("")}</div><div class="actions"><button class="btn" onclick="saveWriting()">Enregistrer mon texte</button></div><div class="miniNote" id="writeSaved"></div><div id="writeReviewHost">${writingReviewHTML(0)}</div></div>`;
@@ -3484,6 +3485,7 @@ function showWorkshop(type){
 }
 function dictationChanged(){
  const i=Number($("dictSelect").value),d=dictationBank[i];
+ dictationStopAudio();dictationAudio.index=-1;dictationSetStatus("Choisis une étape pour commencer.");
  $("dictTitle").textContent=d.title;$("dictModel").style.display="none";$("dictModel").textContent="";
  $("dictInput").value=state.dictations[i]||"";$("dictSaved").textContent="";
  $("dictAnalysis").innerHTML=state.dictationReports[i]?.html||"";
@@ -3495,6 +3497,98 @@ function revealDictation(){
 function saveDictation(){
  const i=Number($("dictSelect").value);state.dictations[i]=$("dictInput").value;save();
  $("dictSaved").textContent="Travail enregistré sur cet appareil.";
+}
+
+// V143 — lecture à voix haute des dictées (synthèse vocale du navigateur, sans connexion).
+// Le texte n'est jamais affiché : il est lu en entier, puis dicté passage par passage, chaque passage étant dit deux fois.
+const DICTATION_PUNCTUATION={",":"virgule",";":"point-virgule",":":"deux points",".":"point","!":"point d'exclamation","?":"point d'interrogation","…":"points de suspension"};
+let dictationAudio={token:0,index:-1,timer:0};
+function dictationSpeechAvailable(){return typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined";}
+function dictationAudioPanelHTML(){
+ if(!dictationSpeechAvailable())return `<div class="callout" id="dictAudioPanel"><strong>🔇 Lecture à voix haute indisponible sur ce navigateur.</strong><p>Demande à quelqu'un de te lire le texte, ou prépare la dictée : affiche le texte modèle, lis-le, cache-le, puis écris-le de mémoire.</p></div>`;
+ return `<div class="callout" id="dictAudioPanel"><strong>🔊 Dictée lue à voix haute</strong>
+ <p class="miniNote">1. Écoute tout le texte sans écrire. 2. Fais-toi dicter passage par passage : chaque passage est dit deux fois, la ponctuation est annoncée, et rien n'avance tant que tu n'appuies pas sur « Passage suivant ». 3. Réécoute tout pour te relire.</p>
+ <label for="dictSpeed">Vitesse de lecture </label><select id="dictSpeed"><option value="0.55">Très lente</option><option value="0.7" selected>Lente</option><option value="0.85">Normale</option></select>
+ <div class="actions"><button class="btn secondary" type="button" onclick="dictationReadAll()">🔊 Écouter tout le texte</button><button class="btn" type="button" id="dictNextBtn" onclick="dictationNextSegment()">▶ Commencer la dictée</button><button class="btn secondary" type="button" onclick="dictationRepeatSegment()">🔁 Répéter le passage</button><button class="btn secondary" type="button" onclick="dictationRestart()">⏮ Reprendre au début</button><button class="btn secondary" type="button" onclick="dictationStopAudio();dictationSetStatus('Lecture arrêtée.')">⏹ Arrêter</button></div>
+ <div class="miniNote" id="dictSpeakStatus" role="status" aria-live="polite">Choisis une étape pour commencer.</div></div>`;
+}
+function dictationSetStatus(text){const el=$("dictSpeakStatus");if(el)el.textContent=text;}
+function dictationCurrentText(){const d=dictationBank[Number($("dictSelect")?.value||0)];return d?String(d.text):"";}
+// Découpe le texte en passages courts : à chaque signe de ponctuation, puis en deux si le passage dépasse 8 mots.
+function dictationSegments(text){
+ const parts=String(text).match(/[^,;:.!?…]+[,;:.!?…]*/g)||[];
+ const out=[];
+ parts.forEach(part=>{
+  const m=part.trim().match(/^(.*?)([,;:.!?…]*)$/);
+  const words=(m?m[1]:part).trim().split(/\s+/).filter(Boolean),punct=m?m[2]:"";
+  if(!words.length)return;
+  if(words.length>8){const half=Math.ceil(words.length/2);out.push({words:words.slice(0,half).join(" "),punct:""});out.push({words:words.slice(half).join(" "),punct});}
+  else out.push({words:words.join(" "),punct});
+ });
+ return out;
+}
+function dictationPunctuationName(punct,isLast){
+ if(!punct)return "";
+ const name=DICTATION_PUNCTUATION[punct.slice(-1)]||"";
+ return isLast&&name==="point"?"point final":name;
+}
+function dictationStopAudio(){
+ dictationAudio.token++;
+ if(dictationAudio.timer){clearTimeout(dictationAudio.timer);dictationAudio.timer=0;}
+ if(dictationSpeechAvailable()){try{window.speechSynthesis.cancel();}catch(e){}}
+}
+// Dit une suite d'éléments {text,pause} l'un après l'autre ; s'interrompt si l'enfant quitte l'atelier ou appuie sur Arrêter.
+function dictationSpeakQueue(items,onDone){
+ if(!dictationSpeechAvailable()){dictationSetStatus("Lecture à voix haute indisponible sur ce navigateur.");return;}
+ dictationStopAudio();
+ const token=dictationAudio.token;
+ const rate=Math.min(1,Math.max(0.4,Number($("dictSpeed")?.value)||0.7));
+ const voices=window.speechSynthesis.getVoices()||[];
+ const voice=voices.find(v=>/^fr[-_]FR/i.test(v.lang))||voices.find(v=>/^fr/i.test(v.lang))||null;
+ const step=i=>{
+  if(token!==dictationAudio.token||!$("dictSpeakStatus"))return;
+  if(i>=items.length){if(onDone)onDone();return;}
+  const u=new SpeechSynthesisUtterance(items[i].text);
+  u.lang="fr-FR";u.rate=rate;u.pitch=1;if(voice)u.voice=voice;
+  let finished=false;
+  const next=()=>{if(finished)return;finished=true;if(token!==dictationAudio.token)return;dictationAudio.timer=setTimeout(()=>step(i+1),items[i].pause||0);};
+  u.onend=next;
+  u.onerror=event=>{if(finished||token!==dictationAudio.token)return;finished=true;dictationSetStatus(event&&event.error==="not-allowed"?"Le navigateur a bloqué le son. Appuie de nouveau sur le bouton.":"La lecture à voix haute a échoué sur cet appareil. Vérifie le volume et qu'une voix française est installée.");};
+  window.speechSynthesis.speak(u);
+ };
+ step(0);
+}
+function dictationReadAll(){
+ const sentences=(dictationCurrentText().match(/[^.!?…]+[.!?…]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+ if(!sentences.length)return;
+ dictationSetStatus("Écoute tout le texte sans écrire…");
+ dictationSpeakQueue(sentences.map(text=>({text,pause:900})),()=>dictationSetStatus("Lecture terminée. Tu peux commencer la dictée, ou te relire si tu as fini d'écrire."));
+}
+function dictationSpeakSegment(index){
+ const segments=dictationSegments(dictationCurrentText());
+ if(!segments.length)return;
+ const i=Math.max(0,Math.min(index,segments.length-1)),seg=segments[i],last=i===segments.length-1;
+ dictationAudio.index=i;
+ const punct=dictationPunctuationName(seg.punct,last);
+ const items=[{text:seg.words,pause:1800},{text:seg.words,pause:punct?500:0}];
+ if(punct)items.push({text:punct,pause:0});
+ const btn=$("dictNextBtn");if(btn)btn.textContent=last?"✔ Dernier passage":"⏭ Passage suivant";
+ dictationSetStatus(`Passage ${i+1} sur ${segments.length} — écoute…`);
+ dictationSpeakQueue(items,()=>dictationSetStatus(last?`Passage ${i+1} sur ${segments.length} — c'était le dernier. Écris, puis réécoute tout le texte pour te relire.`:`Passage ${i+1} sur ${segments.length} — écris, puis appuie sur « Passage suivant ». Tu peux aussi le faire répéter.`));
+}
+function dictationNextSegment(){
+ const total=dictationSegments(dictationCurrentText()).length;
+ if(dictationAudio.index>=total-1){dictationStopAudio();dictationSetStatus("La dictée est terminée. Réécoute tout le texte pour te relire, puis affiche le texte modèle pour te corriger.");return;}
+ dictationSpeakSegment(dictationAudio.index+1);
+}
+function dictationRepeatSegment(){
+ if(dictationAudio.index<0){dictationSetStatus("Appuie d'abord sur « Commencer la dictée ».");return;}
+ dictationSpeakSegment(dictationAudio.index);
+}
+function dictationRestart(){
+ dictationStopAudio();dictationAudio.index=-1;
+ const btn=$("dictNextBtn");if(btn)btn.textContent="▶ Commencer la dictée";
+ dictationSetStatus("Prêt à reprendre au début.");
 }
 
 function escapeHTML(value){
