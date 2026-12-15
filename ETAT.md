@@ -1,6 +1,6 @@
 # État du projet — Mission École (15 décembre 2026)
 
-## Fait (V142, branche `claude/elegant-turing-x73y2s`, 5 commits locaux)
+## Fait (V142, branche `claude/elegant-turing-x73y2s`, commits locaux non poussés)
 - Plantage au chargement corrigé (`cpOfficialLessonMap` utilisé avant sa déclaration) : « Ouvrir son espace », défis et ateliers refonctionnent.
 - Leçons CE2 et CM1 réparées (variables inexistantes dans le gabarit).
 - CM2 : emplacements vides fr:19 et math:22 neutralisés sans décaler les numéros (162 leçons réelles).
@@ -10,10 +10,9 @@
 - Tests Playwright (Chromium) : 0 échec sur les 9 niveaux.
 
 ## Non fait
-- **Rien n'est publié** : l'envoi sur GitHub est refusé (403, pas d'accès en écriture). `main` est toujours en V141.
-- Pas de demande de fusion ouverte.
-- Non testé : site publié, Safari / iPhone / iPad, Firefox, vraies données familiales, impression, pièces jointes image/PDF.
-- Zip V141 et document de passation jamais reçus (travail fait sur le `index.html` du dépôt).
+- **Rien n'est publié** : envoi sur GitHub refusé (403, pas d'accès en écriture), pas de demande de fusion. `main` reste en V141.
+- Non testé : site publié, Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
+- Zip V141 et passation jamais reçus (travail fait sur le `index.html` du dépôt).
 
 ## Décisions prises
 - Aucune nouvelle fonctionnalité, correctifs minimaux uniquement.
