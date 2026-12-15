@@ -1,5 +1,25 @@
 # Journal des modifications — Mission École
 
+## V143 — dictée lue à voix haute (15 décembre 2026)
+
+Nouvelle fonctionnalité demandée : un enfant peut faire sa dictée seul.
+
+### Ajouté
+
+- Atelier « Dictées » : panneau **« Dictée lue à voix haute »**.
+  - « Écouter tout le texte » : première écoute, sans écrire (et relecture à la fin).
+  - « Commencer la dictée » / « Passage suivant » : le texte est dicté par petits passages (8 mots au plus). Chaque passage est dit **deux fois**, la ponctuation est annoncée (« virgule », « point », « point final »), et rien n'avance tant que l'enfant n'appuie pas.
+  - « Répéter le passage », « Reprendre au début », « Arrêter ».
+  - Vitesse : **Lente par défaut**, Très lente ou Normale.
+- Le texte modèle reste caché jusqu'à la correction. Rien de nouveau n'est enregistré sur l'appareil.
+- Si le navigateur n'a pas de lecture à voix haute, un message l'explique et propose une autre façon de travailler.
+- La voix est celle de la tablette ou de l'ordinateur (aucune connexion nécessaire si une voix française y est installée).
+
+### Vérifié
+
+- `tests/dictation.test.js` : 47/47 PASS dans Chromium, **avec une voix simulée**. Les tests V142 (profils, parent, colonne, leçons des 9 niveaux, parcours aléatoires) repassent sans échec.
+- **Non vérifié** : la voix réelle, sa qualité et sa vitesse sur tablette Samsung, iPhone/iPad et Firefox.
+
 ## V142 — stabilisation (15 décembre 2026)
 
 Aucune nouvelle fonctionnalité. Uniquement des réparations, vérifiées dans un navigateur.
