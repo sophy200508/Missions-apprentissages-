@@ -1610,7 +1610,9 @@ function deleteLearnerFromFamily(id){
  let persisted=false;
  try{
   localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify({activeId:activeLearnerId,profiles:learnerProfiles}));
-  if(activeLearnerId)localStorage.setItem("missionCM2",JSON.stringify(state));
+  // V142 — toujours réécrire l'ancienne sauvegarde individuelle : sinon, après suppression du dernier profil,
+  // l'enfant supprimé réapparaissait au rechargement à partir de cette copie.
+  localStorage.setItem("missionCM2",JSON.stringify(state));
   persisted=true;
  }catch(e){console.error("Suppression enregistrée en mémoire mais stockage local impossible",e);}
  showFamilyHome();
@@ -3296,6 +3298,8 @@ function generateIEFReport(){
   return `<div class="evidence"><strong>${esc(x.date)} — ${esc(x.title)}</strong><p>${esc(subject?.name||"Matière non précisée")} • ${esc(x.type)}${x.duration?" • "+Number(x.duration)+" min":""}</p><p><b>Contexte :</b> ${x.learningContext==="app"?"Dans l'application":x.learningContext==="mixed"?"Activité mixte":"Hors application"}${x.setting?" • "+esc(x.setting):""}</p>${x.frameworkSkill?"<p><b>Compétence du référentiel :</b> "+esc(Object.values(detailedSkillFramework).flatMap(g=>g.items).find(it=>it.id===x.frameworkSkill)?.title||"")+"</p>":""}${x.skill?"<p><b>Compétence :</b> "+esc(x.skill)+"</p>":""}${x.description?"<p>"+esc(x.description)+"</p>":""}${x.parentNote?"<p><b>Observation :</b> "+esc(x.parentNote)+"</p>":""}${x.trace?"<p><b>Trace :</b> "+esc(x.trace)+"</p>":""}${x.attachment?"<p class='muted'>Pièce jointe : "+esc(x.attachment.name)+"</p>":""}${image}</div>`;
  }).join(""):"<p>Aucun travail ou activité consigné sur la période sélectionnée.</p>";
  const planningHTML=planRows.length?`<p>${statusCounts.done} travaillée(s), ${statusCounts.doing} en cours, ${statusCounts.planned} à programmer, ${statusCounts.later} reportée(s).</p><table><thead><tr><th>Période</th><th>Matière</th><th>Séquence</th><th>Statut</th><th>Note</th></tr></thead><tbody>${planRows.map(x=>`<tr><td>${esc(x.period.name)}</td><td>${esc(x.subject.name)}</td><td>${esc(x.lesson.title)}</td><td>${esc(x.status)}</td><td>${esc(x.note)}</td></tr>`).join("")}</tbody></table>`:"<p>Aucune donnée de planification annuelle enregistrée.</p>";
+ // V142 — la date de génération n'était pas définie dans cette fonction.
+ const today=new Date().toLocaleDateString("fr-FR");
  const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bilan annuel IEF${learner?" — "+esc(learner):""}</title>${style}</head><body><div class="toolbar"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button><button onclick="window.close()">Fermer</button></div>
  <header class="cover"><div class="muted">DOSSIER PERSONNEL DE SUIVI DES APPRENTISSAGES</div><h1>Bilan des apprentissages — CM2</h1><p>${learner?"Enfant : <b>"+esc(learner)+"</b>":"Prénom de l'enfant non renseigné"}</p><p>${parent?"Parent / responsable : "+esc(parent):""}</p><div class="meta"><span class="pill">Période : ${esc(start)} au ${esc(end)}</span><span class="pill">Leçons validées dans l'application : ${done}/${total} (${pct}%)</span><span class="pill">Travaux consignés : ${evidence.length}</span></div></header>
  <h2>1. Synthèse générale</h2><p>Ce document rassemble les données saisies dans l'application Mission CM2 pour la période sélectionnée. Les activités non consignées dans l'application n'y figurent pas.</p>${summary?"<div class='note'>"+esc(summary)+"</div>":"<p class='muted'>Aucune observation générale ajoutée.</p>"}
@@ -3390,7 +3394,11 @@ function importProgress(event){
 function resetProgress(){
  if(!confirm("Effacer toute la progression de l’enfant actif sur cet appareil ? Cette action est irréversible si tu n'as pas de sauvegarde."))return;
  const learnerName=state.familyProfile?.learnerName||"";
- state=createBlankLearnerState(learnerName);save();showParent();updateDaily();
+ // V142 — la réinitialisation efface la progression, pas le niveau scolaire de l'enfant (il repassait en CM2).
+ const keptLevel=state.familyProfile?.schoolLevel;
+ state=createBlankLearnerState(learnerName);
+ if(SCHOOL_LEVELS_V91.includes(keptLevel))state.familyProfile.schoolLevel=keptLevel;
+ save();showParent();updateDaily();
 }
 
 
