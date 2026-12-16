@@ -1,4 +1,4 @@
-// Atelier dictées : lecture à voix haute (V143), code parent sur la correction et dictées longues (V144). La voix du navigateur est simulée : on enregistre ce qui serait dit.
+// Atelier dictées : lecture à voix haute (V143), code parent sur la correction et dictées longues (V144), mot de secours (V145). La voix du navigateur est simulée : on enregistre ce qui serait dit.
 // Ce test vérifie la logique (passages, répétition, ponctuation, vitesse, texte caché), pas la qualité réelle de la voix.
 const {chromium,open,alertBox,createChild}=require('./lib.js');
 const stub=()=>{
@@ -72,6 +72,8 @@ const stub=()=>{
  await p.fill('#dictCodeNew','2580');await p.fill('#dictCodeNew2','2581');await p.click('text=Enregistrer le code');
  check('deux saisies différentes refusées',/différentes/.test(await txt('#dictLockMsg'))&&await hidden());
  await p.fill('#dictCodeNew','2580');await p.fill('#dictCodeNew2','2580');await p.click('text=Enregistrer le code');
+ check('création sans mot de secours refusée',/mot de secours/i.test(await txt('#dictLockMsg'))&&await hidden());
+ await p.fill('#dictRescueNew','Éléphant Bleu');await p.click('text=Enregistrer le code');
  check('code créé : texte modèle affiché',await p.locator('#dictModel').isVisible()&&(await txt('#dictModel')).includes('Un merle cherche'));
  const stored=await p.evaluate(()=>localStorage.getItem('missionEcoleCodeParent'));
  check('code gardé brouillé, hors des données enfants',!!stored&&!stored.includes('2580')&&!(await p.evaluate(()=>localStorage.getItem('missionCM2Profiles'))).includes('2580'),stored);
@@ -94,6 +96,36 @@ const stub=()=>{
  await p.fill('#dictCodeInput','2580');await p.click('#dictLock >> text=Valider');const oldRefused=/Code incorrect/.test(await txt('#dictLockMsg'));
  await p.fill('#dictCodeInput','13579');await p.click('#dictLock >> text=Valider');
  check('changement de code : ancien refusé, nouveau accepté',oldRefused&&await p.locator('#dictModel').isVisible());
+ // code oublié : mot de secours
+ await p.click('text=Reverrouiller');await p.click('text=Afficher le texte modèle');await p.click('text=Code oublié ?');
+ await p.fill('#dictRescueInput','girafe');await p.fill('#dictCodeNew','4321');await p.fill('#dictCodeNew2','4321');await p.click('text=Enregistrer le nouveau code');
+ check('mauvais mot de secours refusé',/incorrect/.test(await txt('#dictLockMsg'))&&await hidden());
+ await p.fill('#dictRescueInput','elephant bleu');await p.fill('#dictCodeNew','43');await p.fill('#dictCodeNew2','43');await p.click('text=Enregistrer le nouveau code');
+ check('récupération : code trop court refusé',/4 à 8 chiffres/.test(await txt('#dictLockMsg'))&&await hidden());
+ await p.fill('#dictCodeNew','4321');await p.fill('#dictCodeNew2','4321');await p.click('text=Enregistrer le nouveau code');
+ check('bon mot de secours (sans accents ni majuscules) : nouveau code créé, correction ouverte',await p.locator('#dictModel').isVisible());
+ await p.click('text=Reverrouiller');await p.click('text=Afficher le texte modèle');
+ await p.fill('#dictCodeInput','13579');await p.click('#dictLock >> text=Valider');const oldGone=/Code incorrect/.test(await txt('#dictLockMsg'));
+ await p.fill('#dictCodeInput','4321');await p.click('#dictLock >> text=Valider');
+ check('après récupération : ancien code refusé, nouveau accepté',oldGone&&await p.locator('#dictModel').isVisible());
+ await p.click('text=Changer le mot de secours');await p.fill('#dictRescueNew','ab');await p.click('text=Enregistrer le mot de secours');
+ const shortRefused=/au moins 4/.test(await txt('#dictLockMsg'));
+ await p.fill('#dictRescueNew','Tournesol');await p.click('text=Enregistrer le mot de secours');
+ await p.click('text=Reverrouiller');await p.click('text=Afficher le texte modèle');await p.click('text=Code oublié ?');
+ await p.fill('#dictRescueInput','elephant bleu');await p.fill('#dictCodeNew','1111');await p.fill('#dictCodeNew2','1111');await p.click('text=Enregistrer le nouveau code');
+ const oldWordRefused=/incorrect/.test(await txt('#dictLockMsg'));
+ await p.fill('#dictRescueInput','tournesol');await p.fill('#dictCodeNew','13579');await p.fill('#dictCodeNew2','13579');await p.click('text=Enregistrer le nouveau code');
+ check('changer le mot de secours : trop court refusé, ancien mot refusé, nouveau accepté',shortRefused&&oldWordRefused&&await p.locator('#dictModel').isVisible());
+ const keys=await p.evaluate(()=>[localStorage.getItem('missionEcoleCodeParentSecours'),localStorage.getItem('missionCM2Profiles')]);
+ check('mot de secours gardé brouillé, hors des données enfants',!!keys[0]&&!/tournesol/i.test(keys[0])&&!/tournesol/i.test(keys[1]),keys[0]);
+ // code créé en V144, sans mot de secours : avertissement, ajout possible, et message clair si le code est oublié
+ await p.evaluate(()=>localStorage.removeItem('missionEcoleCodeParentSecours'));
+ await p.click('text=Reverrouiller');await p.click('text=Afficher le texte modèle');await p.click('text=Code oublié ?');
+ check('code V144 sans mot de secours : message clair, rien affiché',/Aucun mot de secours/.test(await txt('#dictLock'))&&await hidden());
+ await p.click('#dictLock >> text=Retour');await p.fill('#dictCodeInput','13579');await p.click('#dictLock >> text=Valider');
+ check('code V144 : avertissement et bouton « Ajouter un mot de secours »',/Aucun mot de secours/.test(await txt('#dictLock'))&&await p.locator('text=Ajouter un mot de secours').count()>0);
+ await p.click('text=Ajouter un mot de secours');await p.fill('#dictRescueNew','Tournesol');await p.click('text=Enregistrer le mot de secours');
+ check('mot de secours ajouté après coup',!/Aucun mot de secours/.test(await txt('#dictLock'))&&await p.evaluate(()=>!!localStorage.getItem('missionEcoleCodeParentSecours')));
  // un autre enfant de la famille est soumis au même code
  await createChild(p,'Autre','CM2');await p.evaluate(()=>runAppAction('showWorkshop','dictation'));
  await p.click('text=Afficher le texte modèle');

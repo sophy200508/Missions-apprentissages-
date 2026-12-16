@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 144</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 145</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -215,11 +215,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V144 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V145 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="144";
+const APP_VERSION="145";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -3502,21 +3502,54 @@ let dictationUnlocked=false;
 function parentCodeScramble(code){let h=5381;const t="mission-ecole:"+String(code);for(let k=0;k<t.length;k++)h=((h*33)^t.charCodeAt(k))>>>0;return "c1:"+h.toString(36);}
 function parentCodeStored(){try{return localStorage.getItem(PARENT_CODE_KEY)||"";}catch(e){return "";}}
 function parentCodeValid(code){return /^\d{4,8}$/.test(String(code));}
+// V145 — mot de secours : choisi par le parent, il permet de créer un nouveau code si l'ancien est oublié.
+const PARENT_RESCUE_KEY="missionEcoleCodeParentSecours";
+function parentRescueStored(){try{return localStorage.getItem(PARENT_RESCUE_KEY)||"";}catch(e){return "";}}
+function parentRescueNormalize(word){return String(word).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr-FR").replace(/[^a-z0-9]/g,"");}
+function parentRescueValid(word){return parentRescueNormalize(word).length>=4;}
+function parentRescueScramble(word){return parentCodeScramble("secours:"+parentRescueNormalize(word));}
+const RESCUE_FIELD=`<label for="dictRescueNew">Mot de secours </label><input id="dictRescueNew" type="text" autocomplete="off" autocapitalize="off" maxlength="30" style="max-width:14em"><p class="miniNote">Un mot que toi seul connais (au moins 4 lettres ou chiffres ; majuscules et accents ne comptent pas). Il servira à créer un nouveau code si tu oublies le tien.</p>`;
+function dictationShowForgot(pending){
+ const box=$("dictLock");if(!box)return;
+ if(!parentRescueStored()){box.innerHTML=`<div class="callout"><strong>🔒 Code parent oublié</strong><p>Aucun mot de secours n'a été enregistré sur cet appareil : le code ne peut pas être remplacé depuis cet écran. Demande de l'aide à la personne qui s'occupe de l'application.</p><div class="actions"><button class="btn secondary" type="button" onclick="dictationShowLock('${pending}')">Retour</button></div></div>`;return;}
+ box.innerHTML=`<div class="callout"><strong>🔒 Code parent oublié</strong><p class="miniNote">Saisis ton mot de secours, puis choisis un nouveau code (4 à 8 chiffres).</p><label for="dictRescueInput">Mot de secours </label><input id="dictRescueInput" type="password" autocomplete="off" maxlength="30" style="max-width:14em"> <label for="dictCodeNew">Nouveau code </label><input id="dictCodeNew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:9em"> <label for="dictCodeNew2">Encore une fois </label><input id="dictCodeNew2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:9em"><div class="actions"><button class="btn" type="button" onclick="dictationRecoverCode('${pending}')">Enregistrer le nouveau code</button><button class="btn secondary" type="button" onclick="dictationShowLock('${pending}')">Retour</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
+ $("dictRescueInput").focus();
+}
+function dictationRecoverCode(pending){
+ const word=$("dictRescueInput").value,a=$("dictCodeNew").value.trim(),b=$("dictCodeNew2").value.trim();
+ if(!parentRescueStored()||parentRescueScramble(word)!==parentRescueStored()){$("dictRescueInput").value="";dictationLockMessage("Mot de secours incorrect.");return;}
+ if(!parentCodeValid(a)){dictationLockMessage("Le code doit contenir 4 à 8 chiffres.");return;}
+ if(a!==b){dictationLockMessage("Les deux saisies sont différentes. Recommence.");return;}
+ try{localStorage.setItem(PARENT_CODE_KEY,parentCodeScramble(a));}catch(e){dictationLockMessage("Impossible d'enregistrer le code sur cet appareil.");return;}
+ dictationOpenCorrection(pending);
+}
+function dictationShowRescueForm(){
+ const box=$("dictLock");if(!box||!dictationUnlocked)return;
+ box.innerHTML=`<div class="callout"><strong>🛟 ${parentRescueStored()?"Changer le mot de secours":"Ajouter un mot de secours"}</strong><br>${RESCUE_FIELD}<div class="actions"><button class="btn" type="button" onclick="dictationSaveRescue()">Enregistrer le mot de secours</button><button class="btn secondary" type="button" onclick="dictationOpenCorrection('')">Annuler</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
+ $("dictRescueNew").focus();
+}
+function dictationSaveRescue(){
+ if(!dictationUnlocked)return;
+ const word=$("dictRescueNew").value;
+ if(!parentRescueValid(word)){dictationLockMessage("Le mot de secours doit contenir au moins 4 lettres ou chiffres.");return;}
+ try{localStorage.setItem(PARENT_RESCUE_KEY,parentRescueScramble(word));}catch(e){dictationLockMessage("Impossible d'enregistrer le mot de secours sur cet appareil.");return;}
+ dictationOpenCorrection("");
+}
 function dictationLockMessage(text){const el=$("dictLockMsg");if(el)el.textContent=text;}
 function dictationShowLock(pending,changing){
  const box=$("dictLock");if(!box)return;
  const field=(id,label)=>`<label for="${id}">${label} </label><input id="${id}" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:9em">`;
  if(!parentCodeStored()||changing){
-  box.innerHTML=`<div class="callout"><strong>🔒 ${changing?"Changer le code parent":"Créer le code parent"}</strong><p class="miniNote">${changing?"Choisis le nouveau code.":"Réservé au parent : aucun code n'existe encore sur cet appareil."} 4 à 8 chiffres. Il sera demandé pour afficher la correction des dictées.</p>${field("dictCodeNew","Nouveau code")} ${field("dictCodeNew2","Encore une fois")}<div class="actions"><button class="btn" type="button" onclick="dictationCreateCode('${pending}')">Enregistrer le code</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
+  box.innerHTML=`<div class="callout"><strong>🔒 ${changing?"Changer le code parent":"Créer le code parent"}</strong><p class="miniNote">${changing?"Choisis le nouveau code.":"Réservé au parent : aucun code n'existe encore sur cet appareil."} 4 à 8 chiffres. Il sera demandé pour afficher la correction des dictées.</p>${field("dictCodeNew","Nouveau code")} ${field("dictCodeNew2","Encore une fois")}${changing?"":"<br>"+RESCUE_FIELD}<div class="actions"><button class="btn" type="button" onclick="dictationCreateCode('${pending}')">Enregistrer le code</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
   $("dictCodeNew").focus();return;
  }
- box.innerHTML=`<div class="callout"><strong>🔒 Correction réservée au parent</strong><p class="miniNote">Saisis le code parent pour afficher la correction.</p>${field("dictCodeInput","Code parent")}<div class="actions"><button class="btn" type="button" onclick="dictationCheckCode('${pending}')">Valider</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
+ box.innerHTML=`<div class="callout"><strong>🔒 Correction réservée au parent</strong><p class="miniNote">Saisis le code parent pour afficher la correction.</p>${field("dictCodeInput","Code parent")}<div class="actions"><button class="btn" type="button" onclick="dictationCheckCode('${pending}')">Valider</button><button class="btn secondary" type="button" onclick="dictationShowForgot('${pending}')">Code oublié ?</button></div><div class="miniNote" id="dictLockMsg" role="status" aria-live="polite"></div></div>`;
  $("dictCodeInput").addEventListener("keydown",event=>{if(event.key==="Enter")dictationCheckCode(pending);});
  $("dictCodeInput").focus();
 }
 function dictationOpenCorrection(pending){
  dictationUnlocked=true;
- $("dictLock").innerHTML=`<div class="miniNote">🔓 Correction ouverte pour cette dictée. <button class="smallBtn" type="button" onclick="dictationRelock()">Reverrouiller</button> <button class="smallBtn" type="button" onclick="dictationShowLock('',true)">Changer le code parent</button></div>`;
+ $("dictLock").innerHTML=`<div class="miniNote">🔓 Correction ouverte pour cette dictée. <button class="smallBtn" type="button" onclick="dictationRelock()">Reverrouiller</button> <button class="smallBtn" type="button" onclick="dictationShowLock('',true)">Changer le code parent</button> <button class="smallBtn" type="button" onclick="dictationShowRescueForm()">${parentRescueStored()?"Changer le mot de secours":"Ajouter un mot de secours"}</button>${parentRescueStored()?"":"<br>⚠️ Aucun mot de secours : si le code est oublié, il ne pourra pas être remplacé. Ajoute-en un maintenant."}</div>`;
  if(pending==="model")revealDictation();
  if(pending==="analysis")analyzeDictation();
 }
@@ -3525,7 +3558,9 @@ function dictationCreateCode(pending){
  if(!parentCodeValid(a)){dictationLockMessage("Le code doit contenir 4 à 8 chiffres.");return;}
  if(a!==b){dictationLockMessage("Les deux saisies sont différentes. Recommence.");return;}
  if(parentCodeStored()&&!dictationUnlocked){dictationLockMessage("Saisis d'abord le code actuel.");return;}
- try{localStorage.setItem(PARENT_CODE_KEY,parentCodeScramble(a));}catch(e){dictationLockMessage("Impossible d'enregistrer le code sur cet appareil.");return;}
+ const rescue=$("dictRescueNew");
+ if(rescue&&!parentRescueValid(rescue.value)){dictationLockMessage("Le mot de secours doit contenir au moins 4 lettres ou chiffres.");return;}
+ try{localStorage.setItem(PARENT_CODE_KEY,parentCodeScramble(a));if(rescue)localStorage.setItem(PARENT_RESCUE_KEY,parentRescueScramble(rescue.value));}catch(e){dictationLockMessage("Impossible d'enregistrer le code sur cet appareil.");return;}
  dictationOpenCorrection(pending);
 }
 function dictationCheckCode(pending){
