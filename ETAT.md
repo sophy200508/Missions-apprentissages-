@@ -21,6 +21,7 @@
 - V142 : correctifs uniquement. V143 : une seule nouveauté, demandée (dictée lue à voix haute).
 - Clés et format du stockage inchangés ; aucun effacement automatique.
 - Numéros de leçons CM2 conservés (ils servent d'identifiants de progression).
+- Message de l'écran « Code oublié ? » sans mot de secours : laissé tel quel (décision du 17 décembre 2026).
 - Sauvegarde illisible : copie conservée dans `…_illisible` avant remplacement.
 
 ## À décider (non corrigé)
@@ -35,8 +36,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-Aucune action en attente. Deux points ouverts, à trancher par la famille :
-1. Écran « Code oublié ? » sans mot de secours : le message ne dit pas quoi faire (saisir le code, puis « Ajouter un mot de secours »). Texte à clarifier si accord.
-2. Code oublié sans mot de secours enregistré : aucune sortie dans l'application. À décider (toute sortie simple affaiblit le verrou).
+Aucune action en attente. Un point ouvert, à trancher par la famille :
+1. Code oublié sans mot de secours enregistré : aucune sortie dans l'application. À décider (toute sortie simple affaiblit le verrou).
 Puis les points « À décider » ci-dessus.
 Retour arrière : `index.html` du commit de la V144 sur `main` ; les données des enfants ne sont pas touchées.
