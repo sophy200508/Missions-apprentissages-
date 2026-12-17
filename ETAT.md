@@ -11,7 +11,7 @@
 ## V143, V144 et V145 publiées (aucune demande en attente)
 - V143 : dictée lue à voix haute, lente, passage par passage ; voix validée par la famille sur tablette Samsung.
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
-- V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; non vérifié sur tablette.
+- V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
@@ -35,7 +35,8 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-1. Sur la tablette : recharger le site (pied de page « V145 »).
-2. Dictées → ouvrir la correction avec le code parent → « Ajouter un mot de secours », puis essayer « Code oublié ? ».
-3. En cas de souci : capture d'écran + message affiché sous les boutons.
+Aucune correction en attente. Choisir, parmi les points « À décider », lequel traiter en premier (ou aucun) :
+1. Colonne latérale : outils CM2 appliqués à l'enfant actif quel que soit son niveau.
+2. Textes et écrans parent encore « CM2 » pour les autres niveaux.
+3. Profil « Mon enfant » créé automatiquement.
 Retour arrière : `index.html` du commit de la V144 sur `main` ; les données des enfants ne sont pas touchées.
