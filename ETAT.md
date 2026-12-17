@@ -11,7 +11,7 @@
 ## V143, V144 et V145 publiées (aucune demande en attente)
 - V143 : dictée lue à voix haute, lente, passage par passage ; voix validée par la famille sur tablette Samsung.
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
-- V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; non vérifié sur tablette.
+- V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; confirmé par la famille sur tablette Samsung le 17 décembre 2026 (mot de secours ajouté, « Code oublié ? » fonctionne).
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
@@ -21,6 +21,7 @@
 - V142 : correctifs uniquement. V143 : une seule nouveauté, demandée (dictée lue à voix haute).
 - Clés et format du stockage inchangés ; aucun effacement automatique.
 - Numéros de leçons CM2 conservés (ils servent d'identifiants de progression).
+- Message de l'écran « Code oublié ? » sans mot de secours : laissé tel quel (décision du 17 décembre 2026).
 - Sauvegarde illisible : copie conservée dans `…_illisible` avant remplacement.
 
 ## À décider (non corrigé)
@@ -35,7 +36,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-1. Sur la tablette : recharger le site (pied de page « V145 »).
-2. Dictées → ouvrir la correction avec le code parent → « Ajouter un mot de secours », puis essayer « Code oublié ? ».
-3. En cas de souci : capture d'écran + message affiché sous les boutons.
+Aucune action en attente. Un point ouvert, à trancher par la famille :
+1. Code oublié sans mot de secours enregistré : aucune sortie dans l'application. À décider (toute sortie simple affaiblit le verrou).
+Puis les points « À décider » ci-dessus.
 Retour arrière : `index.html` du commit de la V144 sur `main` ; les données des enfants ne sont pas touchées.
