@@ -1,4 +1,4 @@
-# État du projet — Mission École (15 décembre 2026)
+# État du projet — Mission École (17 décembre 2026)
 
 ## Fait (V142, fusionnée dans `main` et publiée le 15 décembre 2026)
 - Plantage au chargement corrigé (`cpOfficialLessonMap` utilisé avant sa déclaration) : « Ouvrir son espace », défis et ateliers refonctionnent.
@@ -8,10 +8,10 @@
 - Tests Playwright (Chromium) : 0 échec sur les 9 niveaux, en local puis sur le site publié.
 - Site publié vérifié (V142) et confirmé par la famille sur tablette Samsung : tout fonctionne.
 
-## V143 et V144 publiées, V145 en attente de fusion (branche `claude/elegant-turing-x73y2s`)
+## V143, V144 et V145 publiées (aucune demande en attente)
 - V143 : dictée lue à voix haute, lente, passage par passage ; voix validée par la famille sur tablette Samsung.
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
-- V145 : mot de secours pour remplacer un code parent oublié. Chromium 94/94, non vérifié sur tablette.
+- V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; non vérifié sur tablette.
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
@@ -35,6 +35,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `crawl`, `matrice`).
 
 ## Prochaine étape exacte
-1. Fusionner la demande V145 sur GitHub, puis recharger le site sur la tablette (pied de page « V145 »).
-2. Dictées → ouvrir la correction avec le code parent → « Ajouter un mot de secours ».
+1. Sur la tablette : recharger le site (pied de page « V145 »).
+2. Dictées → ouvrir la correction avec le code parent → « Ajouter un mot de secours », puis essayer « Code oublié ? ».
+3. En cas de souci : capture d'écran + message affiché sous les boutons.
 Retour arrière : `index.html` du commit de la V144 sur `main` ; les données des enfants ne sont pas touchées.
