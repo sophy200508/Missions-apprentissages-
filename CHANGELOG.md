@@ -1,5 +1,37 @@
 # Journal des modifications — Mission École
 
+## V146 — textes et progression selon le niveau de l'enfant (17 décembre 2026)
+
+Point « À décider » n° 2 (textes et écrans parent encore « CM2 »), demandé après validation de la V145 sur tablette.
+
+### Corrigé
+
+- **Dossier annuel imprimable** : il comptait toujours les leçons CM2. Pour un enfant de CE1 ayant validé des leçons, il affichait « 0/162 » et « Aucune leçon validée ». Il affiche maintenant le niveau de l'enfant dans le titre, le compte de son parcours et les leçons validées, rangées par matière. Le nom « Mission CM2 » devient « Mission scolaire » hors CM2.
+- **Espace parent** : « Progression totale » est calculée sur le parcours du niveau de l'enfant (CP à 3e), plus sur le catalogue CM2.
+- **Écran famille** : le texte « CP et CM2 disposent déjà de contenus intégrés » était faux ; chaque niveau affiche maintenant son nombre réel de séquences (plus de « À développer »).
+- **Profil scolaire** : l'encadré « Limite actuelle du contenu » disait que le niveau ne changeait pas les leçons ; il décrit maintenant ce qui est vrai.
+- En-têtes « Mission CM2 » du tableau de bord enfant et du parcours individuel ; en-tête « Mission 6e » de l'agenda (gardé pour CM2 et 6e seulement).
+
+### Ajouté
+
+- Encadré **« Outil construit pour le CM2 »** hors CM2, en haut de l'espace parent, du référentiel de compétences et du pilotage annuel. Ces outils restent bâtis sur le catalogue CM2 : ils gardent leur nom « CM2 », et l'encadré prévient qu'ils ne sont pas adaptés au niveau de l'enfant.
+- Dans le dossier annuel hors CM2 : mention que les compétences observées et la planification viennent du référentiel et du catalogue CM2.
+
+### Non modifié (volontairement)
+
+- Profil CM2 : mêmes textes et mêmes comptes qu'avant (seul « 1 missions » devient « 1 mission »).
+- Clés et format du stockage, sauvegardes : inchangés.
+- Référentiel, bilans, audit et pilotage annuel restent ceux du CM2 pour tous les niveaux ; les adapter par niveau est un chantier de contenu, pas de texte.
+- Boutons « Mission 6e » (tableau de bord enfant) et « Retour Mission 6e » (agenda) toujours affichés à tous les niveaux.
+- Colonne latérale sur l'écran famille et compteur d'en-tête « leçons » : voir « À décider ».
+
+### Vérifié
+
+- `tests/niveaux.test.js` (nouveau) : 17/17 PASS dans Chromium (CE1, 5e, CM2, écran famille, données inchangées).
+- Profils 53/53, parent 20/20, dictées 94/94, leçons, colonne, parcours aléatoires CM2 et CE1 : 0 échec.
+- `tests/audit-niveau.js` (nouveau) : relève les textes « CM2 » visibles pour un enfant d'un autre niveau.
+- **Non vérifié** : tablette, Safari / iPhone / iPad, impression réelle du dossier.
+
 ## V145 — récupération du code parent oublié (15 décembre 2026)
 
 ### Ajouté
