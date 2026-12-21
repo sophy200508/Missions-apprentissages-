@@ -13,11 +13,11 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V146 — prête sur la branche, pas encore publiée
+## V146 publiée (fusionnée le 21 décembre 2026)
 - Textes et progression selon le niveau de l'enfant : dossier annuel, espace parent, écran famille, profil scolaire.
 - Encadré « Outil construit pour le CM2 » hors CM2 (espace parent, référentiel, pilotage annuel).
-- Tests Chromium en local : niveaux 17/17, profils 53/53, parent 20/20, dictées 94/94, 0 échec ailleurs.
-- Non vérifié : site publié, tablette, impression du dossier.
+- Site publié testé dans Chromium : niveaux 17/17, profils 53/53, parent 20/20, dictées 94/94.
+- Non vérifié : tablette, impression du dossier.
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
@@ -42,8 +42,8 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Fusionner la PR de la V146 dans `main` (cela publie le site).
-2. Sur la tablette : recharger (pied de page « V146 »), ouvrir l'espace parent d'un enfant qui n'est pas en CM2 : l'encadré « Outil construit pour le CM2 » et la progression de son niveau doivent s'afficher.
+1. Sur la tablette : recharger le site (pied de page « V146 »).
+2. Ouvrir l'espace parent d'un enfant qui n'est pas en CM2 : l'encadré « Outil construit pour le CM2 » et la progression de son niveau doivent s'afficher.
 3. Générer le dossier annuel de cet enfant : titre à son niveau, leçons validées listées.
 4. En cas de souci : capture d'écran.
 Retour arrière : `index.html` du commit de la V145 sur `main` ; les données des enfants ne sont pas touchées.
