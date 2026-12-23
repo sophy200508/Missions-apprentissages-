@@ -1,5 +1,27 @@
 # Journal des modifications — Mission École
 
+## V150 — CM2 enrichi dans toutes les matières (23 décembre 2026)
+
+### Ajouté
+
+- **232 exercices** (29 séries) : 776 en tout, 34 notions, 97 séries.
+  - Français : dialogue et ponctuation, amélioration d'un texte, lecture entre les lignes, orthographe des mots.
+  - Mathématiques : données et graphiques, programmation, opérations posées, problèmes de synthèse, écritures d'un nombre.
+  - Premiers exercices par notion en EMC, arts plastiques, musique, EPS et vie affective et relationnelle.
+  - Séries supplémentaires en histoire, géographie, sciences et anglais.
+- **7 dictées** (12 en tout), de 70 mots au moins, ajoutées après les anciennes.
+- **9 sujets d'écriture** (12 en tout), chacun avec sa liste de relecture.
+
+### Non modifié
+
+- Leçons, anciens exercices, scores, textes écrits et numéros des dictées et sujets existants.
+
+### Vérifié
+
+- Dans Chromium, en local : toutes les séries jouées (réponses fausses puis justes), calculs refaits par le test, 12 dictées écoutées avec une voix simulée, 12 sujets ouverts et enregistrés. Autres tests : 0 échec.
+- `tests/dictation.test.js` accepte une plage (`1-3`), pour être lancé en parallèle. Son contrôle du découpage tolère l'espace avant « ? » et « : ».
+- **Non vérifié** : tablette, vraie voix sur les nouvelles dictées, relecture par un enseignant.
+
 ## V149 — douze textes de lecture CM2 (23 décembre 2026)
 
 ### Ajouté

@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 149</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 150</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -216,11 +216,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V149 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V150 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="149";
+const APP_VERSION="150";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -3444,12 +3444,28 @@ const dictationBank=[
  {title:"Une journée au musée",level:"Intermédiaire",text:"Mercredi matin, notre classe a visité un musée passionnant. La guide nous a présenté des objets anciens et de magnifiques tableaux. Nous avons observé chaque détail avant de prendre des notes. Dans la dernière salle, des statues immenses semblaient nous regarder. Mes camarades ont posé de nombreuses questions, et la guide leur a répondu avec patience. À midi, nous avons mangé nos sandwichs dans le parc. Le soir, j'ai raconté cette belle sortie à mes parents, qui m'ont écouté attentivement.",focus:"Accords, passé composé et homophones."},
  {title:"Le voyage inattendu",level:"Défi",text:"Lorsque le train entra dans la petite gare, Élise aperçut un sac oublié sur le quai. Elle prévint aussitôt le contrôleur, qui rechercha son propriétaire avant le départ du prochain train. Les voyageurs pressés passaient sans rien remarquer. Soudain, une vieille dame accourut, essoufflée et inquiète. Elle avait posé ses affaires pour acheter un billet, puis elle les avait oubliées. Quand elle reconnut son sac, son visage s'éclaira. Elle remercia chaleureusement la jeune fille et lui offrit quelques bonbons à la menthe. Élise remonta dans son wagon, fière d'avoir rendu service.",focus:"Imparfait, passé simple, accords et ponctuation."},
  {title:"La tempête sur la côte",level:"Intermédiaire",text:"Depuis hier soir, un vent violent souffle sur la côte. Les vagues énormes se brisent contre les rochers noirs et projettent de l'écume jusqu'au phare. Les pêcheurs ont attaché solidement leurs bateaux dans le port. Derrière les vitres, les habitants regardent le ciel gris avec inquiétude. Les mouettes, courageuses, luttent contre les rafales. Demain, quand la mer sera calmée, les enfants iront ramasser les coquillages et les algues sur la plage.",focus:"Présent, futur, accord sujet-verbe et accords de l'adjectif."},
- {title:"Les explorateurs de la forêt",level:"Défi",text:"Chaque automne, mes cousins et moi partons explorer la grande forêt derrière la ferme de nos grands-parents. Nous marchons longtemps sur des sentiers étroits, couverts de feuilles rousses et dorées. Parfois, un écureuil traverse le chemin et disparaît dans les branches. L'année dernière, nous avions découvert une vieille cabane abandonnée, dont le toit était recouvert de mousse. Nous y avons installé un banc, une table et une petite lanterne. Désormais, c'est notre refuge secret, et personne ne connaît son emplacement.",focus:"Temps du passé, accords dans le groupe nominal, mots invariables."}
+ {title:"Les explorateurs de la forêt",level:"Défi",text:"Chaque automne, mes cousins et moi partons explorer la grande forêt derrière la ferme de nos grands-parents. Nous marchons longtemps sur des sentiers étroits, couverts de feuilles rousses et dorées. Parfois, un écureuil traverse le chemin et disparaît dans les branches. L'année dernière, nous avions découvert une vieille cabane abandonnée, dont le toit était recouvert de mousse. Nous y avons installé un banc, une table et une petite lanterne. Désormais, c'est notre refuge secret, et personne ne connaît son emplacement.",focus:"Temps du passé, accords dans le groupe nominal, mots invariables."},
+ {title:"Le marché du samedi",level:"Facile",text:"Chaque samedi, ma grand-mère va au marché avec son grand panier. Elle choisit des tomates bien rouges, des poires sucrées et un gros fromage. Les marchands crient les prix et plaisantent avec les clients. Un musicien joue de l'accordéon près de la fontaine. Je goûte une olive, puis une tranche de melon. Quand le panier est plein, nous rentrons à pied. Nos bras sont fatigués, mais nous sommes contents. Demain, elle préparera une bonne soupe.",focus:"Présent, pluriel des noms, a / à et son / sont."},
+ {title:"La classe découverte",level:"Intermédiaire",text:"Au mois de mai, nous sommes partis cinq jours à la montagne. Le premier matin, nous avons chaussé de lourdes bottes et nous avons suivi le guide. Les filles sont arrivées les premières au refuge. De là-haut, les maisons semblaient minuscules. Une marmotte est sortie de son terrier, puis elle a disparu entre deux rochers. Le soir, fatigués et heureux, nous avons écrit des cartes à nos familles. Personne n'a oublié ce beau voyage.",focus:"Passé composé avec avoir et être, accord du participe passé."},
+ {title:"Quand j'étais petit",level:"Intermédiaire",text:"Quand j'étais petit, nous habitions une maison près de la rivière. Le dimanche, mon père réparait sa vieille barque pendant que ma sœur et moi ramassions des galets. Nous les rangions par couleur dans des boîtes en carton. Les voisins venaient souvent goûter chez nous. Ils apportaient des tartes encore chaudes. L'été, les grillons chantaient jusqu'à la nuit et personne ne voulait aller dormir. Ces longues soirées sentaient l'herbe coupée.",focus:"Imparfait, accord sujet-verbe et homophones."},
+ {title:"Demain, dans l'espace",level:"Intermédiaire",text:"Un jour, des astronautes partiront peut-être vers Mars. Leur voyage durera plusieurs mois. Ils devront emporter de l'eau, de la nourriture et des outils solides. À travers les hublots, la Terre deviendra un petit point bleu. Les messages mettront de longues minutes à arriver. Les voyageurs feront du sport chaque jour, car leurs muscles perdraient vite leur force. Auras-tu envie de les accompagner ? Pour l'instant, les ingénieurs construisent et testent leurs fusées.",focus:"Futur, mots invariables et accords dans le groupe nominal."},
+ {title:"Le renard et la ferme",level:"Défi",text:"Cette nuit-là, un renard affamé s'approcha de la ferme endormie. Il avait marché longtemps dans la neige et ses pattes étaient gelées. Prudemment, il longea le mur, flaira l'air et s'arrêta. Une lumière venait de s'allumer. La fermière ouvrit la porte, aperçut l'animal et ne bougea plus. Ils se regardèrent un long moment. Puis elle posa une écuelle sur le seuil et rentra sans bruit. Au matin, l'écuelle était vide.",focus:"Passé simple, plus-que-parfait et imparfait dans un récit."},
+ {title:"Les abeilles",level:"Défi",text:"Les abeilles que nous observons dans les jardins jouent un rôle essentiel. En cherchant du nectar, elles transportent le pollen d'une fleur à l'autre. Grâce à elles, de nombreux arbres fruitiers donnent des récoltes abondantes. Pourtant, certaines plantes sauvages disparaissent et des produits toxiques affaiblissent les colonies. Chacun peut agir : il suffit de laisser pousser quelques fleurs, même sur un balcon étroit. Ces petits gestes, répétés partout, deviennent vraiment utiles.",focus:"Accords éloignés, doubles consonnes et vocabulaire scientifique."},
+ {title:"Une lettre retrouvée",level:"Défi",text:"En vidant l'armoire de mon arrière-grand-père, nous avons découvert une enveloppe jaunie. La lettre qu'elle contenait était datée de novembre 1917. L'écriture, fine et régulière, avait pâli. Un soldat y racontait le froid, la boue et les amis qu'il avait perdus. Il demandait des nouvelles de la ferme et promettait de revenir. Ma mère l'a relue deux fois, puis elle l'a soigneusement rangée dans un cadre. Nous la regardons souvent.",focus:"Accord du participe passé avec avoir (COD placé avant), imparfait et ponctuation."}
 ];
 const writingPrompts=[
  {title:"Raconter une aventure",prompt:"Tu découvres une porte mystérieuse dans un endroit que tu connais. Raconte ce qui se passe ensuite.",checks:["J'ai un début qui présente le lieu et les personnages","Les événements sont racontés dans un ordre logique","J'utilise des paragraphes et des connecteurs","Mes verbes sont conjugués correctement","J'ai relu l'orthographe et la ponctuation"]},
  {title:"Décrire un lieu",prompt:"Décris un lieu réel ou imaginaire dans lequel on aimerait se promener. Fais appel aux cinq sens.",checks:["Je situe le lieu","Je donne des détails précis","J'utilise des adjectifs variés","Mes phrases sont bien ponctuées","J'évite les répétitions"]},
- {title:"Donner son opinion",prompt:"Penses-tu que les élèves devraient avoir davantage de temps pour lire à l'école ? Donne ton avis avec au moins deux arguments et un exemple.",checks:["J'annonce clairement mon opinion","Je donne au moins deux arguments","J'ajoute un exemple","J'organise mon texte","Je termine par une conclusion"]}
+ {title:"Donner son opinion",prompt:"Penses-tu que les élèves devraient avoir davantage de temps pour lire à l'école ? Donne ton avis avec au moins deux arguments et un exemple.",checks:["J'annonce clairement mon opinion","Je donne au moins deux arguments","J'ajoute un exemple","J'organise mon texte","Je termine par une conclusion"]},
+ {title:"Écrire un dialogue",prompt:"Deux objets de ta trousse se disputent pour savoir lequel est le plus utile. Écris leur conversation, avec au moins six répliques.",checks:["J'ouvre et je ferme les guillemets", "Je vais à la ligne avec un tiret à chaque changement de personnage", "Je varie les verbes de parole", "Chaque personnage donne des arguments", "Ma scène a une fin"]},
+ {title:"Faire un portrait",prompt:"Fais le portrait d'une personne que tu admires, réelle ou imaginaire. Décris son physique, son caractère et une de ses habitudes.",checks:["Je présente la personne", "Je décris au moins trois détails physiques", "Je montre son caractère par un exemple", "Mes adjectifs sont accordés", "J'évite de répéter « il a » et « il est »"]},
+ {title:"Écrire une lettre",prompt:"Écris à un ami qui a déménagé loin de chez toi. Raconte-lui ce qui a changé et pose-lui des questions.",checks:["J'écris le lieu et la date", "Je commence par une formule d'appel", "Je raconte au moins deux nouvelles", "Je pose au moins deux questions", "Je termine par une formule et ma signature"]},
+ {title:"Imaginer la suite",prompt:"« Quand Naïm ouvrit les yeux, le village était désert. Sur la table, une horloge tournait à l'envers. » Écris la suite de cette histoire.",checks:["Ma suite est logique avec le début", "Je reste au passé (passé simple et imparfait)", "Il y a un problème à résoudre", "Mon histoire a une fin", "J'ai vérifié mes accords sujet-verbe"]},
+ {title:"Écrire un conte",prompt:"Écris un conte qui commence par « Il était une fois ». Ton héros doit surmonter une épreuve avec l'aide d'un objet magique.",checks:["Je présente le héros et le lieu", "Un événement déclenche l'histoire", "L'objet magique est utile", "L'épreuve est résolue", "Je termine par une situation finale"]},
+ {title:"Expliquer comment faire",prompt:"Explique à quelqu'un qui n'y a jamais joué les règles d'un jeu que tu connais bien.",checks:["J'indique le nombre de joueurs et le matériel", "J'explique le but du jeu", "Mes étapes sont dans l'ordre", "J'utilise l'impératif ou l'infinitif du début à la fin", "Quelqu'un qui ne connaît pas le jeu peut comprendre"]},
+ {title:"Raconter un souvenir",prompt:"Raconte un moment où tu as été fier ou fière de toi. Explique ce que tu ressentais.",checks:["Je dis où et quand cela se passe", "Les actions sont dans l'ordre", "Je nomme mes émotions", "J'emploie le passé composé et l'imparfait", "Je conclus par ce que j'ai appris"]},
+ {title:"Écrire un article",prompt:"Écris un court article pour le journal de l'école sur un événement récent : sortie, fête, rencontre sportive…",checks:["J'ai un titre qui donne envie de lire", "Je réponds à : qui, quoi, où, quand", "J'explique pourquoi ou comment", "Je cite les paroles de quelqu'un", "Je reste précis et exact"]},
+ {title:"Écrire un poème",prompt:"Écris un poème de huit vers au moins sur une saison. Utilise deux comparaisons avec « comme ».",checks:["J'ai écrit au moins huit vers", "Je vais à la ligne à chaque vers", "J'ai deux comparaisons", "J'utilise des mots liés aux sens", "J'ai lu mon poème à voix haute"]}
 ];
 const readingTexts = [{"id":"carnet","title":"Le carnet retrouvé","level":"Accessible","focus":"Repérer les informations explicites et faire une inférence prudente.","text":"En rangeant la cabane de son grand-père, Lina découvrit un petit carnet coincé derrière une caisse. La couverture était usée et plusieurs pages portaient des dessins de plantes. Sur la première page, une date : 1987. Lina reconnut le nom du vieux jardin situé au bout du chemin. Elle décida d'apporter le carnet à son grand-père avant de retourner explorer la cabane.","questions":[["Où Lina trouve-t-elle le carnet ?",["Dans la cabane de son grand-père","Dans la cour de l'école","Au fond du jardin"],0,"Le carnet était coincé derrière une caisse dans la cabane."],["Que trouve-t-on sur plusieurs pages ?",["Des recettes","Des dessins de plantes","Des cartes routières"],1,"Le texte précise que plusieurs pages portent des dessins de plantes."],["Quel indice montre que Lina connaît le jardin ?",["Elle reconnaît son nom","Elle l'a construit","Elle y habite"],0,"Elle reconnaît le nom du jardin situé au bout du chemin."],["Que décide-t-elle de faire ?",["Jeter le carnet","Le cacher","Le montrer à son grand-père"],2,"Elle décide de l'apporter à son grand-père."]],"open":"Pourquoi ce carnet pourrait-il intéresser le grand-père de Lina ? Justifie avec un indice.","model":"Le carnet peut intéresser son grand-père parce qu'il était caché dans sa cabane et qu'il contient des dessins de plantes liés au vieux jardin. Le texte ne précise toutefois pas à qui il appartenait."},{"id":"mare","title":"Une mare qui change","level":"Intermédiaire","focus":"Comprendre les relations de cause à effet et le vocabulaire en contexte.","text":"Au début du printemps, la mare du parc était presque invisible sous les feuilles mortes. Les bénévoles ont dégagé une partie de la berge sans retirer toutes les plantes. Quelques semaines plus tard, des insectes étaient revenus et deux grenouilles avaient été observées. Les bénévoles ont alors installé un panneau demandant aux visiteurs de rester sur le sentier afin de préserver les animaux.","questions":[["Comment était la mare au début du printemps ?",["Recouverte en partie de feuilles mortes","Complètement asséchée","Entourée d'une clôture neuve"],0,"Le texte dit qu'elle était presque invisible sous les feuilles mortes."],["Qu'ont fait les bénévoles ?",["Retiré toutes les plantes","Dégagé une partie de la berge","Déplacé les grenouilles"],1,"Ils ont dégagé une partie de la berge en conservant des plantes."],["Que signifie « préserver » ?",["Protéger","Déplacer","Compter"],0,"Préserver les animaux signifie les protéger."],["Pourquoi rester sur le sentier ?",["Pour protéger les animaux et leur milieu","Pour accélérer la promenade","Pour cacher la mare"],0,"Le panneau vise à limiter les dérangements autour de la mare."]],"open":"Explique ce que les bénévoles ont fait et ce qui a été observé ensuite, sans inventer d'information.","model":"Ils ont dégagé une partie de la berge tout en laissant des plantes. Quelques semaines plus tard, des insectes et des grenouilles ont été observés. Le texte présente cette succession sans détailler toutes les causes."},{"id":"sentier","title":"Le sentier après l'orage","level":"Défi","focus":"Faire une inférence prudente et justifier une réponse à partir d'indices.","text":"Le groupe s'arrêta au croisement. Le balisage rouge et blanc était encore visible, mais un ruisseau débordait sur le chemin le plus court. Nora consulta la carte tandis que le guide observait le ciel. De gros nuages s'accrochaient aux sommets. « Nous prendrons le sentier du bas, plus long mais éloigné du torrent », annonça-t-il. Personne ne protesta ; chacun rangea sa gourde et resserra les lacets de ses chaussures.","questions":[["Quel problème rencontre le groupe ?",["Le balisage a disparu","Un ruisseau déborde sur le chemin","La carte est perdue"],1,"Le ruisseau déborde sur le chemin le plus court."],["Pourquoi le guide choisit-il un autre sentier ?",["Il est plus court","Il évite le torrent","Il mène au sommet"],1,"Le sentier choisi est éloigné du torrent."],["Que peut-on déduire de la météo ?",["Le temps pourrait se dégrader","Le soleil va forcément revenir","La neige tombe déjà"],0,"Les gros nuages suggèrent un temps menaçant, sans certitude absolue."],["Pourquoi le groupe resserre-t-il ses lacets ?",["Pour se préparer à poursuivre la marche","Pour rentrer immédiatement","Pour traverser le ruisseau"],0,"Le groupe se prépare à continuer sur un autre sentier."]],"open":"Explique pourquoi la décision du guide est prudente. Donne deux indices précis.","model":"Le ruisseau déborde sur le chemin le plus court, ce qui peut rendre le passage dangereux. De gros nuages sont visibles et le sentier choisi est éloigné du torrent. Ces indices justifient le détour."}];
 
@@ -5374,7 +5390,25 @@ const exerciseNotions=[
    ["Qu'est-ce que la Shoah ?",["Le génocide des Juifs d'Europe par les nazis","Une bataille navale","Un traité de paix"],"Environ six millions de Juifs ont été assassinés."],
    ["Que se passe-t-il le 6 juin 1944 ?",["Le débarquement allié en Normandie","La capitulation de l'Allemagne","L'appel de De Gaulle"],"La guerre se termine en Europe le 8 mai 1945."],
    ["En quelle année est signé le traité de Rome, qui crée la Communauté économique européenne ?","1957","C'est douze ans après la fin de la guerre.","1945 + 12 = 1957. Six pays le signent.","1945+12"],
-   ["Pourquoi des pays d'Europe se rapprochent-ils après 1945 ?",["Pour garantir la paix et se reconstruire","Pour préparer une guerre","Pour supprimer leurs langues"],"Coopérer rend une nouvelle guerre entre eux plus difficile."]]}]},
+   ["Pourquoi des pays d'Europe se rapprochent-ils après 1945 ?",["Pour garantir la paix et se reconstruire","Pour préparer une guerre","Pour supprimer leurs langues"],"Coopérer rend une nouvelle guerre entre eux plus difficile."]]},
+  {id:"his-3",icon:"⚙️",title:"L'âge industriel de près",goal:"Comprendre les changements du travail et de la vie.",items:[
+   ["Qu'est-ce qui remplace souvent l'atelier de l'artisan au XIXe siècle ?", ["L'usine", "Le château", "Le marché"], "Machines et ouvriers y sont réunis en grand nombre."],
+   ["Comment étaient les journées des ouvriers au XIXe siècle ?", ["Longues et souvent dangereuses", "Courtes et bien payées", "Limitées à la matinée"], "Des enfants travaillaient aussi, avant que des lois ne l'interdisent peu à peu."],
+   ["Que limite la loi de 1841 en France ?", ["Le travail des enfants", "La vitesse des trains", "Le prix du pain"], "C'est une première loi, encore mal appliquée."],
+   ["À quoi sert un syndicat ?", ["À défendre les droits des travailleurs", "À fabriquer des machines", "À élire le Président"], "Les syndicats sont autorisés en France en 1884."],
+   ["Quel monument est construit pour l'Exposition universelle de 1889 ?", ["La tour Eiffel", "L'Arc de triomphe", "Le Louvre"], "Elle célèbre aussi les cent ans de la Révolution française."],
+   ["Quel savant met au point un vaccin contre la rage en 1885 ?", ["Louis Pasteur", "Victor Hugo", "Jules Ferry"], "Le jeune Joseph Meister est l'un des premiers soignés."],
+   ["Combien d'années séparent 1789 de 1889 ?", "100", "C'est un siècle.", "1889 − 1789 = 100 ans.", "1889-1789"],
+   ["Quand commence le XXe siècle ?", ["En 1901", "En 2000", "En 1801"], "Le XIXe siècle va de 1801 à 1900."]]},
+  {id:"his-4",icon:"🕯️",title:"La France de 1914 à nos jours",goal:"Remettre les événements dans l'ordre et les expliquer.",items:[
+   ["Mets dans l'ordre : 1. Débarquement 2. Appel du 18 juin 3. Armistice de 1918", ["3, 2, 1", "1, 2, 3", "2, 3, 1"], "1918, puis 1940, puis 1944."],
+   ["Pendant la Première Guerre mondiale, qui remplace souvent les hommes partis au front ?", ["Les femmes", "Les touristes", "Les robots"], "Elles travaillent dans les champs, les usines et les services."],
+   ["Combien d'années a duré la Première Guerre mondiale, de 1914 à 1918 ?", "4", "Calcule l'écart entre les deux dates.", "1918 − 1914 = 4 ans.", "1918-1914"],
+   ["Quel régime français collabore avec l'Allemagne nazie à partir de 1940 ?", ["Le régime de Vichy", "La Cinquième République", "La Commune de Paris"], "Il est dirigé par Philippe Pétain."],
+   ["Qui unifie les mouvements de la Résistance en 1943 ?", ["Jean Moulin", "Philippe Pétain", "Louis Pasteur"], "Il est arrêté et meurt en 1943 après avoir été torturé."],
+   ["Que risquaient les personnes qui cachaient des Juifs ?", ["L'arrestation, la déportation ou la mort", "Une simple remarque", "Rien"], "Beaucoup de Justes ont pourtant agi."],
+   ["En quelle année la Cinquième République est-elle fondée ?", "1958", "C'est un an après le traité de Rome.", "La Constitution actuelle date du 4 octobre 1958."],
+   ["Depuis quelle année paie-t-on en pièces et billets en euros ?", ["2002", "1992", "1958"], "L'euro existe depuis 1999, mais les pièces et les billets arrivent en 2002."]]}]},
  {id:"geographie",subject:"geo",icon:"🌍",title:"Géographie de tous les jours",lessons:["Se déplacer en France et dans le monde ; lire une carte ; espaces urbains et ruraux","Communiquer grâce à Internet","Mieux habiter","Produire, consommer et réduire les déchets","Lire une carte : légende, échelle et orientation","Les espaces urbains et ruraux en France","Développement durable et préservation des ressources"],series:[
   {id:"gge-1",icon:"🗺️",title:"Cartes et territoires",goal:"Lire une carte et décrire un espace.",items:[
    ["À quoi sert la légende d'une carte ?",["À expliquer les couleurs et les symboles","À donner le titre","À indiquer le nord"],"Sans légende, on ne peut pas interpréter les symboles."],
@@ -5393,8 +5427,17 @@ const exerciseNotions=[
    ["Tout le monde a-t-il le même accès à Internet dans le monde ?",["Non, il existe de fortes inégalités","Oui, partout pareil"],"L'équipement, le réseau et le prix varient beaucoup."],
    ["Que signifie « acheter local » ?",["Acheter un produit fabriqué ou cultivé près de chez soi","Acheter le moins cher","Acheter sur Internet"],"Cela réduit souvent le transport, mais la saison compte aussi."],
    ["Pour 2 km en ville, quel trajet rejette le moins de CO₂ ?",["À vélo","En voiture","En scooter à essence"],"Le vélo ne brûle pas de carburant."],
-   ["Que devient le compost ?",["Un produit qui enrichit la terre","Du plastique","Du verre"],"Les épluchures se décomposent grâce à de petits êtres vivants."]]}]},
- {id:"sciences",subject:"sci",icon:"🔬",title:"Sciences : comprendre et raisonner",lessons:["La matière et ses états","L'énergie et l'électricité","Le vivant et le corps humain","La Terre et les risques","Mélanges, solutions et séparation","Concevoir une expérience et rédiger un compte rendu","Les chaînes alimentaires et les relations entre êtres vivants","La Lune, ses phases et le système Soleil-Terre-Lune","La digestion : le trajet des aliments","Les circuits électriques : réaliser et expliquer un montage","Le mouvement : trajectoire et vitesse","Météo et climat : observer, comparer, distinguer"],series:[
+   ["Que devient le compost ?",["Un produit qui enrichit la terre","Du plastique","Du verre"],"Les épluchures se décomposent grâce à de petits êtres vivants."]]},
+  {id:"gge-3",icon:"🚆",title:"Se déplacer et communiquer",goal:"Raisonner sur des trajets et des choix.",items:[
+   ["Quel est le moyen le plus adapté pour traverser l'Atlantique en une journée ?", ["L'avion", "Le train", "Le bus"], "Un cargo met plusieurs jours, et parfois plus d'une semaine."],
+   ["Une gare où l'on change de train, de bus et de tramway est…", ["un pôle d'échanges", "une autoroute", "une zone rurale"], "On y passe facilement d'un transport à l'autre."],
+   ["Habiter en périphérie et travailler au centre-ville crée…", ["des déplacements quotidiens", "des marées", "des frontières"], "On parle de migrations pendulaires, comme le balancier d'une pendule."],
+   ["Combien de continents compte-t-on le plus souvent avec l'Océanie, l'Antarctique et les deux Amériques réunies ?", "6", "Europe, Asie, Afrique, Amérique…", "Europe, Asie, Afrique, Amérique, Océanie, Antarctique."],
+   ["Quelle est la capitale de l'Allemagne ?", ["Berlin", "Munich", "Vienne"], "Vienne est la capitale de l'Autriche."],
+   ["Quelle chaîne de montagnes sépare la France de l'Espagne ?", ["Les Pyrénées", "Les Alpes", "Le Jura"], "Les Alpes nous séparent surtout de l'Italie et de la Suisse."],
+   ["Quel est l'intérêt du covoiturage ?", ["Moins de voitures sur la route", "Des trajets plus longs", "Plus de carburant utilisé"], "Plusieurs personnes partagent un seul véhicule."],
+   ["Pour bien protéger un mot de passe, il faut…", ["le garder pour soi et le choisir difficile à deviner", "le donner à ses amis", "prendre son prénom"], "Seuls les parents peuvent avoir besoin de le connaître."]]}]},
+ {id:"sciences",subject:"sci",icon:"🔬",title:"Sciences : comprendre et raisonner",lessons:["La matière et ses états","L'énergie et l'électricité","Le vivant et le corps humain","La Terre et les risques","Mélanges, solutions et séparation","Concevoir une expérience et rédiger un compte rendu","Les chaînes alimentaires et les relations entre êtres vivants","La Lune, ses phases et le système Soleil-Terre-Lune","La digestion : le trajet des aliments","Les circuits électriques : réaliser et expliquer un montage","Le mouvement : trajectoire et vitesse","Météo et climat : observer, comparer, distinguer","Les objets techniques : besoin, fonction et matériaux","Concevoir un objet technique : du besoin au prototype","Préserver la biodiversité et comprendre les impacts humains","CM1 • Matière, mouvements et signaux : observer et mesurer","CM1 • Unité et diversité du vivant : classer les espèces","CM1 • Reproduction, croissance et développement des animaux","CM1 • Les écosystèmes et les réseaux alimentaires","CM1 • Le cerveau : quelques grandes fonctions","CM1 • Objets techniques : besoins, fonctionnement et programmation"],series:[
   {id:"sci-1",icon:"⚗️",title:"Matière, énergie, expériences",goal:"Prévoir un résultat et le justifier.",items:[
    ["Comment s'appelle le passage de l'état liquide à l'état solide ?",["La solidification","La fusion","La vaporisation"],"La fusion est le passage inverse, de solide à liquide."],
    ["On dissout 10 g de sel dans 200 g d'eau. Quelle est la masse du mélange ? … g","210","Le sel a-t-il disparu ?","Le sel n'est plus visible, mais il est toujours là : 200 + 10 = 210 g.","200+10"],
@@ -5412,7 +5455,25 @@ const exerciseNotions=[
    ["Pourquoi y a-t-il le jour et la nuit ?",["La Terre tourne sur elle-même","Le Soleil tourne autour de la Terre","La Lune cache le Soleil"],"Un tour dure environ 24 heures."],
    ["La Lune brille parce qu'elle…",["renvoie la lumière du Soleil","produit sa lumière","est très chaude"],"Elle n'est pas une source de lumière."],
    ["« Il pleut aujourd'hui à Nantes » décrit…",["la météo","le climat"],"Le climat se décrit sur de longues périodes, environ 30 ans."],
-   ["Qu'est-ce qu'un séisme ?",["Un tremblement de terre","Une éruption","Une inondation"],"Il vient d'une rupture brutale de roches en profondeur."]]}]},
+   ["Qu'est-ce qu'un séisme ?",["Un tremblement de terre","Une éruption","Une inondation"],"Il vient d'une rupture brutale de roches en profondeur."]]},
+  {id:"sci-3",icon:"🔩",title:"Objets techniques",goal:"Relier besoin, fonction, matériau et énergie.",items:[
+   ["À quel besoin répond un parapluie ?", ["Se protéger de la pluie", "Se déplacer", "S'éclairer"], "Le besoin explique pourquoi l'objet existe."],
+   ["Pourquoi le manche d'une casserole est-il souvent en plastique ou en bois ?", ["Ils conduisent mal la chaleur", "Ils sont magnétiques", "Ils fondent vite"], "On évite ainsi de se brûler."],
+   ["Quel matériau est transparent ?", ["Le verre", "L'acier", "Le carton"], "C'est pourquoi on l'utilise pour les vitres."],
+   ["Un prototype sert à…", ["tester une idée avant de fabriquer", "vendre tout de suite", "décorer"], "On l'améliore après les essais."],
+   ["À quoi sert un capteur dans un objet automatique ?", ["À détecter une information", "À stocker de l'eau", "À décorer"], "Par exemple, détecter qu'une personne approche d'une porte."],
+   ["Qu'est-ce qui transforme l'énergie du vent en électricité ?", ["Une éolienne", "Une pile", "Un thermomètre"], "Le vent fait tourner les pales, qui entraînent un générateur."],
+   ["Dans une lampe de poche, quel est le rôle de l'interrupteur ?", ["Ouvrir ou fermer le circuit", "Produire l'énergie", "Colorer la lumière"], "La pile fournit l'énergie."],
+   ["Une roue dentée de 30 dents fait un tour et entraîne une roue de 10 dents. Combien de tours fait la petite roue ?", "3", "Combien de fois 10 dents dans 30 dents ?", "30 ÷ 10 = 3 tours.", "30/10"]]},
+  {id:"sci-4",icon:"🦋",title:"Biodiversité et classement",goal:"Classer selon ce que les êtres vivants possèdent.",items:[
+   ["Qu'est-ce que la biodiversité ?", ["La diversité des êtres vivants et de leurs milieux", "Le nombre d'usines", "La météo d'un pays"], "Elle comprend les espèces, les milieux et les différences entre individus."],
+   ["Quel point commun permet de classer ensemble le chat, la baleine et l'humain ?", ["Ils ont des mamelles et allaitent", "Ils vivent sur terre", "Ils ont des plumes"], "Ce sont des mammifères."],
+   ["Combien de pattes a un insecte ?", "6", "Compte trois paires.", "3 × 2 = 6 pattes. L'araignée en a 8 : ce n'est pas un insecte.", "3*2"],
+   ["Un animal qui a une colonne vertébrale est…", ["un vertébré", "un insecte", "un mollusque"], "Poissons, oiseaux, grenouilles et mammifères sont des vertébrés."],
+   ["Comment appelle-t-on la transformation de la chenille en papillon ?", ["La métamorphose", "La digestion", "La migration"], "Le corps change complètement de forme."],
+   ["À quoi servent les abeilles quand elles vont de fleur en fleur ?", ["À la pollinisation", "À l'arrosage", "À la coupe des fleurs"], "Le pollen transporté permet la formation des fruits et des graines."],
+   ["Que peut-il se passer si l'on supprime une espèce d'un réseau alimentaire ?", ["D'autres espèces sont touchées", "Rien, jamais", "Toutes grandissent"], "Les êtres vivants dépendent les uns des autres."],
+   ["Quel organe commande tes mouvements volontaires ?", ["Le cerveau", "L'estomac", "Le poumon"], "Le message passe par les nerfs jusqu'aux muscles."]]}]},
  {id:"anglais",subject:"eng",icon:"🇬🇧",title:"English practice",lessons:["Se présenter","Les goûts et les loisirs","La routine et l'heure","Parler de ses habitudes et de sa journée","Comprendre des consignes et dialogues en anglais","Décrire une personne en anglais","Parler de ses capacités et demander de l'aide"],series:[
   {id:"ang-1",icon:"👋",title:"Se présenter et décrire",goal:"Utiliser be, have got, he et she.",items:[
    ["« How old are you? » Quelle réponse convient ?",["I'm ten.","I have ten.","I'm fine."],"En anglais, on dit « je suis dix » : on emploie be pour l'âge."],
@@ -5431,7 +5492,233 @@ const exerciseNotions=[
    ["Complète : I can … (swim / to swim / swimming)","swim","Après can, le verbe ne change pas.","I can swim : pas de to ni de -ing."],
    ["« Can you help me? » Quelle réponse est polie et correcte ?",["Yes, of course.","Yes, I am.","Yes, I like."],"Avec can, on répond « Yes, of course » ou « Yes, I can »."],
    ["Quel jour vient après Tuesday ?","Wednesday","Il contient un d qu'on n'entend pas.","Tuesday, Wednesday, Thursday."],
-   ["« I get up at seven, then I have breakfast. » Que fait-on en premier ?",["On se lève","On prend le petit déjeuner","On va à l'école"],"Get up = se lever ; then = ensuite."]]}]}
+   ["« I get up at seven, then I have breakfast. » Que fait-on en premier ?",["On se lève","On prend le petit déjeuner","On va à l'école"],"Get up = se lever ; then = ensuite."]]},
+  {id:"ang-3",icon:"🔢",title:"Numbers, days and colours",goal:"Réviser les mots de tous les jours.",items:[
+   ["Écris en lettres, en anglais : 12", "twelve", "Il commence par tw-.", "Eleven, twelve, thirteen."],
+   ["Écris en chiffres : thirty", "30", "Ne confonds pas avec thirteen (13).", "Thirty = 30.", "30"],
+   ["Écris en chiffres : fifteen", "15", "-teen indique un nombre entre 13 et 19.", "Fifteen = 15, fifty = 50.", "15"],
+   ["Quel jour est « Thursday » ?", ["jeudi", "mardi", "samedi"], "Tuesday = mardi, Thursday = jeudi."],
+   ["Quel mois est « July » ?", ["juillet", "juin", "janvier"], "June = juin, July = juillet."],
+   ["Traduis : jaune", "yellow", "Il y a deux l.", "Yellow."],
+   ["Quelle saison est « spring » ?", ["le printemps", "l'automne", "l'hiver"], "Autumn = automne, winter = hiver, summer = été."],
+   ["Quelle est la bonne écriture ?", ["Monday, 5th May", "monday, 5th may", "Monday, 5th may"], "En anglais, les jours et les mois prennent une majuscule."]]},
+  {id:"ang-4",icon:"❓",title:"Poser des questions",goal:"Choisir le bon mot interrogatif et le bon auxiliaire.",items:[
+   ["… is your name? (quel)", "what", "On l'emploie aussi dans « … time is it? »", "What is your name?"],
+   ["… is your birthday? (quand)", "when", "Il commence par wh-.", "When is your birthday?"],
+   ["… is your teacher? (qui)", "who", "Trois lettres, wh-.", "Who is your teacher?"],
+   ["Complète : … you like apples?", ["Do", "Are", "Is"], "Avec le verbe like et you, la question commence par do."],
+   ["Complète : … he play football?", ["Does", "Do", "Is"], "Avec he, she, it : does, et le verbe perd son s."],
+   ["« Do you like music? » Quelle réponse est correcte ?", ["Yes, I do.", "Yes, I like.", "Yes, I am."], "On reprend l'auxiliaire do."],
+   ["« How much is it? » demande…", ["le prix", "l'âge", "l'heure"], "How much = combien, pour un prix."],
+   ["« How many brothers have you got? » demande…", ["combien de frères tu as", "comment vont tes frères", "quel âge ont tes frères"], "How many s'emploie avec ce qu'on peut compter."]]},
+  {id:"ang-5",icon:"📖",title:"Lire et comprendre",goal:"Trouver l'information dans un petit texte.",items:[
+   ["« Hi! I'm Emma. I'm eleven and I live in Dublin. » Où habite Emma ?", ["À Dublin", "À Londres", "À Paris"], "I live in Dublin. C'est la capitale de l'Irlande."],
+   ["« I've got two cats and a dog. » Combien d'animaux ?", "3", "Additionne les chats et le chien.", "2 + 1 = 3.", "2+1"],
+   ["« Ben never plays tennis. » Que sait-on de Ben ?", ["Il ne joue jamais au tennis", "Il joue toujours au tennis", "Il joue parfois au tennis"], "Never = jamais, always = toujours, sometimes = parfois."],
+   ["« The book is under the chair. » Où est le livre ?", ["Sous la chaise", "Sur la chaise", "À côté de la chaise"], "Under = sous, on = sur, next to = à côté de."],
+   ["« It's raining. Take your umbrella! » Que faut-il prendre ?", ["Un parapluie", "Un manteau", "Des lunettes"], "Umbrella = parapluie ; it's raining = il pleut."],
+   ["« Open your books at page ten, please. » Que faut-il faire ?", ["Ouvrir son livre à la page 10", "Fermer son livre", "Écrire dix pages"], "Open = ouvrir, close = fermer."],
+   ["« She has long brown hair and green eyes. » De quelle couleur sont ses yeux ?", ["Verts", "Marron", "Bleus"], "Green eyes. Brown décrit ses cheveux."],
+   ["« There are twenty-four pupils in my class. » Combien d'élèves ?", "24", "Twenty = 20.", "20 + 4 = 24.", "20+4"]]}]},
+ // V150 — nouvelles notions et matières
+ {id:"dialogue",subject:"fr",icon:"🗨️",title:"Dialogue, ponctuation et texte",lessons:["Le dialogue et la ponctuation","Réviser et améliorer un texte","Préparer, rédiger et réviser un texte","Planifier et améliorer un texte","Comprendre un texte","Comprendre l'implicite et justifier une réponse"],series:[
+  {id:"dia-1",icon:"🗨️",title:"Ponctuer un dialogue",goal:"Placer guillemets, tirets et signes de fin de phrase.",items:[
+   ["Quel signe ouvre un dialogue dans un récit ?",["Les guillemets «","La parenthèse (","Les points de suspension …"],"On ouvre les guillemets au début et on les ferme à la fin du dialogue."],
+   ["Qu'indique un tiret au début d'une ligne de dialogue ?",["Un autre personnage prend la parole","Le personnage se tait","Le récit est terminé"],"Chaque changement de personnage se marque par un tiret, à la ligne."],
+   ["Quelle phrase est bien ponctuée ?",["Tom demanda : « Où vas-tu ? »","Tom demanda « Où vas-tu. »","Tom demanda, Où vas-tu ?"],"Deux-points, guillemets, majuscule et point d'interrogation."],
+   ["« Je reviens, murmura-t-elle. » Quels mots forment l'incise ?",["murmura-t-elle","je reviens","elle"],"L'incise dit qui parle et comment. Le sujet y est placé après le verbe."],
+   ["Quel verbe convient pour une question ? « Est-ce loin ? … Paul. »",["demanda","répondit","ordonna"],"Une question se demande. Répondre et ordonner ont un autre sens."],
+   ["Où faut-il une virgule ? « Demain nous irons au lac. »",["Après « Demain »","Après « nous »","Après « au »"],"Le complément circonstanciel placé en tête est souvent suivi d'une virgule."],
+   ["Qu'annoncent souvent les deux-points ?",["Une liste ou une parole","La fin du texte","Une question"],"Exemple : « Il faut trois choses : du pain, du sel, de l'eau. »"],
+   ["« On mange, les enfants ! » et « On mange les enfants ! » : que change la virgule ?",["Le sens de la phrase","Seulement la vitesse de lecture","Rien du tout"],"Avec la virgule, on parle aux enfants. Sans elle, on les mange !"]]},
+  {id:"dia-2",icon:"🛠️",title:"Améliorer un texte",goal:"Éviter les répétitions et garder un texte clair.",items:[
+   ["« Le renard entra. Le renard avait faim. » Quelle reprise évite la répétition ?",["Le renard entra. L'animal avait faim.","Le renard entra. Elle avait faim.","Le renard entra. Ils avaient faim."],"On peut employer un nom plus général, ou le pronom « il »."],
+   ["« Léa donna un livre à Zoé. Elle le lut le soir même. » Quel est le problème ?",["On ne sait pas bien qui est « elle »","Il manque un verbe","Le temps est faux"],"« Elle » peut désigner Léa ou Zoé. Il vaut mieux répéter le prénom."],
+   ["Dans « Mon oncle a un bateau. Il l'a repeint. », que remplace « l' » ?",["le bateau","mon oncle","la peinture"],"Il a repeint quoi ? Le bateau."],
+   ["Quelle phrase est la plus précise ?",["Le chat se glissa sous la haie.","Le chat alla là-bas.","Le chat fit quelque chose."],"« Se glissa » et « sous la haie » permettent d'imaginer la scène."],
+   ["Quand faut-il changer de paragraphe ?",["Quand on change d'idée, de lieu ou de moment","Toutes les deux lignes","Après chaque verbe"],"Un paragraphe regroupe ce qui va ensemble."],
+   ["Remets dans l'ordre : 1. Enfin, il s'endormit. 2. D'abord, il se brossa les dents. 3. Puis il lut une histoire.",["2, 3, 1","1, 2, 3","3, 2, 1"],"D'abord, puis, enfin : les connecteurs donnent l'ordre."],
+   ["« Hier, il court vite et il gagna. » Que faut-il corriger ?",["court → courut","gagna → gagnera","Hier → Demain"],"Les deux actions du récit doivent être au même temps : il courut et il gagna."],
+   ["Lors de la relecture, quelle question aide à accorder un verbe ?",["Quel est son sujet ?","Combien a-t-il de lettres ?","Est-il joli ?"],"On cherche le sujet, puis on vérifie la terminaison."]]},
+  {id:"dia-3",icon:"🔦",title:"Lire entre les lignes",goal:"Déduire ce que le texte ne dit pas, sans inventer.",items:[
+   ["« Nina posa son parapluie dégoulinant dans l'entrée. » Que peut-on déduire ?",["Il pleut dehors","Il fait nuit","Nina est en retard"],"Un parapluie dégoulinant est mouillé par la pluie. Rien n'indique l'heure."],
+   ["« Il regarda sa montre pour la dixième fois et soupira. » Que ressent-il sans doute ?",["De l'impatience","De la joie","De la peur du noir"],"Regarder sa montre encore et encore et soupirer sont des signes d'impatience."],
+   ["« Les bougies étaient soufflées, il ne restait que des miettes et du papier cadeau. » Que vient-il de se passer ?",["Un anniversaire","Un déménagement","Une panne"],"Bougies, miettes et papier cadeau sont trois indices qui vont ensemble."],
+   ["« Elle enfila sa blouse, prit son stéthoscope et appela le patient suivant. » Quel est son métier ?",["Médecin","Coiffeuse","Peintre"],"Le stéthoscope et le patient le montrent."],
+   ["« Karim ferma la porte sans un mot. » Peut-on affirmer que Karim est en colère ?",["Non, c'est possible, mais rien ne le prouve","Oui, c'est écrit","Oui, il crie"],"Il peut aussi être triste ou fatigué. Il faudrait d'autres indices."],
+   ["« Les feuilles rousses craquaient sous nos pas. » Quelle est la saison la plus probable ?",["L'automne","Le printemps","L'été"],"Les feuilles rousses tombées à terre font penser à l'automne."],
+   ["« Encore toi ! s'exclama le boulanger en riant. Comme d'habitude ? » Que comprend-on ?",["Le client vient souvent","Le client est un voleur","Le boulanger est fâché"],"« Encore toi » et « comme d'habitude » montrent que le client est un habitué."],
+   ["Que faut-il faire pour justifier une réponse sur un texte ?",["Citer ou montrer un passage","Dire « je le sais »","Raconter un souvenir"],"Une bonne justification s'appuie sur les mots du texte."]]}]},
+ {id:"orthographe",subject:"fr",icon:"🖋️",title:"Orthographe des mots",lessons:["Écrire des mots dictés et mémoriser leur orthographe","Réviser l'orthographe à partir de ses erreurs"],series:[
+  {id:"ort-1",icon:"🔡",title:"Écrire le bon son",goal:"Choisir entre c, ç, s, ss, g, ge, gu, m et n.",items:[
+   ["Quelle est la bonne orthographe ?",["une balançoire","une balancoire","une balansoire"],"Devant o, il faut une cédille pour garder le son « s »."],
+   ["« Un … rouge nage dans l'aquarium. »",["poisson","poison","poiçon"],"Entre deux voyelles, un seul s se lit « z » : un poison est tout autre chose !"],
+   ["Quelle est la bonne orthographe ?",["un pigeon","un pigon","un pijeon"],"On ajoute un e pour garder le son « j » devant o."],
+   ["Quelle est la bonne orthographe ?",["une guitare","une gitare","une guittare"],"Devant i, il faut un u pour garder le son « g » dur."],
+   ["Complète avec m ou n : une ja…be","m","Quelle est la lettre suivante ?","Devant m, b et p, on écrit m : jambe."],
+   ["Complète avec m ou n : un bo…bon","n","Ce mot est une exception célèbre.","Bonbon, bonbonne et néanmoins font exception."],
+   ["Quelle est la bonne orthographe ?",["un écureuil","un écureuille","un écureil"],"Nom masculin : -euil, sans -le."],
+   ["Quelle est la bonne orthographe ?",["une abeille","une abeil","une abeile"],"Nom féminin : -eille. Au masculin : un réveil."]]},
+  {id:"ort-2",icon:"🔇",title:"Lettres muettes et doubles",goal:"Retrouver les lettres qu'on n'entend pas.",items:[
+   ["Complète : le blé pousse dans un cham…","p","Pense au mot « champêtre ».","Un champ, champêtre. Le chant d'un oiseau, lui, vient de « chanter »."],
+   ["Complète : un accident sanglant fait couler le san…","g","Pense à « sanglant ».","Sang, sanglant."],
+   ["Complète : un bon… en hauteur (il bondit)","d","Pense au verbe « bondir ».","Un bond, bondir."],
+   ["Quelle est la bonne orthographe ?",["toujours","toujour","toujourt"],"Ce mot invariable se termine toujours par un s."],
+   ["Quelle est la bonne orthographe ?",["beaucoup","beaucou","beaucoups"],"Ce mot invariable se termine par un p muet."],
+   ["Quelle est la bonne orthographe ?",["appeler","apeler","appeller"],"Deux p et un seul l à l'infinitif. Mais on écrit « j'appelle »."],
+   ["Quelle est la bonne orthographe ?",["une adresse","une addresse","une adrèsse"],"Un seul d en français, contrairement à l'anglais « address »."],
+   ["Pourquoi n'y a-t-il pas d'accent sur le premier e de « terre » ?",["Il est suivi d'une consonne double","Il est muet","C'est une exception sans raison"],"Devant une consonne double, e se prononce « è » sans accent."]]},
+  {id:"ort-3",icon:"🧷",title:"Adverbes et noms féminins",goal:"Former les adverbes en -ment et choisir la bonne finale.",items:[
+   ["lent → il marche … (adverbe en -ment)","lentement","Pars du féminin : lente.","Lente + -ment : lentement."],
+   ["doux → elle parle … (adverbe en -ment)","doucement","Pars du féminin : douce.","Douce + -ment : doucement."],
+   ["prudent → il roule … (adverbe en -ment)","prudemment","Les adjectifs en -ent doublent une consonne.","-ent donne -emment, que l'on prononce « amment »."],
+   ["bruyant → ils rient … (adverbe en -ment)","bruyamment","Les adjectifs en -ant doublent une consonne.","-ant donne -amment."],
+   ["vrai → c'est … beau (adverbe en -ment)","vraiment","Le féminin ne sert pas ici : l'adjectif se termine par une voyelle.","Vrai + -ment : vraiment, sans e."],
+   ["Quelle est la bonne orthographe ?",["la beauté","la beautée","la beautér"],"Les noms féminins en -té s'écrivent en général sans e : beauté, liberté, bonté."],
+   ["Quelle est la bonne orthographe ?",["une dictée","une dicté","une dicter"],"Exceptions en -tée : dictée, montée, portée, jetée, pâtée."],
+   ["Quelle est la bonne orthographe ?",["une fourmi","une fourmie","une fourmit"],"Beaucoup de noms féminins en « i » finissent par -ie, mais pas fourmi, souris, brebis, perdrix ni nuit."]]}]},
+ {id:"donnees",subject:"math",icon:"📊",title:"Données et programmation",lessons:["Lire et organiser des données","Interpréter un tableau et un graphique","Interpréter des données et choisir une représentation","Programmer un déplacement sur quadrillage","S'initier à la pensée informatique"],series:[
+  {id:"don-1",icon:"📊",title:"Lire des données",goal:"Prélever la bonne valeur, puis calculer.",items:[
+   ["Livres empruntés : lundi 12, mardi 18, jeudi 9, vendredi 21. Combien en tout ?","60","Regroupe : 12 + 18, puis 9 + 21.","30 + 30 = 60.","12+18+9+21"],
+   ["Températures : 8 h 11 °C, midi 19 °C, 18 h 15 °C. De combien la température monte-t-elle entre 8 h et midi ? … °C","8","Calcule un écart.","19 − 11 = 8 °C.","19-11"],
+   ["Sur un diagramme en barres, une graduation vaut 5 élèves. La barre monte à la 4e graduation. Combien d'élèves ?","20","Chaque graduation compte pour cinq.","4 × 5 = 20.","4*5"],
+   ["Dans une classe de 27 élèves, 15 mangent à la cantine. Combien n'y mangent pas ?","12","Calcule ce qui manque.","27 − 15 = 12.","27-15"],
+   ["Pour montrer l'évolution de la température dans la journée, le mieux est…",["une courbe","un diagramme circulaire","un dessin"],"La courbe montre comment une valeur change au fil du temps."],
+   ["Un disque est partagé : moitié pour le football, un quart pour la danse, le reste pour le judo. Quelle part fait du judo ?",["un quart","la moitié","un tiers"],"1 − 1/2 − 1/4 = 1/4."],
+   ["Notes : 12, 15, 9. Quelle est la moyenne ?","12","Additionne, puis partage par le nombre de notes.","36 ÷ 3 = 12.","(12+15+9)/3"],
+   ["Un tableau a 4 colonnes de sports et 3 lignes de classes. Combien de cases de résultats ?","12","Multiplie lignes et colonnes.","3 × 4 = 12.","3*4"]]},
+  {id:"don-2",icon:"🤖",title:"Déplacements et programmes",goal:"Exécuter les instructions une par une.",items:[
+   ["Je pars de la case B2. J'avance de 3 cases vers la droite (les lettres augmentent). Où suis-je ?",["E2","D2","B5"],"B → C → D → E, la ligne ne change pas."],
+   ["Un robot regarde le nord. Il tourne d'un quart de tour à droite. Où regarde-t-il ?",["L'est","L'ouest","Le sud"],"À droite du nord se trouve l'est."],
+   ["« Répéter 4 fois : avancer de 5 cm, tourner à droite de 90° ». Quelle figure trace-t-on ?",["Un carré","Un triangle","Un cercle"],"Quatre côtés égaux et quatre angles droits."],
+   ["« Répéter 4 fois : avancer de 5 cm, tourner à droite de 90° ». Quelle longueur trace-t-on en tout ? … cm","20","Combien de fois avance-t-on ?","4 × 5 = 20 cm.","4*5"],
+   ["« Mettre le score à 0. Répéter 3 fois : ajouter 10. » Quel est le score final ?","30","Ajoute une fois par tour de boucle.","10 + 10 + 10 = 30.","3*10"],
+   ["« Si le score dépasse 50, afficher Gagné. » Le score est 50. Le message s'affiche-t-il ?",["Non","Oui"],"50 ne dépasse pas 50 : il faut au moins 51."],
+   ["Un robot avance de 4 cases, recule de 6, puis avance de 5. De combien de cases a-t-il avancé en tout depuis le départ ?","3","Suis les étapes dans l'ordre.","4 − 6 + 5 = 3 cases vers l'avant.","4-6+5"],
+   ["À quoi sert une boucle dans un programme ?",["À répéter des instructions","À arrêter l'ordinateur","À effacer l'écran"],"Elle évite de réécrire plusieurs fois la même chose."]]}]},
+ {id:"defis",subject:"math",icon:"🏆",title:"Défis de fin de CM2",lessons:["Résoudre un problème en quatre phases","Résoudre un problème en plusieurs étapes","Choisir une représentation adaptée d'un nombre","Poser et effectuer les quatre opérations"],series:[
+  {id:"def-1",icon:"✍️",title:"Opérations à poser",goal:"Poser sur une feuille, estimer, puis vérifier.",items:[
+   ["4 587 + 12 936 = …","17 523","Aligne bien les unités.","L'ordre de grandeur est 4 600 + 12 900 = 17 500.","4587+12936"],
+   ["20 003 − 7 468 = …","12 535","Attention aux zéros : va pas à pas.","Vérification : 12 535 + 7 468 = 20 003.","20003-7468"],
+   ["347 × 26 = …","9 022","Calcule 347 × 6, puis 347 × 20.","2 082 + 6 940 = 9 022.","347*26"],
+   ["1 508 × 34 = …","51 272","Calcule 1 508 × 4, puis 1 508 × 30.","6 032 + 45 240 = 51 272.","1508*34"],
+   ["2 184 ÷ 7 = …","312","21 centaines partagées en 7, puis continue.","Vérification : 312 × 7 = 2 184.","2184/7"],
+   ["Quel est le reste de 1 000 ÷ 24 ?","16","24 × 40 = 960. Combien de fois 24 peut-on encore enlever ?","24 × 41 = 984 et 1 000 − 984 = 16.","1000%24"],
+   ["15,75 + 8,6 + 0,9 = …","25,25","Écris tous les nombres avec deux chiffres après la virgule.","15,75 + 8,60 = 24,35, puis + 0,90 = 25,25.","15.75+8.6+0.9"],
+   ["6,45 × 8 = …","51,6","Calcule 645 × 8, puis replace la virgule.","5 160 centièmes = 51,60 = 51,6.","6.45*8"]]},
+  {id:"def-2",icon:"🧠",title:"Problèmes de synthèse",goal:"Organiser plusieurs étapes et garder les bonnes unités.",items:[
+   ["Une classe de 26 élèves visite un musée : 6,50 € par élève, plus 85 € de car. Quel est le coût total ? … €","254","Calcule d'abord les entrées.","26 × 6,50 = 169, puis 169 + 85 = 254 €.","26*6.5+85"],
+   ["Un réservoir de 60 L est rempli aux 3/4. On utilise 18 L. Combien de litres reste-t-il ? … L","27","Calcule d'abord les trois quarts de 60.","45 − 18 = 27 L.","60*3/4-18"],
+   ["Un ruban de 3 m est coupé en morceaux de 25 cm. Combien de morceaux ?","12","Mets tout en centimètres.","300 ÷ 25 = 12.","300/25"],
+   ["Léo court 1,2 km chaque jour pendant 5 jours. Combien de mètres en tout ? … m","6 000","Convertis 1,2 km en mètres.","1 200 × 5 = 6 000 m.","1.2*1000*5"],
+   ["Un jeu à 40 € est vendu 25 % moins cher. Quel est son nouveau prix ? … €","30","25 %, c'est un quart.","Un quart de 40 est 10. 40 − 10 = 30 €.","40*0.75"],
+   ["Un train part à 8 h 47 et arrive à 11 h 05. Combien de minutes dure le trajet ? … min","138","Va jusqu'à 9 h, puis jusqu'à 11 h, puis jusqu'à 11 h 05.","13 + 120 + 5 = 138 min.","(11*60+5)-(8*60+47)"],
+   ["Un champ rectangulaire de 80 m sur 45 m est clôturé, sauf un portail de 4 m. Quelle longueur de clôture ? … m","246","Calcule le périmètre, puis enlève le portail.","2 × (80 + 45) = 250, puis 250 − 4 = 246 m.","2*(80+45)-4"],
+   ["Trois amis ont 92 billes. Ana en a le double de Tom, et Lou autant que Tom. Combien Tom en a-t-il ?","23","Compte les parts : Tom 1, Lou 1, Ana 2.","Il y a 4 parts égales : 92 ÷ 4 = 23.","92/4"]]},
+  {id:"def-3",icon:"🔄",title:"Un nombre, plusieurs écritures",goal:"Passer d'une fraction à un décimal ou à un pourcentage.",items:[
+   ["Écris 1/2 avec une virgule.","0,5","Partage une unité en deux.","1/2 = 5/10 = 0,5.","1/2"],
+   ["Écris 3/4 avec une virgule.","0,75","Transforme en centièmes : 1/4 = 25/100.","3/4 = 75/100 = 0,75.","3/4"],
+   ["Écris 9/5 avec une virgule.","1,8","Transforme en dixièmes.","9/5 = 18/10 = 1,8.","9/5"],
+   ["Quelle écriture est égale à 0,25 ?",["1/4","2/5","1/25"],"25/100 = 1/4."],
+   ["50 % d'une quantité, c'est…",["la moitié","le quart","le double"],"50 sur 100, c'est 1/2."],
+   ["10 % de 70 € = … €","7","10 %, c'est un dixième.","70 ÷ 10 = 7 €.","70/10"],
+   ["Quelle écriture n'est pas égale aux autres ?",["0,3","3/100","0,03"],"0,03 = 3/100, alors que 0,3 = 30/100."],
+   ["2 + 1/2 s'écrit aussi…",["2,5","2,12","1,2"],"1/2 = 0,5, donc 2 + 0,5 = 2,5."]]}]},
+ {id:"emc",subject:"emc",icon:"🤝",title:"Vivre ensemble et s'informer",lessons:["Les valeurs de la République","Droits, devoirs et respect","Débattre et vérifier une information"],series:[
+  {id:"emc-ex-1",icon:"🇫🇷",title:"République, droits et devoirs",goal:"Relier les grands principes à des situations réelles.",items:[
+   ["Quelle est la devise de la République française ?",["Liberté, Égalité, Fraternité","Paix, Travail, Partage","Force, Honneur, Union"],"Elle est inscrite dans la Constitution et sur de nombreux bâtiments publics."],
+   ["Que garantit la laïcité ?",["La liberté de croire ou de ne pas croire","L'interdiction de toute religion","Une religion pour tous"],"L'État est neutre et protège la liberté de conscience."],
+   ["Un élève en fauteuil ne peut pas entrer à la bibliothèque. Quel principe n'est pas respecté ?",["L'égalité","La vitesse","La laïcité"],"Une rampe permet à tous d'avoir le même accès."],
+   ["Quel texte international protège les droits des enfants depuis 1989 ?",["La Convention internationale des droits de l'enfant","Le Code de la route","Le règlement de l'école"],"Elle a été adoptée par l'ONU le 20 novembre 1989."],
+   ["À quel âge peut-on voter en France ?","18","C'est aussi l'âge de la majorité.","On vote à partir de 18 ans."],
+   ["Qui dirige une commune ?",["Le maire, avec le conseil municipal","Le Président de la République","Le directeur de l'école"],"Les habitants élisent le conseil municipal, qui élit le maire."],
+   ["Quelle attitude montre la fraternité ?",["Aider un nouvel élève à trouver sa classe","Garder le ballon pour soi","Se moquer d'une erreur"],"La fraternité, c'est la solidarité au quotidien."],
+   ["Pourquoi une classe a-t-elle des règles ?",["Pour que chacun soit protégé et puisse apprendre","Pour punir au hasard","Pour empêcher de parler toute l'année"],"Une règle juste vaut pour tous et a une raison."]]},
+  {id:"emc-ex-2",icon:"🔎",title:"Débattre et vérifier",goal:"Distinguer fait et opinion, et agir face au harcèlement.",items:[
+   ["« La tour Eiffel se trouve à Paris. » C'est…",["un fait","une opinion","une rumeur"],"On peut le vérifier."],
+   ["« Le foot est le plus beau sport du monde. » C'est…",["une opinion","un fait","une preuve"],"D'autres personnes peuvent penser autrement."],
+   ["Tu reçois une photo étonnante. Que fais-tu d'abord ?",["Je cherche d'où elle vient","Je la partage vite","Je la crois si elle est jolie"],"Une photo peut être ancienne, truquée ou sortie de son contexte."],
+   ["Quel est un bon argument ?",["« Je suis pour, car cela évite des accidents. »","« Je suis pour, c'est tout. »","« Tu es nul si tu es contre. »"],"Un argument donne une raison, sans attaquer la personne."],
+   ["Un élève est insulté chaque jour par le même groupe. De quoi s'agit-il ?",["De harcèlement","D'un jeu","D'un débat"],"Des violences qui se répètent sont du harcèlement. C'est puni par la loi."],
+   ["Tu es témoin de harcèlement. Que faire ?",["Prévenir un adulte de confiance","Filmer et publier","Ne rien dire"],"Le témoin peut aider beaucoup en parlant."],
+   ["Quel numéro aide les victimes de harcèlement et de cyberharcèlement ?",["Le 3018","Le 15","Le 3000"],"Le 3018 est gratuit et confidentiel. Le 15 est celui du SAMU."],
+   ["Dans un débat, reformuler l'idée de l'autre sert à…",["vérifier qu'on a bien compris","gagner du temps","se moquer"],"« Si je comprends bien, tu penses que… »"]]}]},
+ {id:"arts",subject:"arts",icon:"🎨",title:"Couleurs, formes et œuvres",lessons:["Formes, couleurs et composition","Observer et décrire une œuvre","Observer une œuvre et décrire ses choix"],series:[
+  {id:"art-1",icon:"🎨",title:"Couleurs et composition",goal:"Prévoir un mélange et organiser une image.",items:[
+   ["En peinture, bleu + jaune donne…",["du vert","de l'orange","du violet"],"C'est un mélange de deux couleurs primaires."],
+   ["En peinture, rouge + jaune donne…",["de l'orange","du vert","du marron clair"],"L'orange est une couleur secondaire."],
+   ["Laquelle est une couleur chaude ?",["L'orange","Le bleu","Le vert-bleu"],"Rouge, orange et jaune rappellent le feu et le soleil."],
+   ["Quelle est la couleur complémentaire du rouge, en peinture ?",["Le vert","L'orange","Le rose"],"Le vert est fait des deux autres primaires, bleu et jaune."],
+   ["Pour éclaircir une couleur de gouache, on ajoute…",["du blanc","du noir","du bleu"],"Avec du noir, on l'assombrit."],
+   ["Où place-t-on ce qui paraît le plus proche du spectateur ?",["Au premier plan","À l'arrière-plan","Hors du cadre"],"L'arrière-plan montre ce qui est loin."],
+   ["Pour donner une impression de distance, on dessine les objets éloignés…",["plus petits","plus grands","plus foncés et plus gros"],"C'est une règle de la perspective."],
+   ["Comment appelle-t-on l'opposition forte entre clair et sombre ?",["Le contraste","La symétrie","Le croquis"],"Le contraste attire le regard."]]},
+  {id:"art-2",icon:"🖼️",title:"Parler d'une œuvre",goal:"Employer les mots précis et connaître quelques repères.",items:[
+   ["Un tableau qui représente une personne est…",["un portrait","un paysage","une nature morte"],"Si l'artiste se représente lui-même, c'est un autoportrait."],
+   ["Un tableau de fruits, de vases et d'objets est…",["une nature morte","un portrait","une marine"],"Une marine représente la mer."],
+   ["Une œuvre en volume, taillée ou modelée, est…",["une sculpture","une gravure","une aquarelle"],"On peut en général tourner autour."],
+   ["Qui a peint « La Joconde » ?",["Léonard de Vinci","Claude Monet","Pablo Picasso"],"Le tableau est au musée du Louvre, à Paris."],
+   ["Quel peintre a représenté de nombreux nymphéas (nénuphars) ?",["Claude Monet","Vincent van Gogh","Léonard de Vinci"],"Il les observait dans son jardin de Giverny."],
+   ["Quel peintre est l'auteur de « La Nuit étoilée » de 1889 ?",["Vincent van Gogh","Claude Monet","Henri Matisse"],"Le ciel y tourbillonne au-dessus d'un village."],
+   ["Laquelle de ces phrases décrit sans interpréter ?",["« Une femme en bleu est assise à gauche. »","« Elle est sûrement triste. »","« L'artiste détestait l'hiver. »"],"On décrit d'abord ce qu'on voit ; on interprète ensuite, avec des indices."],
+   ["Coller des papiers et des matières variées sur un support, c'est faire…",["un collage","une gravure","une fresque"],"Une fresque est peinte sur un enduit de mur encore frais."]]}]},
+ {id:"musique",subject:"mus",icon:"🎵",title:"Écouter et reconnaître",lessons:["Le rythme et la pulsation","La voix et les familles d'instruments","Rythme, pulsation et familles d'instruments"],series:[
+  {id:"mus-1",icon:"🎻",title:"Les familles d'instruments",goal:"Classer selon la façon de produire le son.",items:[
+   ["Le violon appartient à la famille…",["des cordes","des vents","des percussions"],"On frotte ses cordes avec un archet."],
+   ["La flûte appartient à la famille…",["des vents","des cordes","des percussions"],"Le souffle fait vibrer l'air."],
+   ["Le tambour appartient à la famille…",["des percussions","des vents","des cordes"],"On frappe une peau tendue."],
+   ["Comment joue-t-on de la guitare ?",["En pinçant les cordes","En soufflant","En frottant avec un archet, le plus souvent"],"La harpe est aussi un instrument à cordes pincées."],
+   ["La trompette fait partie…",["des cuivres","des bois","des cordes frottées"],"Les cuivres sont une partie de la famille des vents."],
+   ["Le saxophone est en métal. Dans quelle famille est-il pourtant classé ?",["Les bois","Les cuivres","Les percussions"],"Son son vient d'une anche en roseau, comme pour la clarinette."],
+   ["Dans le piano, le son vient de cordes…",["frappées par des marteaux","frottées par un archet","pincées par les doigts"],"Appuyer sur une touche actionne un petit marteau."],
+   ["Qui dirige l'orchestre ?",["Le ou la chef d'orchestre","Le public","Le compositeur, toujours"],"Avec ses gestes, il ou elle donne le tempo et les nuances."]]},
+  {id:"mus-2",icon:"🥁",title:"Rythme, hauteur et nuances",goal:"Utiliser les mots justes pour décrire un son.",items:[
+   ["Le battement régulier d'une musique s'appelle…",["la pulsation","la mélodie","la nuance"],"On le marque en tapant du pied."],
+   ["Le tempo indique…",["la vitesse","le volume","le nom de l'instrument"],"Un tempo peut être lent, modéré ou rapide."],
+   ["Un son « aigu » est…",["haut","fort","long"],"Aigu s'oppose à grave. Fort s'oppose à doux."],
+   ["Quel signe veut dire « jouer doucement » ?",["p (piano)","f (forte)","x"],"Piano veut dire « doucement » en italien, forte veut dire « fort »."],
+   ["Que se passe-t-il pendant un crescendo ?",["Le son devient de plus en plus fort","La musique ralentit","Le son s'arrête"],"Le contraire est le decrescendo."],
+   ["Dans une chanson, la partie qui revient plusieurs fois avec les mêmes paroles est…",["le refrain","le couplet","l'introduction"],"Les paroles des couplets changent."],
+   ["Chanter en « canon », c'est…",["chanter la même mélodie en commençant l'un après l'autre","chanter très fort","chanter sans paroles"],"« Frère Jacques » se chante souvent en canon."],
+   ["Combien de temps durent 5 mesures de 4 temps ?","20","Chaque mesure compte 4 temps.","5 × 4 = 20 temps.","5*4"]]}]},
+ {id:"eps",subject:"eps",icon:"⚽",title:"Bouger, jouer, se protéger",lessons:["S'échauffer et pratiquer en sécurité","Coopérer et respecter les règles","S'échauffer, récupérer et progresser"],series:[
+  {id:"eps-ex-1",icon:"🏃",title:"Corps et sécurité",goal:"Savoir préparer son corps et réagir.",items:[
+   ["Pourquoi s'échauffer ?",["Pour préparer le corps à l'effort","Pour se fatiguer avant le jeu","Pour éviter de jouer"],"Le cœur, les muscles et les articulations se préparent progressivement."],
+   ["Par quoi commence un bon échauffement ?",["Une marche ou une course lente","Un sprint","Un saut le plus haut possible"],"L'intensité augmente peu à peu."],
+   ["Pendant l'effort, le cœur bat…",["plus vite","moins vite","toujours pareil"],"Il envoie plus de sang, donc plus d'oxygène, aux muscles."],
+   ["Tu ressens une douleur vive à la cheville. Que fais-tu ?",["J'arrête et je préviens l'adulte","Je cours plus vite","J'attends la semaine suivante"],"Continuer peut aggraver une blessure."],
+   ["Que boire surtout quand on fait du sport ?",["De l'eau","Du soda","Du café"],"On boit par petites gorgées, avant, pendant et après."],
+   ["Combien de minutes d'activité physique par jour sont recommandées pour un enfant, au minimum en moyenne ? … min","60","C'est la durée d'une heure.","L'Organisation mondiale de la santé recommande 60 minutes par jour en moyenne."],
+   ["Je compte 25 battements de cœur en 15 secondes. Combien en une minute ?","100","Combien de fois 15 secondes dans une minute ?","4 × 25 = 100 battements.","25*4"],
+   ["Pour bien récupérer après une course, il vaut mieux…",["marcher et respirer calmement","s'arrêter net et retenir son souffle","recommencer aussitôt"],"L'effort diminue progressivement."]]},
+  {id:"eps-ex-2",icon:"🤾",title:"Jouer et mesurer",goal:"Respecter les règles, coopérer et suivre ses progrès.",items:[
+   ["À quoi sert l'arbitre ?",["À faire respecter les règles","À choisir le vainqueur","À marquer des points"],"Son rôle est de rendre le jeu juste."],
+   ["Ton équipier rate un tir. Quelle réaction aide l'équipe ?",["L'encourager","Se moquer","Ne plus lui passer le ballon"],"On progresse mieux en confiance."],
+   ["En course de relais, que se transmettent les coureurs ?",["Un témoin","Un ballon","Un dossard"],"Le passage doit se faire dans une zone précise."],
+   ["Au handball, avec quoi joue-t-on surtout le ballon ?",["Les mains","Les pieds","Une raquette"],"« Hand » veut dire « main » en anglais et en allemand."],
+   ["J'ai sauté 2,45 m, puis 2,60 m. De combien de centimètres ai-je progressé ? … cm","15","Calcule l'écart en centimètres.","260 − 245 = 15 cm.","260-245"],
+   ["Trois tours de piste de 250 m : quelle distance ? … m","750","Multiplie.","3 × 250 = 750 m.","3*250"],
+   ["En course d'orientation, quels sont les deux outils les plus utiles ?",["Une carte et une boussole","Un sifflet et un ballon","Une montre et une corde"],"La carte montre le terrain, la boussole indique le nord."],
+   ["Dans une course longue, quelle est la meilleure façon de partir ?",["À une allure que l'on peut tenir","Le plus vite possible","En reculant"],"Un départ trop rapide fatigue vite."]]}]},
+ {id:"relations",subject:"var",icon:"💛",title:"Émotions, respect et protection",lessons:["Les émotions et les relations","Le corps, l'intimité et le consentement","Amitié, coopération et résolution des conflits"],series:[
+  {id:"rel-1",icon:"💬",title:"Émotions et conflits",goal:"Reconnaître ce que l'on ressent et le dire avec respect.",items:[
+   ["« J'ai les poings serrés et envie de crier. » Quelle émotion est la plus probable ?",["La colère","La joie","La surprise"],"Le corps donne des signes. Chacun peut les vivre un peu différemment."],
+   ["Y a-t-il de « mauvaises » émotions ?",["Non, mais tous les comportements ne sont pas acceptables","Oui, il ne faut jamais être triste","Oui, la peur est interdite"],"On a le droit d'être en colère, pas de frapper."],
+   ["Quelle phrase dit ce qu'on ressent sans accuser ?",["« Je suis triste quand on ne m'invite pas. »","« Tu es toujours méchant. »","« C'est ta faute. »"],"Une phrase qui commence par « je » aide à se faire comprendre."],
+   ["Que peut-on faire pour se calmer ?",["Respirer lentement","Casser un objet","Insulter quelqu'un"],"S'éloigner un moment ou en parler aide aussi."],
+   ["Deux amis veulent le même jeu. Quelle solution convient ?",["Jouer chacun son tour","Le prendre de force","Cacher le jeu"],"On cherche un accord acceptable pour les deux."],
+   ["Ton ami a un autre ami. Cela veut dire que…",["on peut avoir plusieurs amis","il ne t'aime plus","il faut choisir un camp"],"Une amitié n'en efface pas une autre."],
+   ["Écouter vraiment quelqu'un, c'est…",["le laisser parler et chercher à comprendre","préparer sa réponse sans écouter","regarder ailleurs"],"On peut ensuite reformuler ce qu'il a dit."],
+   ["Peut-on dire qu'un jeu est « réservé aux filles » ou « aux garçons » ?",["Non, chacun choisit selon ses goûts","Oui, c'est la loi","Oui, pour les jeux de ballon"],"C'est un stéréotype : une idée toute faite."]]},
+  {id:"rel-2",icon:"🛡️",title:"Mon corps, mes droits",goal:"Connaître ses droits et savoir demander de l'aide.",items:[
+   ["À qui appartient ton corps ?",["À moi","À mes amis","À celui qui est le plus fort"],"Chacun a droit au respect de son corps."],
+   ["Quelqu'un veut te faire un bisou et tu n'en as pas envie. Que peux-tu faire ?",["Dire non","Être obligé d'accepter","T'excuser"],"On a le droit de refuser, même à quelqu'un que l'on connaît."],
+   ["Tu avais dit oui à un jeu de chatouilles, mais tu veux arrêter. Que se passe-t-il ?",["Tu peux changer d'avis et l'autre doit arrêter","Tu dois continuer jusqu'à la fin","L'autre décide"],"Un accord peut être retiré à tout moment."],
+   ["Un ami se tait et recule quand tu veux le serrer dans tes bras. Que comprends-tu ?",["Il n'en a pas envie","Il est d'accord","Il faut insister"],"Se taire n'est pas dire oui. On observe et on demande."],
+   ["Un adulte te demande de garder un secret qui te met mal à l'aise. Que fais-tu ?",["J'en parle à un adulte de confiance","Je le garde pour toujours","Je pense que c'est ma faute"],"Un secret qui fait peur ou qui pèse doit être raconté. L'enfant n'est jamais responsable."],
+   ["Le premier adulte à qui tu en parles ne t'écoute pas. Que fais-tu ?",["J'en parle à un autre adulte","J'abandonne","Je me tais"],"On continue jusqu'à être entendu : famille, enseignant, infirmière, médecin…"],
+   ["Quel numéro gratuit un enfant en danger peut-il appeler ?",["Le 119","Le 118","Le 100"],"Le 119, Allô Enfance en danger, répond jour et nuit."],
+   ["Quelqu'un en ligne te demande une photo de toi. Que fais-tu ?",["Je n'envoie rien et je préviens un adulte","J'en envoie une seule","Je donne mon adresse à la place"],"On ne sait pas toujours qui se cache derrière un écran."]]}]}
 ];
 // Les séries écrites en tableau : [question, [bonne réponse, autres…], explication] ou [question, "réponse|variante", indice, explication, calcul de contrôle].
 // La bonne réponse est toujours la première dans les données ; l'ordre affiché est mélangé à chaque passage.

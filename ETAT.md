@@ -13,6 +13,11 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
+## V150 — prête sur la branche, pas encore publiée
+- CM2 enrichi partout : 776 exercices (34 notions, toutes les matières), 12 dictées, 12 sujets d'écriture, 15 textes de lecture.
+- Tests Chromium en local : exercices 26/26, lecture 11/11, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CM2 : 0 échec.
+- Non vérifié : tablette, vraie voix sur les nouvelles dictées, relecture par un enseignant.
+
 ## V149 — publiée le 23 décembre 2026 (site public : lecture 11/11, exercices 26/26), validée par la famille sur tablette
 - Lecture CM2 : 12 textes ajoutés (15 en tout), écran de choix par niveau ; la réponse rédigée n'est plus effacée quand on répond aux questions.
 - Tests Chromium en local : lecture 11/11, exercices 26/26, profils 53/53, parent 20/20, dictées 94/94, niveaux 17/17, leçons, colonne, parcours aléatoires CM2 : 0 échec.
@@ -57,7 +62,8 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Laisser l'enfant utiliser les exercices et les textes quelques jours, puis noter ce qui est trop facile, trop dur ou trop long.
-2. Choisir la suite : ajuster le CM2 selon ces retours, ou reprendre les exercices par notion pour un autre niveau.
-3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V148 sur `main` ; les données des enfants ne sont pas touchées.
+1. Fusionner la PR de la V150 dans `main` (cela publie le site).
+2. Sur la tablette : recharger (pied de page « V150 »), faire une série d'EMC et une série d'opérations posées, écouter une nouvelle dictée, ouvrir un nouveau sujet d'écriture.
+3. Laisser l'enfant utiliser le CM2, puis noter ce qui est trop facile, trop dur ou trop long.
+4. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
+Retour arrière : `index.html` du commit de la V149 sur `main` ; les données des enfants ne sont pas touchées.
