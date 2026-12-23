@@ -1,4 +1,4 @@
-# État du projet — Mission École (17 décembre 2026)
+# État du projet — Mission École (23 décembre 2026)
 
 ## Fait (V142, fusionnée dans `main` et publiée le 15 décembre 2026)
 - Plantage au chargement corrigé (`cpOfficialLessonMap` utilisé avant sa déclaration) : « Ouvrir son espace », défis et ateliers refonctionnent.
@@ -13,11 +13,16 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V146 — prête sur la branche, pas encore publiée
+## V147 — prête sur la branche, pas encore publiée
+- 48 exercices de passé composé en six séries (choix et réponses écrites, indices, reprise des erreurs), depuis la leçon CM2 et la colonne.
+- Tests Chromium en local : passé composé 27/27 ; leçons, colonne, profils 53/53, parent 20/20, dictées 94/94, niveaux 17/17, parcours aléatoires CM2 et CE1 : 0 échec.
+- Non vérifié : tablette.
+
+## V146 — publiée (site public vérifié : pied de page « V146 » le 23 décembre 2026)
 - Textes et progression selon le niveau de l'enfant : dossier annuel, espace parent, écran famille, profil scolaire.
 - Encadré « Outil construit pour le CM2 » hors CM2 (espace parent, référentiel, pilotage annuel).
 - Tests Chromium en local : niveaux 17/17, profils 53/53, parent 20/20, dictées 94/94, 0 échec ailleurs.
-- Non vérifié : site publié, tablette, impression du dossier.
+- Non vérifié : tablette, impression du dossier.
 
 ## Non fait
 - Non testé : Safari / iPhone / iPad, Firefox, vraies données familiales, impression.
@@ -39,11 +44,11 @@
 - `index.html` : toute l'application.
 - `CHANGELOG.md` : détail des changements ; `docs/DIAGNOSTIC_V142.md` : diagnostic, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
-- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `crawl`, `matrice`, `audit-niveau`).
+- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `passe-compose`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Fusionner la PR de la V146 dans `main` (cela publie le site).
-2. Sur la tablette : recharger (pied de page « V146 »), ouvrir l'espace parent d'un enfant qui n'est pas en CM2 : l'encadré « Outil construit pour le CM2 » et la progression de son niveau doivent s'afficher.
-3. Générer le dossier annuel de cet enfant : titre à son niveau, leçons validées listées.
-4. En cas de souci : capture d'écran.
-Retour arrière : `index.html` du commit de la V145 sur `main` ; les données des enfants ne sont pas touchées.
+1. Fusionner la PR de la V147 dans `main` (cela publie le site).
+2. Sur la tablette : recharger (pied de page « V147 »), ouvrir « Passé composé » dans la colonne, faire la série 3 au clavier avec une erreur volontaire : un indice doit s'afficher, puis le score en fin de série.
+3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
+4. Ensuite : choisir la prochaine notion à enrichir de la même façon.
+Retour arrière : `index.html` du commit de la V146 sur `main` ; les données des enfants ne sont pas touchées.

@@ -1,5 +1,30 @@
 # Journal des modifications — Mission École
 
+## V147 — exercices de passé composé (23 décembre 2026)
+
+### Ajouté
+
+- **48 exercices en six séries de 8** : reconnaître le passé composé, choisir avoir ou être, trouver le participe passé, accorder, passer du présent au passé composé, compléter une histoire.
+- 16 exercices à choix, 32 à réponse écrite. Pour l'écrit : deux essais, avec un indice ciblé après la première erreur (accent, auxiliaire, mot manquant, terminaison), puis la réponse expliquée.
+- Majuscules, espaces, ponctuation et forme de l'apostrophe ne comptent pas ; les accents et les accords comptent.
+- En fin de série : score (réussites du premier coup), liste « À revoir », bouton pour reprendre seulement les exercices manqués.
+- 15 XP une seule fois par série, à partir de 6/8.
+- Accès : bouton à la fin de la leçon « Le passé composé » (CM2) et « Passé composé » dans la colonne, sous « Ateliers spéciaux ».
+
+### Stockage
+
+- Meilleurs scores dans `practice.conjugation` du profil de l'enfant : ajout facultatif, rien d'existant n'est modifié.
+
+### Non modifié
+
+- La leçon, son quiz et les numéros de leçons CM2.
+- L'accord avec un COD placé avant avoir n'est pas travaillé dans ces séries.
+
+### Vérifié
+
+- `tests/passe-compose.test.js` (nouveau) : 27/27 PASS dans Chromium. Autres tests : voir `ETAT.md`.
+- **Non vérifié** : tablette, Safari / iPhone / iPad.
+
 ## V146 — textes et progression selon le niveau de l'enfant (17 décembre 2026)
 
 Point « À décider » n° 2 (textes et écrans parent encore « CM2 »), demandé après validation de la V145 sur tablette.
