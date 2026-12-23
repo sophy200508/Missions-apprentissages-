@@ -13,7 +13,12 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V147 — prête sur la branche, pas encore publiée
+## V148 — prête sur la branche, pas encore publiée
+- « Exercices par notion » CM2 : 544 exercices, 68 séries, 25 notions ; accès par la colonne, les matières et les leçons.
+- Tests Chromium en local : exercices 26/26 ; leçons, colonne, profils 53/53, parent 20/20, dictées 94/94, niveaux 17/17, parcours aléatoires CM2 : 0 échec.
+- Non vérifié : tablette, relecture par un enseignant.
+
+## V147 — publiée le 23 décembre 2026 (site public : 27/27)
 - 48 exercices de passé composé en six séries (choix et réponses écrites, indices, reprise des erreurs), depuis la leçon CM2 et la colonne.
 - Tests Chromium en local : passé composé 27/27 ; leçons, colonne, profils 53/53, parent 20/20, dictées 94/94, niveaux 17/17, parcours aléatoires CM2 et CE1 : 0 échec.
 - Non vérifié : tablette.
@@ -44,11 +49,11 @@
 - `index.html` : toute l'application.
 - `CHANGELOG.md` : détail des changements ; `docs/DIAGNOSTIC_V142.md` : diagnostic, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
-- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `passe-compose`, `crawl`, `matrice`, `audit-niveau`).
+- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Fusionner la PR de la V147 dans `main` (cela publie le site).
-2. Sur la tablette : recharger (pied de page « V147 »), ouvrir « Passé composé » dans la colonne, faire la série 3 au clavier avec une erreur volontaire : un indice doit s'afficher, puis le score en fin de série.
+1. Fusionner la PR de la V148 dans `main` (cela publie le site).
+2. Sur la tablette : recharger (pied de page « V148 »), ouvrir « Exercices par notion », faire une série de français à écrire et une série de nombres décimaux : vérifier que le clavier permet la virgule et ne corrige pas les mots tout seul.
 3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-4. Ensuite : choisir la prochaine notion à enrichir de la même façon.
-Retour arrière : `index.html` du commit de la V146 sur `main` ; les données des enfants ne sont pas touchées.
+4. Suite possible du CM2 : textes de lecture supplémentaires, puis matières sans exercices.
+Retour arrière : `index.html` du commit de la V147 sur `main` ; les données des enfants ne sont pas touchées.

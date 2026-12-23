@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 147</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 148</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -206,7 +206,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <button class="subjectBtn" onclick="runAppAction('showCollegePath')"><span class="subjectIcon">🎒</span><span class="subjectName">Parcours Mission 6e</span></button>
 
 <div class="sectionTitle" style="margin-top:18px">Ateliers spéciaux</div>
-<button class="subjectBtn" onclick="runAppAction('showPasseCompose')"><span class="subjectIcon">⏳</span><span class="subjectName">Passé composé</span></button>
+<button class="subjectBtn" onclick="runAppAction('showExerciseHub')"><span class="subjectIcon">✏️</span><span class="subjectName">Exercices par notion</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','dictation')"><span class="subjectIcon">✍️</span><span class="subjectName">Dictées</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','writing')"><span class="subjectIcon">📝</span><span class="subjectName">Rédaction</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','reading')"><span class="subjectIcon">📚</span><span class="subjectName">Lecture & compréhension</span></button>
@@ -216,11 +216,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V147 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V148 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="147";
+const APP_VERSION="148";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -2813,7 +2813,7 @@ function showParent(){
 <div class="parentPanel"><h3>🎯 Bilans de compétences CM2</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Bilans réalisés</span><strong>${(state.assessmentExams||[]).length}</strong></div><div class="parentMetric"><span class="tiny">Dernier résultat</span><strong>${state.assessmentExams?.length?Math.round(state.assessmentExams[state.assessmentExams.length-1].score/state.assessmentExams[state.assessmentExams.length-1].total*100)+"%":"—"}</strong></div></div><p class="miniNote">Chaque bilan comporte 24 questions réparties entre les matières. Les résultats successifs permettent de suivre les progrès, sans constituer une note scolaire.</p></div>
 <div class="parentPanel"><h3>🧠 Défis de raisonnement mathématique</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Défis réussis</span><strong>${Object.values(state.mathChallenges||{}).filter(x=>x.completed).length}/${mathChallengeBank.length}</strong></div><div class="parentMetric"><span class="tiny">Explications rédigées</span><strong>${Object.values(state.mathChallenges||{}).filter(x=>(x.reasoning||"").trim()).length}</strong></div></div><p class="miniNote">Les résultats et les explications sont enregistrés localement. Les explications rédigées ne sont pas corrigées automatiquement.</p></div>
 <div class="parentPanel"><h3>📚 Lecture et compréhension</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Textes travaillés</span><strong>${Object.values(state.readingResults||{}).filter(x=>x.completed).length}/${readingTexts.length}</strong></div><div class="parentMetric"><span class="tiny">Réussite aux questions</span><strong>${(()=>{const a=Object.values(state.readingResults||{}).filter(x=>x.completed);const total=a.reduce((n,x)=>n+(x.total||0),0);return total?Math.round(a.reduce((n,x)=>n+(x.score||0),0)/total*100)+"%":"—"})()}</strong></div></div><p class="miniNote">Les réponses rédigées sont conservées pour pouvoir être relues avec un adulte.</p></div>
-<div class="parentPanel"><h3>Ateliers d'entraînement</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Dictées analysées</span><strong>${Object.keys(state.dictationReports||{}).length}</strong></div><div class="parentMetric"><span class="tiny">Textes rédigés (V6)</span><strong>${(state.v6?.writing||[]).length}</strong></div><div class="parentMetric"><span class="tiny">Évaluations passées (V6)</span><strong>${Object.values(state.v6?.evaluations||{}).reduce((n,x)=>n+(x.attempts||0),0)}</strong></div></div><p class="miniNote">L'analyse des dictées compare les mots saisis au texte modèle. Elle ne remplace pas une correction pédagogique complète.</p></div>
+<div class="parentPanel"><h3>Ateliers d'entraînement</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Séries d'exercices CM2 réussies</span><strong>${exerciseNotions.reduce((t,n)=>t+exerciseDoneCount(n),0)}/${exerciseNotions.reduce((t,n)=>t+n.series.length,0)}</strong></div><div class="parentMetric"><span class="tiny">Dictées analysées</span><strong>${Object.keys(state.dictationReports||{}).length}</strong></div><div class="parentMetric"><span class="tiny">Textes rédigés (V6)</span><strong>${(state.v6?.writing||[]).length}</strong></div><div class="parentMetric"><span class="tiny">Évaluations passées (V6)</span><strong>${Object.values(state.v6?.evaluations||{}).reduce((n,x)=>n+(x.attempts||0),0)}</strong></div></div><p class="miniNote">L'analyse des dictées compare les mots saisis au texte modèle. Elle ne remplace pas une correction pédagogique complète.</p></div>
  <div class="parentPanel"><h3>Diagnostic et problèmes à étapes</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Diagnostic le plus récent</span><strong>${state.finalTools?.diagnostic?state.finalTools.diagnostic.score+"/"+state.finalTools.diagnostic.total:"—"}</strong></div><div class="parentMetric"><span class="tiny">Problèmes à étapes réussis</span><strong>${state.finalTools?.multiStep?.successes||0}/${state.finalTools?.multiStep?.attempts||0}</strong></div></div><p class="miniNote">Le diagnostic donne un repère de départ ; il ne remplace pas une évaluation faite par un enseignant.</p></div>
  <div class="parentPanel"><h3>Programme de référence</h3><p class="miniNote">Français et mathématiques : contenus construits en référence aux programmes du cycle 3 applicables au CM2 à la rentrée 2026-2027. Les autres matières proposent des parcours d'introduction et ne couvrent pas encore tous les attendus annuels. Certains programmes révisés d'histoire-géographie, d'EPS et de sciences entreront en application au CM2 à la rentrée 2027-2028.</p><p><a href="https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A" target="_blank" rel="noopener">Consulter le Bulletin officiel du 17 avril 2025</a></p></div>
  <div class="parentPanel"><h3>🛠️ Contrôle technique</h3><p class="miniNote">V40 ajoute un historique daté des changements de niveau des compétences ; V38 enrichit le carnet avec le contexte d'apprentissage (hors application, dans l'application ou mixte), le lieu/organisme et le rattachement à une compétence détaillée ; ces éléments figurent dans le CSV et le dossier annuel. V37 ajoute un dossier annuel IEF imprimable regroupant progression, compétences, évaluations, portfolio et planification, avec filtres de dates et export PDF via le navigateur. V36 ajoute un référentiel synthétique de compétences CM2 par matière, avec suivi du niveau observé, période, date, commentaire et trace. V35 renforce la validation des pièces jointes importées, plafonne leur nombre et leur volume, limite la taille des photos originales et améliore les avertissements de sauvegarde. V34 ajoute des pièces jointes au portfolio : photos compressées, PDF et fichiers texte, avec export dans la sauvegarde JSON. V33 ajoute des évaluations approfondies par matière, avec historique daté et résultats par leçon. V32 ajoute un emploi du temps hebdomadaire modifiable, avec séances à l'écran ou hors écran et consignation au carnet. Le JavaScript de cette version a été contrôlé avec Node.js : la syntaxe est valide. Les interactions de lecture et la restauration sur un autre appareil n'ont pas encore été testées dans un navigateur réel.</p><p class="miniNote">Le stockage dépend du navigateur et de l'appareil utilisés. Conserve une sauvegarde JSON régulière.</p></div>
@@ -4762,10 +4762,11 @@ function saveCollegeObservation(key){
  save();showCollegePath();
 }
 function saveCollegeSimulation(id){const el=$("sim_"+id);if(!el)return;state.collegePath.simulations[id]=el.value;save();alert("Réflexion enregistrée sur cet appareil.");}
-// V147 — exercices de passé composé : six séries progressives, choix ou réponse écrite.
+// V148 — exercices par notion pour le CM2 (le passé composé de la V147 en fait partie).
 // t:"choix" → c = propositions, a = bonne réponse ; t:"ecrire" → r = réponses acceptées, h = indice après une première erreur.
-// Meilleur score gardé dans state.practice.conjugation (ajout facultatif, le reste du stockage ne change pas).
-const passeComposeSeries=[
+// Meilleurs scores dans state.practice.conjugation (nom gardé depuis la V147 pour ne pas perdre les scores).
+const exerciseNotions=[
+ {id:"passecompose",subject:"fr",icon:"⏳",title:"Le passé composé",lessons:["Le passé composé","Conjuguer les temps et les modes étudiés en CM2"],series:[
  {id:"pc-1",icon:"🔎",title:"Reconnaître le passé composé",goal:"Repérer le verbe entier et ne pas le confondre avec un autre temps.",items:[
   {t:"choix",q:"Quelle phrase est au passé composé ?",c:["Nous jouons dehors.","Nous avons joué dehors.","Nous jouerons dehors."],a:1,e:"« Avons joué » : auxiliaire avoir au présent + participe passé."},
   {t:"choix",q:"« Ce matin, Malik a oublié son goûter. » Quel est le verbe conjugué au passé composé ?",c:["a oublié","oublié","a"],a:0,e:"Le verbe au passé composé comporte toujours deux mots : l'auxiliaire et le participe passé."},
@@ -4789,7 +4790,7 @@ const passeComposeSeries=[
   {t:"ecrire",q:"J'ai … mes devoirs. (finir)",r:["fini"],h:"Au féminin, on dit « finie » : entends-tu une consonne à la fin ?",e:"Au féminin « finie », on n'entend pas de consonne : on écrit fini, sans lettre muette."},
   {t:"ecrire",q:"Tu as … le bus. (prendre)",r:["pris"],h:"Au féminin, on dit « la route est prise » : écoute la consonne.",e:"Au féminin « prise », on entend le s : on écrit pris."},
   {t:"ecrire",q:"Elle a … un gâteau. (faire)",r:["fait"],h:"Au féminin, on dit « une tarte bien faite » : écoute la consonne.",e:"Au féminin « faite », on entend le t : on écrit fait."},
-  {t:"ecrire",q:"Vous avez … la vérité. (dire)",r:["dit"],h:"Au féminin, on dit « une phrase bien dite » : écoute la consonne.",e:"Au féminin « dite », on entend le t : on écrit dit."},
+  {t:"ecrire",q:"Vous avez … la vérité. (dire)",r:["dit"],h:"Pense au féminin : « une phrase bien dite ». Écoute la consonne.",e:"Au féminin « dite », on entend le t : on écrit dit."},
   {t:"ecrire",q:"Ils ont … un arc-en-ciel. (voir)",r:["vu"],h:"Ce participe passé n'a que deux lettres et se termine par le son « u ».",e:"Le participe passé de voir est vu."},
   {t:"ecrire",q:"J'ai … peur du tonnerre. (avoir)",r:["eu"],h:"On entend seulement « u », mais il s'écrit avec deux lettres.",e:"Le participe passé d'avoir s'écrit eu et se prononce « u »."},
   {t:"ecrire",q:"Tu as … courageux. (être)",r:["été"],h:"Il s'écrit comme le nom d'une saison.",e:"Le participe passé d'être est été : tu as été."}]},
@@ -4820,109 +4821,730 @@ const passeComposeSeries=[
   {t:"ecrire",q:"Vers midi, une grosse averse … d'un coup. (tomber)",r:["est tombée"],h:"Tomber se conjugue avec être. Le sujet est « une grosse averse ».",e:"Elle est tombée : féminin singulier."},
   {t:"ecrire",q:"Nous … la visite en courant ! (finir)",r:["avons fini"],h:"Finir quelque chose : l'auxiliaire est avoir.",e:"Nous avons fini. Avec avoir, pas d'accord avec « nous »."},
   {t:"ecrire",q:"Le soir, je … cette journée dans mon carnet. (raconter)",r:["j'ai raconté","ai raconté"],h:"Devant l'auxiliaire « ai », « je » devient « j' ».",e:"J'ai raconté cette journée dans mon carnet."}]}
+ ]},
+ {id:"temps",subject:"fr",icon:"🕰️",title:"Présent, imparfait, futur",lessons:["Présent, imparfait et futur"],series:[
+  {id:"tps-1",icon:"🔎",title:"Reconnaître le temps",goal:"S'appuyer sur la terminaison et sur les indices de la phrase.",items:[
+   ["« Nous finissions nos devoirs avant le goûter. » Quel est le temps du verbe ?",["Imparfait","Présent","Futur"],"« Finissions » : radical finiss- + terminaison -ions. Au présent, on dirait « nous finissons »."],
+   ["« Vous crierez plus fort la prochaine fois. » Quel est le temps du verbe ?",["Futur","Présent","Imparfait"],"On retrouve l'infinitif crier suivi de -ez. Au présent : « vous criez »."],
+   ["« Nous jouons au ballon. » Quel est le temps du verbe ?",["Présent","Imparfait","Futur"],"Sans i devant -ons, c'est le présent. L'imparfait serait « nous jouions »."],
+   ["Quelle phrase est à l'imparfait ?",["Vous étudiiez la carte.","Vous étudiez la carte.","Vous étudierez la carte."],"Le radical étudi- est suivi de -iez : il y a donc deux i à l'imparfait."],
+   ["Complète : « Autrefois, on … à la bougie. »",["s'éclairait","s'éclaire","s'éclairera"],"« Autrefois » annonce une habitude du passé : on emploie l'imparfait."],
+   ["Complète : « L'an prochain, nous … au collège. »",["entrerons","entrons","entrions"],"« L'an prochain » annonce l'avenir : on emploie le futur."],
+   ["« L'eau bout à 100 °C au niveau de la mer. » Pourquoi le présent ?",["C'est une vérité générale","C'est une action future","C'est une action terminée"],"Le présent sert ici à énoncer un fait toujours vrai."],
+   ["Quel est l'infinitif de « ils voudront » ?",["vouloir","voir","valoir"],"« Voudront » est le futur de vouloir. Voir donne « ils verront »."]]},
+  {id:"tps-2",icon:"⏱️",title:"Conjuguer au présent",goal:"Écrire les formes fréquentes et leurs pièges.",items:[
+   ["Tu … ton vélo dans le garage. (ranger)","ranges","Avec « tu », un verbe en -er se termine par une lettre muette.","Avec « tu », on écrit -es : tu ranges."],
+   ["Nous … des crêpes. (manger)","mangeons","Pour garder le son « j » devant o, il faut ajouter une lettre.","On garde le e : nous mangeons."],
+   ["Nous … la partie. (commencer)","commençons","Devant o, la lettre c a besoin d'un signe pour garder le son « s ».","On met une cédille : nous commençons."],
+   ["Vous … la vérité. (dire)","dites","Ce verbe ne se termine pas par -ez avec « vous ».","On dit « vous dites », jamais « vous disez »."],
+   ["Vous … un gâteau. (faire)","faites","Ce verbe ne se termine pas par -ez avec « vous ».","On dit « vous faites », jamais « vous faisez »."],
+   ["Elle … le bus chaque matin. (prendre)","prend","Le d du radical reste, et on n'ajoute rien après.","Elle prend : pas de t après le d."],
+   ["Je … venir avec toi. (pouvoir)","peux|puis","Avec « je » et « tu », ce verbe se termine par une lettre rare.","Je peux, tu peux, mais il peut."],
+   ["Les élèves … leur livre. (choisir)","choisissent","Dis « nous choisissons » : tu entends -iss-. Le sujet est au pluriel.","Verbe comme finir : ils choisissent."]]},
+  {id:"tps-3",icon:"📜",title:"Conjuguer à l'imparfait",goal:"Partir du radical de « nous » au présent.",items:[
+   ["Avant, je … du piano. (faire)","faisais","Pars de « nous faisons », enlève -ons.","Radical fais- + -ais : je faisais."],
+   ["Le soir, nous … un conte. (lire)","lisions","Pars de « nous lisons », enlève -ons.","Radical lis- + -ions : nous lisions."],
+   ["Les loups … dans la nuit. (hurler)","hurlaient","Le sujet est au pluriel : la terminaison a cinq lettres.","À l'imparfait, ils → -aient : hurlaient."],
+   ["Tu … toujours en avance. (être)","étais","C'est le seul verbe au radical particulier : ét-.","Tu étais."],
+   ["Il … trop vite sa soupe. (manger)","mangeait","Devant a, il faut garder le son « j ».","On garde le e : il mangeait."],
+   ["Vous … souvent vos cousins. (voir)","voyiez","Pars de « nous voyons » : le radical est voy-, puis ajoute -iez.","Radical voy- + -iez : vous voyiez."],
+   ["Nous … froid. (avoir)","avions","Pars de « nous avons », enlève -ons.","Radical av- + -ions : nous avions."],
+   ["Mamie … la phrase au tableau. (commencer)","commençait","Devant a, la lettre c a besoin d'un signe pour garder le son « s ».","On met une cédille : commençait."]]},
+  {id:"tps-4",icon:"🚀",title:"Conjuguer au futur",goal:"Retenir les radicaux irréguliers et le e qu'on n'entend pas.",items:[
+   ["Demain, tu … ton exposé. (présenter)","présenteras","Écris l'infinitif en entier, puis la terminaison de « tu ».","Présenter + -as : tu présenteras."],
+   ["Nous … le facteur. (remercier)","remercierons","On n'entend pas toutes les lettres : écris d'abord l'infinitif.","Remercier + -ons : le e muet reste."],
+   ["Un jour, je … médecin. (être)","serai","Radical ser-, puis la terminaison de « je » au futur.","Je serai. « Serais » avec s est un conditionnel."],
+   ["Vous … une surprise. (avoir)","aurez","Radical aur-.","Vous aurez."],
+   ["Ils … à pied. (venir)","viendront","Radical viendr-.","Ils viendront."],
+   ["Elle … la mer pour la première fois. (voir)","verra","Le radical comporte deux r.","Radical verr- : elle verra."],
+   ["Tu … entrer sans frapper. (pouvoir)","pourras","Le radical comporte deux r.","Radical pourr- : tu pourras."],
+   ["Nous … au marché. (aller)","irons","Le radical ne ressemble pas du tout à l'infinitif : ir-.","Radical ir- : nous irons."]]}]},
+ {id:"recit",subject:"fr",icon:"🏰",title:"Passé simple et plus-que-parfait",lessons:["Le passé simple et le plus-que-parfait","Comprendre les valeurs des temps dans le discours et le récit"],series:[
+  {id:"rec-1",icon:"🔎",title:"Reconnaître les temps du récit",goal:"Distinguer imparfait, passé simple et plus-que-parfait.",items:[
+   ["« Soudain, la porte s'ouvrit. » Quel est le temps du verbe ?",["Passé simple","Imparfait","Présent"],"« S'ouvrit » est au passé simple. L'imparfait serait « s'ouvrait »."],
+   ["« Ils avaient perdu la clé. » Quel est le temps du verbe ?",["Plus-que-parfait","Passé composé","Imparfait"],"Auxiliaire à l'imparfait (avaient) + participe passé (perdu)."],
+   ["« La neige tombait depuis des heures. » Que fait l'imparfait ici ?",["Il plante le décor","Il annonce un événement soudain","Il donne un ordre"],"L'imparfait décrit une situation qui dure."],
+   ["Complète : « Le chevalier marchait quand un dragon … »",["surgit","surgissait","surgira"],"L'événement soudain qui interrompt l'action se met au passé simple."],
+   ["« Quand Zoé arriva, le train était parti. » Que s'est-il passé en premier ?",["Le départ du train","L'arrivée de Zoé","Les deux en même temps"],"Le plus-que-parfait marque l'action la plus ancienne."],
+   ["Quelle forme est au passé simple ?",["ils prirent","ils prenaient","ils prendront"],"« Ils prirent » : passé simple de prendre."],
+   ["Quel est l'infinitif de « elle fut » ?",["être","faire","fuir"],"« Elle fut » est le passé simple d'être. Faire donne « elle fit »."],
+   ["Quel est l'infinitif de « ils virent » ?",["voir","venir","vivre"],"« Ils virent » vient de voir. Venir donne « ils vinrent »."]]},
+  {id:"rec-2",icon:"⚔️",title:"Écrire au passé simple",goal:"Conjuguer à la troisième personne.",items:[
+   ["Le roi … dans la salle. (entrer)","entra","Verbe en -er avec « il » : une seule lettre après le radical.","Il entra."],
+   ["Les soldats … le pont. (traverser)","traversèrent","Verbe en -er avec « ils » : -èrent.","Ils traversèrent."],
+   ["La sorcière … un crapaud. (choisir)","choisit","Verbe comme finir : la terminaison est -it.","Elle choisit."],
+   ["Les voyageurs … leur repas. (finir)","finirent","Verbe comme finir avec « ils » : -irent.","Ils finirent."],
+   ["Le géant … très en colère. (être)","fut","Trois lettres, et cela commence par f.","Il fut."],
+   ["Elle … peur du noir. (avoir)","eut","Trois lettres. On n'entend que « u ».","Elle eut."],
+   ["Le loup … semblant de dormir. (faire)","fit","Trois lettres, et cela commence par f.","Il fit."],
+   ["Les enfants … de la forêt. (venir)","vinrent","Le radical devient vin-.","Ils vinrent."]]},
+  {id:"rec-3",icon:"⏮️",title:"Écrire au plus-que-parfait",goal:"Mettre l'auxiliaire à l'imparfait et accorder si besoin.",items:[
+   ["J'… mon cartable la veille. (préparer)","avais préparé","Avoir à l'imparfait avec « je », puis le participe passé.","J'avais préparé."],
+   ["Nous … le match. (gagner)","avions gagné","Avoir à l'imparfait avec « nous », puis le participe passé.","Nous avions gagné."],
+   ["Elle … avant nous. (partir)","était partie","Partir se conjugue avec être : pense à l'accord.","Elle était partie : féminin singulier."],
+   ["Ils … la réponse. (comprendre)","avaient compris","Au féminin, on dit « comprise » : écoute la consonne.","Ils avaient compris."],
+   ["Tu … tes clés. (perdre)","avais perdu","Avoir à l'imparfait avec « tu ».","Tu avais perdu."],
+   ["Mes sœurs … de bonne heure. (arriver)","étaient arrivées","Arriver se conjugue avec être : le sujet est féminin pluriel.","Elles étaient arrivées."],
+   ["Vous … un beau dessin. (faire)","aviez fait","Avoir à l'imparfait avec « vous ».","Vous aviez fait."],
+   ["Le chat … du toit. (tomber)","était tombé","Tomber se conjugue avec être.","Il était tombé."]]}]},
+ {id:"modes",subject:"fr",icon:"📣",title:"Impératif et conditionnel présent",lessons:["L'impératif et le conditionnel présent","Conjuguer les temps et les modes étudiés en CM2"],series:[
+  {id:"mod-1",icon:"📣",title:"Donner un ordre ou un conseil",goal:"Écrire l'impératif présent, sans sujet.",items:[
+   ["Tu écoutes la consigne. → … la consigne !","écoute","À l'impératif, un verbe en -er perd une lettre avec « tu ».","Écoute ! Pas de -s pour les verbes en -er."],
+   ["Tu finis ton assiette. → … ton assiette !","finis","Ce verbe n'est pas en -er : il garde sa lettre finale.","Finis ! Le -s reste."],
+   ["Nous prenons nos manteaux. → … nos manteaux !","prenons","Enlève simplement le sujet.","Prenons nos manteaux !"],
+   ["Vous faites attention. → … attention !","faites","Même forme qu'au présent avec « vous ».","Faites attention !"],
+   ["Tu es prudent. → … prudent !","sois","Le verbe être a une forme particulière : pense à « soyez ».","Sois prudent !"],
+   ["Vous avez confiance. → … confiance !","ayez","Le verbe avoir a une forme particulière qui commence par ay-.","Ayez confiance !"],
+   ["Tu vas chercher le pain. → … chercher le pain !","va","Deux lettres seulement.","Va ! Sans s, sauf dans « vas-y »."],
+   ["Tu dis la vérité. → … la vérité !","dis","Ce verbe n'est pas en -er.","Dis la vérité !"]]},
+  {id:"mod-2",icon:"💭",title:"Écrire au conditionnel",goal:"Radical du futur + terminaisons de l'imparfait.",items:[
+   ["Je … un verre d'eau, s'il vous plaît. (vouloir)","voudrais","Radical du futur voudr-, terminaison de l'imparfait.","Je voudrais."],
+   ["Si j'avais le temps, je … un livre. (lire)","lirais","Radical du futur lir-, terminaison de l'imparfait avec « je ».","Je lirais."],
+   ["Si tu venais, nous … ensemble. (jouer)","jouerions","Jouer + terminaison de « nous » à l'imparfait.","Nous jouerions."],
+   ["À ta place, il … plus prudent. (être)","serait","Radical ser-.","Il serait."],
+   ["…-vous m'aider ? (pouvoir)","pourriez","Radical pourr- avec deux r, puis la terminaison de « vous ».","Pourriez-vous m'aider ?"],
+   ["S'il faisait beau, elles … à la plage. (aller)","iraient","Radical ir-, terminaison de « elles » à l'imparfait.","Elles iraient."],
+   ["Tu … un beau jardin si tu l'arrosais. (avoir)","aurais","Radical aur-.","Tu aurais."],
+   ["Avec une loupe, on … mieux. (voir)","verrait","Radical verr- avec deux r.","On verrait."]]},
+  {id:"mod-3",icon:"⚖️",title:"Futur, conditionnel ou imparfait ?",goal:"Choisir la bonne forme et comprendre son sens.",items:[
+   ["Complète : « Si j'étais riche, j'… un bateau. »",["achèterais","achèterai","achetais"],"Après « si » + imparfait, l'autre verbe se met au conditionnel."],
+   ["Complète : « Si j'… un vélo, je viendrais. »",["avais","aurais","aurai"],"Après « si », on n'emploie pas le conditionnel : si j'avais."],
+   ["Complète : « Demain, c'est sûr, je … là. »",["serai","serais","étais"],"L'action est certaine : futur. Avec « nous », on dirait « nous serons »."],
+   ["« Vous prendriez » : quel temps ?",["Conditionnel présent","Futur","Imparfait"],"Radical du futur prendr- + terminaison de l'imparfait -iez."],
+   ["Pourquoi dit-on « Je voudrais du pain » plutôt que « Je veux du pain » ?",["Pour être poli","Pour parler du passé","Pour donner un ordre"],"Le conditionnel adoucit la demande."],
+   ["Quelle phrase est à l'impératif ?",["Ferme la porte.","Tu fermes la porte.","Il faut fermer la porte."],"Verbe conjugué sans sujet exprimé : impératif."],
+   ["Complète : « … ta chambre ! »",["Range","Ranges","Ranger"],"À l'impératif, un verbe en -er n'a pas de -s avec la personne « tu »."],
+   ["À combien de personnes se conjugue l'impératif ?",["Trois","Six","Une"],"Seulement tu, nous et vous : range, rangeons, rangez."]]}]},
+ {id:"homophones",subject:"fr",icon:"👂",title:"Homophones grammaticaux",lessons:["Les homophones grammaticaux"],series:[
+  {id:"hom-1",icon:"🔁",title:"a/à, et/est, son/sont, on/ont",goal:"Remplacer le mot pour vérifier.",items:[
+   ["Mon oncle … acheté un vélo … Nantes.",["a … à","à … a","a … a"],"« Avait acheté » fonctionne : a. « Avait Nantes » ne fonctionne pas : à."],
+   ["Le ciel … bleu … dégagé.",["est … et","et … est","est … est"],"« Était bleu » : est. « Et puis dégagé » : et."],
+   ["Les joueurs … fiers de leur victoire.",["sont","son","s'ont"],"« Étaient fiers » fonctionne : sont."],
+   ["Elle range … cahier.",["son","sont","s'ont"],"« Mon cahier » fonctionne : son."],
+   ["… voit la mer d'ici.",["On","Ont","Son"],"« Il voit la mer » fonctionne : on."],
+   ["Mes voisins … un chien.",["ont","on","sont"],"« Avaient un chien » fonctionne : ont."],
+   ["… n'a rien entendu.",["On","Ont","Sont"],"« Il n'a rien entendu » : on. Attention à garder le n' de la négation."],
+   ["Il pense … ses vacances.",["à","a","as"],"« Il pense avait ses vacances » est impossible : à."]]},
+  {id:"hom-2",icon:"🧭",title:"ce/se, c'est/s'est, ces/ses",goal:"Chercher si l'on montre, si l'on possède ou si le verbe est pronominal.",items:[
+   ["… matin, il pleut.",["Ce","Se","Ceux"],"On montre un nom, « matin » : ce."],
+   ["Les enfants … cachent derrière l'arbre.",["se","ce","ceux"],"Devant un verbe pronominal (se cacher) : se."],
+   ["… une bonne idée !",["C'est","S'est","Ses"],"« Cela est une bonne idée » : c'est."],
+   ["Lina … levée tôt.",["s'est","c'est","ses"],"« Je me suis levée » : verbe pronominal, donc s'est."],
+   ["Tom a perdu … lunettes ; il ne voit plus rien.",["ses","ces","c'est"],"Les siennes : ses."],
+   ["Regarde … montagnes, là-bas !",["ces","ses","s'est"],"On les montre : ces, pluriel de « cette »."],
+   ["Il … trompé de route.",["s'est","c'est","sait"],"« Je me suis trompé » : s'est."],
+   ["… livres-ci sont à la bibliothèque.",["Ces","Ses","C'est"],"« -ci » montre les livres : ces."]]},
+  {id:"hom-3",icon:"🗺️",title:"ou/où, la/là/l'a, leur/leurs",goal:"Écrire le bon mot dans la phrase.",items:[
+   ["Tu préfères la pomme … la poire ? (ou / où)","ou","Peux-tu dire « ou bien » ?","« Ou bien » fonctionne : ou, sans accent."],
+   ["Je connais la ville … tu habites. (ou / où)","où","Ce mot indique-t-il un lieu ?","Il indique un lieu : où, avec accent."],
+   ["Pose ton sac … . (la / là / l'a)","là","Peux-tu dire « ici » ?","« Ici » fonctionne : là."],
+   ["Ce film, il … déjà vu. (la / là / l'a)","l'a","Peux-tu dire « l'avait » ?","« L'avait déjà vu » fonctionne : l'a."],
+   ["Je … ai prêté mon ballon. (leur / leurs)","leur","Mets au singulier : « je lui ai prêté ».","Devant un verbe, pluriel de « lui » : leur, toujours sans s."],
+   ["Ils ont rangé … affaires. (leur / leurs)","leurs","« Affaires » est au pluriel.","Devant un nom pluriel : leurs."],
+   ["Les voisins promènent … chien. (leur / leurs)","leur","Combien de chiens ?","Un seul chien pour tous : leur."],
+   ["Le gâteau ? Maman … coupé. (la / là / l'a)","l'a","Peux-tu dire « l'avait coupé » ?","« L'avait coupé » fonctionne : l'a."]]},
+  {id:"hom-4",icon:"🏅",title:"Verbes en -er, -é ou -ez",goal:"Choisir la terminaison en remplaçant par « vendre ».",items:[
+   ["Il faut … la fenêtre. (fermer)","fermer","Essaie : « il faut vendre » ou « il faut vendu » ?","« Vendre » fonctionne : infinitif en -er."],
+   ["Nous avons … la fenêtre. (fermer)","fermé","Essaie : « nous avons vendre » ou « nous avons vendu » ?","« Vendu » fonctionne : participe passé en -é."],
+   ["Vous … la fenêtre chaque soir. (fermer)","fermez","Le sujet est « vous ».","Verbe conjugué avec « vous » : -ez."],
+   ["Elle part … ses amis. (retrouver)","retrouver","Essaie : « elle part vendre » ou « elle part vendu » ?","« Vendre » fonctionne : -er."],
+   ["Papa a … la voiture. (laver)","lavé","Essaie : « il a vendre » ou « il a vendu » ?","« Vendu » fonctionne : -é."],
+   ["Merci de … le chat. (caresser)","caresser","Après « de », essaie « vendre ».","Après une préposition : infinitif en -er."],
+   ["Demain, vous … un nouveau jeu. (essayer)","essayerez|essaierez","« Demain » : c'est le futur avec « vous ».","Futur avec « vous » : essayerez ou essaierez, les deux sont justes."],
+   ["Je l'ai vu … dans la cour. (jouer)","jouer","Essaie : « je l'ai vu vendre » ou « vu vendu » ?","« Vendre » fonctionne : -er."]]}]},
+ {id:"accordsgn",subject:"fr",icon:"🧶",title:"Accords dans le groupe nominal",lessons:["Accords dans le groupe nominal","Maîtriser la chaîne des accords dans le groupe nominal"],series:[
+  {id:"gn-1",icon:"👥",title:"Le pluriel des noms",goal:"Écrire les pluriels réguliers et les exceptions.",items:[
+   ["un cheval → des …","chevaux","Les noms en -al changent de terminaison.","-al devient -aux : chevaux."],
+   ["un carnaval → des …","carnavals","Attention, c'est une exception aux noms en -al.","Carnaval, bal, festival, récital prennent un simple -s."],
+   ["un bijou → des …","bijoux","Ce nom fait partie des sept exceptions en -ou.","Bijou, caillou, chou, genou, hibou, joujou, pou prennent -x."],
+   ["un clou → des …","clous","Est-ce une des sept exceptions en -ou ?","Ce n'est pas une exception : clous."],
+   ["un gâteau → des …","gâteaux","Les noms en -eau ne prennent pas -s.","-eau devient -eaux."],
+   ["un nez → des …","nez","Regarde la dernière lettre du singulier.","Les noms en -s, -x, -z ne changent pas."],
+   ["un travail → des …","travaux","Ce nom en -ail est une exception.","Un travail, des travaux. Mais : des détails."],
+   ["un feu → des …","feux","Les noms en -eu prennent en général…","Feux. Exceptions : pneus, bleus."]]},
+  {id:"gn-2",icon:"🎨",title:"Le féminin des adjectifs",goal:"Écrire l'adjectif au féminin singulier.",items:[
+   ["un manteau blanc → une robe …","blanche","Dis la phrase à voix haute : quel son entends-tu à la fin ?","Blanc → blanche."],
+   ["un garçon heureux → une fille …","heureuse","Le x se transforme.","-eux devient -euse."],
+   ["un gros sac → une … valise","grosse","La consonne finale double.","Gros → grosse."],
+   ["un ancien château → une … église","ancienne","La consonne finale double.","-ien devient -ienne."],
+   ["un enfant sportif → une enfant …","sportive","Le f se transforme.","-if devient -ive."],
+   ["un dernier essai → une … chance","dernière","Pense à l'accent.","-er devient -ère."],
+   ["un nouveau jeu → une … règle","nouvelle","La forme change beaucoup : pense à « nouvel ».","Nouveau → nouvelle."],
+   ["un long voyage → une … route","longue","Il faut une lettre pour garder le son « gu ».","Long → longue."]]},
+  {id:"gn-3",icon:"🧩",title:"Toute la chaîne d'accords",goal:"Écrire l'adjectif accordé avec le bon nom.",items:[
+   ["des fleurs … (fané)","fanées","« Fleurs » : quel genre, quel nombre ?","Féminin pluriel : fanées."],
+   ["des journaux … (local)","locaux","L'adjectif se termine en -al.","Masculin pluriel : locaux."],
+   ["des histoires … (génial)","géniales","Au féminin, -al ne devient pas -aux.","Féminin pluriel : géniales."],
+   ["une boîte de crayons … (taillé)","taillés","Qu'est-ce qui est taillé : la boîte ou les crayons ?","Ce sont les crayons : masculin pluriel."],
+   ["une jupe et une veste … (vert)","vertes","L'adjectif décrit les deux noms.","Deux noms féminins : féminin pluriel, vertes."],
+   ["un pull et une écharpe … (chaud)","chauds","Un masculin et un féminin ensemble : quel accord ?","Masculin pluriel : chauds."],
+   ["de … amies (vieux)","vieilles","Au singulier : une vieille amie.","Féminin pluriel : vieilles."],
+   ["des yeux … (marron)","marron","Cet adjectif de couleur vient d'un nom.","Marron et orange, qui viennent de noms, restent invariables."]]}]},
+ {id:"accordsv",subject:"fr",icon:"🎯",title:"Accord du verbe et du participe",lessons:["Le sujet et le verbe","Les accords sujet-verbe difficiles","Accorder le verbe avec un sujet éloigné","Accorder le sujet et le verbe dans les cas complexes","Étudier les accords dans la phrase"],series:[
+  {id:"sv-1",icon:"🔎",title:"Trouver le vrai sujet",goal:"Ne pas se laisser tromper par le nom le plus proche.",items:[
+   ["« Le chien des voisins aboie. » Quel mot commande l'accord du verbe ?",["chien","voisins","des"],"C'est le chien qui aboie. « Des voisins » complète le nom."],
+   ["« Dans le ciel brillent les étoiles. » Quel est le sujet ?",["les étoiles","le ciel","dans le ciel"],"Le sujet est après le verbe : ce sont les étoiles qui brillent."],
+   ["« Ma sœur et moi partons demain. » Par quel pronom remplacer le sujet ?",["nous","elles","ils"],"Une autre personne + moi = nous."],
+   ["« Ton frère et toi jouez bien. » Par quel pronom remplacer le sujet ?",["vous","ils","nous"],"Une autre personne + toi = vous."],
+   ["« Le professeur les regarde. » Quel est le sujet ?",["Le professeur","les","regarde"],"« Les » est un pronom complément : il ne commande pas l'accord."],
+   ["« Tout le monde rit. » Le sujet est…",["au singulier","au pluriel","absent"],"« Tout le monde » désigne beaucoup de gens, mais s'accorde au singulier."],
+   ["« Lire et dessiner lui plaisent. » Quel est le sujet ?",["Lire et dessiner","lui","plaisent"],"Deux infinitifs peuvent former un sujet."],
+   ["« C'est toi qui as gagné. » Pourquoi écrit-on « as » ?",["« Qui » reprend « toi »","« Qui » est toujours pluriel","Le sujet est « c' »"],"Le verbe s'accorde avec ce que « qui » remplace : toi, donc tu as."]]},
+  {id:"sv-2",icon:"✏️",title:"Accorder le verbe",goal:"Écrire le verbe au présent.",items:[
+   ["La boîte de chocolats … sur la table. (rester)","reste","Quel est le nom noyau du sujet : boîte ou chocolats ?","Le noyau du sujet est « boîte » : singulier."],
+   ["Les pages de ce livre … facilement. (se déchirer)","se déchirent","Le noyau du sujet est « pages ».","Pluriel : se déchirent."],
+   ["Je les … tous les jours. (croiser)","croise","« Les » n'est pas le sujet.","Le sujet est « je » : croise."],
+   ["Au loin … les cloches. (sonner)","sonnent","Qu'est-ce qui sonne ?","Le sujet inversé est « les cloches » : sonnent."],
+   ["Paul et moi … au ballon. (jouer)","jouons","Remplace le sujet par un pronom.","Paul et moi = nous : jouons."],
+   ["Tout le monde … le spectacle. (attendre)","attend","Remplace par « il ».","Singulier : attend, sans rien après le d."],
+   ["C'est moi qui … la table. (débarrasser)","débarrasse","« Qui » reprend « moi ».","Moi qui = je : débarrasse."],
+   ["Tes amis et toi … invités. (être)","êtes","Remplace le sujet par un pronom.","Tes amis et toi = vous : êtes."]]},
+  {id:"sv-3",icon:"🍎",title:"Participe passé avec avoir : COD devant",goal:"Accorder seulement si le COD est placé avant le verbe.",items:[
+   ["« Les pommes que j'ai … » (manger)","mangées","J'ai mangé quoi ? Le COD est-il avant ou après ?","« Que » reprend « les pommes », placé avant : mangées."],
+   ["J'ai … les pommes. (manger)","mangé","Le COD est-il avant ou après le verbe ?","Le COD est après : pas d'accord."],
+   ["La lettre qu'elle a … (envoyer)","envoyée","Elle a envoyé quoi ?","« Qu' » reprend « la lettre », placé avant : envoyée."],
+   ["Ces films, je les ai déjà … (regarder)","regardés","« Les » remplace quel nom ?","« Les » reprend « ces films », masculin pluriel : regardés."],
+   ["Elles ont … toute la soirée. (danser)","dansé","Y a-t-il un COD ?","Pas de COD, et avec avoir on n'accorde pas avec le sujet : dansé."],
+   ["La tarte que vous avez … est brûlée. (faire)","faite","Vous avez fait quoi ?","« Que » reprend « la tarte » : faite."],
+   ["Les photos ? Nous les avons … (prendre)","prises","« Les » remplace quel nom ?","« Les » reprend « les photos » : prises."],
+   ["Marie a … ses clés. (perdre)","perdu","Le COD « ses clés » est-il avant ou après ?","Il est après : pas d'accord."]]}]},
+ {id:"fonctions",subject:"fr",icon:"🔬",title:"Les fonctions dans la phrase",lessons:["Les compléments du verbe","Les compléments circonstanciels","L'attribut du sujet","Identifier les constituants principaux de la phrase"],series:[
+  {id:"fon-1",icon:"🎯",title:"COD ou COI ?",goal:"Regarder s'il y a une préposition.",items:[
+   ["« Lina raconte une histoire. » Quelle est la fonction de « une histoire » ?",["COD","COI","Attribut du sujet"],"Lina raconte quoi ? Une histoire, sans préposition : COD."],
+   ["« Il parle à son voisin. » Quelle est la fonction de « à son voisin » ?",["COI","COD","Complément circonstanciel"],"Il parle à qui ? La préposition « à » introduit le COI."],
+   ["« Nous rêvons de vacances. » Quelle est la fonction de « de vacances » ?",["COI","COD","Attribut du sujet"],"Nous rêvons de quoi ? COI introduit par « de »."],
+   ["« Je mange du pain. » Quelle est la fonction de « du pain » ?",["COD","COI","Complément circonstanciel"],"« Du » est ici un déterminant (un peu de pain), pas une préposition : COD."],
+   ["« Je le vois. » Quelle est la fonction de « le » ?",["COD","COI","Sujet"],"Je vois qui ? « Le » remplace un COD."],
+   ["« Elle lui téléphone. » Quelle est la fonction de « lui » ?",["COI","COD","Sujet"],"Elle téléphone à qui ? « Lui » remplace un COI."],
+   ["« Cette veste appartient à Hugo. » Quel est le COI ?",["à Hugo","cette veste","appartient"],"Appartient à qui ? À Hugo."],
+   ["Dans quelle phrase y a-t-il un COD ?",["Le chat attrape la balle.","Le chat dort profondément.","Le chat ressemble à un tigre."],"Attrape quoi ? La balle. Ressembler à : c'est un COI."]]},
+  {id:"fon-2",icon:"🧭",title:"Compléments circonstanciels",goal:"Dire s'ils indiquent le lieu, le temps, la manière ou la cause.",items:[
+   ["« Demain, nous irons au zoo. » « Demain » indique…",["le temps","le lieu","la manière"],"Quand ? Demain."],
+   ["« Il avance avec prudence. » « Avec prudence » indique…",["la manière","le lieu","la cause"],"Comment ? Avec prudence."],
+   ["« Les canards nagent sur l'étang. » « Sur l'étang » indique…",["le lieu","le temps","la manière"],"Où ? Sur l'étang."],
+   ["« L'école est fermée à cause de la neige. » « À cause de la neige » indique…",["la cause","le temps","le lieu"],"Pourquoi ? À cause de la neige."],
+   ["« Chaque soir, Léo lit un roman. » Quel groupe peut être déplacé ?",["Chaque soir","un roman","Léo"],"« Léo lit un roman chaque soir » : le complément circonstanciel se déplace."],
+   ["« Il lit le soir. » « Le soir » est…",["un complément circonstanciel","un COD","un sujet"],"On ne lit pas « le soir » comme un livre : il répond à « quand ? »."],
+   ["« Il attend le soir. » « Le soir » est…",["un COD","un complément circonstanciel","un sujet"],"Il attend quoi ? Le soir. On ne peut ni le supprimer sans changer le sens, ni le déplacer."],
+   ["Combien de compléments circonstanciels ? « Hier, dans la cour, Zoé a trouvé une bille. »",["Deux","Un","Trois"],"« Hier » (temps) et « dans la cour » (lieu). « Une bille » est COD."]]},
+  {id:"fon-3",icon:"🪞",title:"Attribut du sujet ou COD ?",goal:"Repérer les verbes d'état.",items:[
+   ["« Mon frère est pompier. » « Pompier » est…",["attribut du sujet","COD","COI"],"« Est » relie le sujet à l'attribut : pompier = mon frère."],
+   ["« Mon frère appelle un pompier. » « Un pompier » est…",["COD","attribut du sujet","COI"],"Il appelle qui ? Le pompier n'est pas mon frère : COD."],
+   ["« La mer semble calme. » « Calme » est…",["attribut du sujet","COD","complément circonstanciel"],"« Sembler » est un verbe d'état."],
+   ["Quel verbe est un verbe d'état ?",["devenir","courir","prendre"],"Être, paraître, sembler, devenir, demeurer, rester."],
+   ["« Elle devient une grande nageuse. » « Une grande nageuse » est…",["attribut du sujet","COD","COI"],"Après « devenir », le groupe nominal décrit le sujet."],
+   ["« Les rues restent … » Quelle forme convient ?",["désertes","déserte","déserts"],"L'attribut s'accorde avec « les rues » : féminin pluriel."],
+   ["« Il reste à la maison. » « À la maison » est…",["un complément de lieu","un attribut du sujet","un COD"],"Il est où ? Le groupe indique un lieu, il ne décrit pas le sujet."],
+   ["Dans quelle phrase y a-t-il un attribut ?",["Ce gâteau paraît délicieux.","Ce gâteau contient des noix.","Ce gâteau cuit doucement."],"« Délicieux » décrit le gâteau, avec le verbe d'état « paraître »."]]}]},
+ {id:"classes",subject:"fr",icon:"🏷️",title:"Classes de mots et pronoms",lessons:["Les classes grammaticales","Différencier les principales classes de mots","Les pronoms personnels sujets et compléments","Le complément du nom et les expansions"],series:[
+  {id:"cla-1",icon:"🏷️",title:"Quelle est la classe du mot ?",goal:"Observer le mot dans sa phrase, car il peut changer de classe.",items:[
+   ["« Il ferme la porte. » « Ferme » est…",["un verbe","un nom","un adjectif"],"On peut dire « il fermait » : c'est un verbe."],
+   ["« Mes grands-parents ont une ferme. » « Ferme » est…",["un nom","un verbe","un adjectif"],"Il est précédé du déterminant « une »."],
+   ["« Ce sol est ferme. » « Ferme » est…",["un adjectif","un nom","un verbe"],"Il décrit le sol."],
+   ["« Elle court vite. » « Vite » est…",["un adverbe","un adjectif","une préposition"],"Il précise le verbe et ne s'accorde pas."],
+   ["« Je pars avec Tom. » « Avec » est…",["une préposition","une conjonction de coordination","un adverbe"],"À, de, par, pour, sans, avec, chez… sont des prépositions."],
+   ["« Il pleut, mais je sors. » « Mais » est…",["une conjonction de coordination","une préposition","un pronom"],"Mais, ou, et, donc, or, ni, car."],
+   ["« Leurs vélos sont neufs. » « Leurs » est…",["un déterminant","un pronom","un adverbe"],"Il accompagne le nom « vélos »."],
+   ["« Je leur écris. » « Leur » est…",["un pronom","un déterminant","un nom"],"Il remplace « à eux » et se place devant le verbe."]]},
+  {id:"cla-2",icon:"🔄",title:"Remplacer par un pronom",goal:"Écrire le pronom complément qui convient : le, la, l', les, lui, leur, y, en.",items:[
+   ["Je regarde le film. → Je … regarde.","le","« Le film » est un COD masculin singulier.","Je le regarde."],
+   ["Je téléphone à ma tante. → Je … téléphone.","lui","À qui ? C'est un COI singulier.","« Lui » sert au masculin comme au féminin."],
+   ["Je téléphone à mes amis. → Je … téléphone.","leur","À qui ? C'est un COI pluriel.","Je leur téléphone, sans s."],
+   ["Elle range ses jouets. → Elle … range.","les","« Ses jouets » est un COD pluriel.","Elle les range."],
+   ["Il écoute la chanson. → Il … écoute.","l'","« La » devient plus court devant une voyelle.","Il l'écoute."],
+   ["Nous allons à la piscine. → Nous … allons.","y","Ce pronom d'une lettre remplace un lieu.","Nous y allons."],
+   ["Tu parles de tes vacances. → Tu … parles.","en","Ce pronom remplace un groupe introduit par « de ».","Tu en parles."],
+   ["Vous fermez la porte. → Vous … fermez.","la","« La porte » est un COD féminin singulier.","Vous la fermez."]]},
+  {id:"cla-3",icon:"🧵",title:"Les expansions du nom",goal:"Distinguer adjectif, complément du nom et proposition relative.",items:[
+   ["« un sac en cuir » : « en cuir » est…",["un complément du nom","un adjectif épithète","une proposition relative"],"Groupe introduit par la préposition « en »."],
+   ["« un sac rouge » : « rouge » est…",["un adjectif épithète","un complément du nom","un attribut"],"L'adjectif est directement à côté du nom."],
+   ["« le livre que je lis » : « que je lis » est…",["une proposition relative","un complément du nom","un adjectif"],"Elle contient un verbe et commence par le pronom relatif « que »."],
+   ["« Ce sac est rouge. » « Rouge » est…",["un attribut du sujet","un adjectif épithète","un complément du nom"],"Il est relié au nom par le verbe être."],
+   ["Complète : « la maison … j'habite »",["où","que","qui"],"Le pronom relatif « où » indique le lieu."],
+   ["Complète : « l'oiseau … chante »",["qui","que","où"],"« Qui » est sujet du verbe chante."],
+   ["Quel est le nom noyau ? « le vieux portail de la maison abandonnée »",["portail","maison","vieux"],"Tout le reste précise « portail »."],
+   ["Dans « une tasse à café », à quoi sert « à café » ?",["Il dit l'usage de la tasse","Il dit ce que contient toujours la tasse","Il dit la couleur de la tasse"],"Une tasse à café sert au café ; une tasse de café en contient."]]}]},
+ {id:"phrases",subject:"fr",icon:"💬",title:"Phrases simples et complexes",lessons:["La phrase simple et la phrase complexe","Types et formes de phrases","Analyser la phrase complexe","Comprendre les relations logiques dans un texte"],series:[
+  {id:"phr-1",icon:"💬",title:"Types et formes",goal:"Reconnaître et transformer une phrase.",items:[
+   ["« Quel beau dessin ! » Cette phrase est…",["exclamative","interrogative","injonctive"],"Elle exprime un sentiment et finit par un point d'exclamation."],
+   ["« Rangez vos cahiers. » Cette phrase est…",["injonctive","déclarative","interrogative"],"Elle donne un ordre : on dit injonctive ou impérative."],
+   ["« Je me demande s'il viendra. » Cette phrase est…",["déclarative","interrogative","injonctive"],"Malgré l'idée de question, elle se termine par un point : elle est déclarative."],
+   ["Quel est le contraire de « Il y a encore du pain » ?",["Il n'y a plus de pain.","Il n'y a pas encore de pain.","Il n'y a jamais de pain."],"« Encore » s'oppose à « ne … plus »."],
+   ["Quel est le contraire de « Quelqu'un a frappé » ?",["Personne n'a frappé.","Quelqu'un n'a pas frappé.","Rien n'a frappé."],"« Quelqu'un » s'oppose à « personne ne »."],
+   ["Quelle question est en langage soutenu ?",["Où vas-tu ?","Tu vas où ?","Où tu vas ?"],"L'inversion du sujet et du verbe appartient au langage soutenu."],
+   ["Quelle phrase est correctement écrite ?",["Viendra-t-il demain ?","Viendra-il demain ?","Viendra t'il demain ?"],"On ajoute un t entre deux traits d'union pour éviter deux voyelles."],
+   ["Quelle phrase négative est complète ?",["On n'aime pas la pluie.","On aime pas la pluie.","On n'aime la pluie."],"À l'écrit, il faut les deux mots : n' et pas. Après « on », le n' ne s'entend pas toujours."]]},
+  {id:"phr-2",icon:"🔗",title:"Phrase complexe",goal:"Compter les verbes conjugués et observer le lien entre les propositions.",items:[
+   ["Combien de propositions ? « Le vent souffle et les volets claquent. »",["Deux","Une","Trois"],"Deux verbes conjugués : souffle, claquent."],
+   ["Combien de verbes conjugués ? « Il veut apprendre à nager. »",["Un","Deux","Trois"],"Seul « veut » est conjugué. Apprendre et nager sont à l'infinitif."],
+   ["« La nuit tombe, les rues se vident. » Les propositions sont…",["juxtaposées","coordonnées","subordonnées"],"Elles sont séparées par une simple virgule."],
+   ["« Il est tard, donc nous rentrons. » Les propositions sont…",["coordonnées","juxtaposées","subordonnées"],"« Donc » est une conjonction de coordination."],
+   ["« Je pense que tu as raison. » Quelle est la subordonnée ?",["que tu as raison","je pense","tu as"],"Elle dépend de « je pense » et commence par « que »."],
+   ["« Nous partirons quand la pluie cessera. » Quel mot relie les propositions ?",["quand","la","nous"],"« Quand » introduit une proposition subordonnée de temps."],
+   ["Quelle phrase est simple ?",["Hier soir, mes cousins ont mangé des crêpes.","Il mange car il a faim.","Je sais que tu dors."],"Un seul verbe conjugué : ont mangé."],
+   ["« Le gâteau que tu as fait est bon. » Quelle est la proposition principale ?",["Le gâteau est bon","que tu as fait","tu as fait"],"En retirant la relative, il reste la principale."]]},
+  {id:"phr-3",icon:"🧠",title:"Les liens logiques",goal:"Choisir le connecteur qui donne le bon sens.",items:[
+   ["Il est resté au lit … il était malade.",["parce qu'","donc","pourtant"],"La maladie est la cause."],
+   ["Il a révisé ; … il a raté son contrôle.",["pourtant","donc","car"],"Le résultat est surprenant : opposition."],
+   ["J'ai oublié mon parapluie, … je suis trempé.",["donc","car","mais"],"Être trempé est la conséquence."],
+   ["Prends ta lampe … tu puisses voir.",["pour que","parce que","mais"],"On exprime un but."],
+   ["… , casse les œufs ; ensuite, ajoute le sucre.",["D'abord","Enfin","Pourtant"],"C'est la première étape."],
+   ["« Malgré la pluie, ils jouent dehors. » « Malgré » exprime…",["une opposition","une cause","un but"],"On s'attendrait à ce qu'ils rentrent."],
+   ["« Grâce à toi, j'ai réussi. » « Grâce à » exprime…",["une cause positive","une conséquence","une opposition"],"On emploie « à cause de » pour une cause négative."],
+   ["Je n'ai pas faim … j'ai déjà mangé.",["car","donc","mais"],"« Car » introduit l'explication."]]}]},
+ {id:"vocab",subject:"fr",icon:"📚",title:"Vocabulaire et sens des mots",lessons:["Synonymes, antonymes et familles de mots ; polysémie et sens en contexte","Polysémie et sens des mots en contexte","Construire un réseau de vocabulaire","Enrichir le vocabulaire et choisir le mot juste"],series:[
+  {id:"voc-1",icon:"🧱",title:"Préfixes, suffixes, familles",goal:"Comprendre comment les mots sont construits.",items:[
+   ["Quel préfixe donne le contraire de « lisible » ?",["il-","in-","im-"],"Devant un l, in- devient il- : illisible."],
+   ["Quel préfixe donne le contraire de « possible » ?",["im-","in-","ir-"],"Devant p, b et m, in- devient im- : impossible."],
+   ["Que signifie « re- » dans « relire » ?",["de nouveau","avant","contre"],"Relire : lire de nouveau."],
+   ["Que signifie « pré- » dans « prévenir » et « préhistoire » ?",["avant","après","contre"],"La préhistoire vient avant l'histoire."],
+   ["Quel mot n'est pas de la famille de « terre » ?",["terrible","terrain","enterrer"],"« Terrible » vient de « terreur » : la ressemblance est trompeuse."],
+   ["Quel mot n'est pas de la famille de « dent » ?",["accident","dentiste","édenté"],"« Accident » n'a aucun lien de sens avec la dent."],
+   ["Que signifie le suffixe dans « maisonnette » ?",["petite","ancienne","solide"],"Le suffixe -ette indique la petite taille."],
+   ["Quel mot de la même famille explique le d muet de « grand » ?",["grandir","agréable","gramme"],"On entend le d dans grandir et grande."]]},
+  {id:"voc-2",icon:"🎭",title:"Sens propre, sens figuré, contexte",goal:"Choisir le sens qui convient à la phrase.",items:[
+   ["« Il a un cœur de pierre. » Cela signifie…",["il est insensible","il est malade","il est très fort"],"C'est un sens figuré."],
+   ["« Elle dévore ce roman. » Cela signifie…",["elle le lit avec passion","elle le déchire","elle le mange"],"Dévorer est employé au sens figuré."],
+   ["« Donner sa langue au chat » signifie…",["renoncer à deviner","se taire toujours","nourrir un animal"],"On abandonne la devinette."],
+   ["Dans quelle phrase « glace » veut-il dire « miroir » ?",["Elle se regarde dans la glace.","La glace fond au soleil.","Il mange une glace."],"Le verbe « se regarder » donne l'indice."],
+   ["« Le facteur a une longue tournée. » « Tournée » signifie ici…",["un parcours régulier","une danse","un tour de magie"],"Le contexte du facteur donne le sens."],
+   ["Dans quelle phrase « léger » est-il au sens figuré ?",["Il a le cœur léger.","Ce sac est léger.","Cette plume est légère."],"Avoir le cœur léger : être sans soucis."],
+   ["« Il a le bras long » signifie…",["il a de l'influence","il est très grand","il est blessé"],"C'est une expression figurée."],
+   ["« Une pluie de compliments » veut dire…",["beaucoup de compliments","des compliments dits dehors","des compliments tristes"],"« Pluie » donne l'idée d'une grande quantité."]]},
+  {id:"voc-3",icon:"⚖️",title:"Le mot juste",goal:"Trouver synonymes, contraires et mots précis.",items:[
+   ["Quel mot est le synonyme de « gigantesque » ?",["immense","minuscule","étroit"],"Les deux mots expriment une très grande taille."],
+   ["Quel est le contraire de « généreux » ?",["avare","gentil","riche"],"Celui qui ne donne rien est avare."],
+   ["Remplace « fait » : « Il fait un discours. »",["prononce","fabrique","cuisine"],"On prononce un discours."],
+   ["Remplace « a » : « Elle a une médaille au concours. »",["obtient","possède chez elle","mesure"],"Obtenir convient à une récompense."],
+   ["Quel mot appartient au champ lexical de la peur ?",["effroi","éclat","festin"],"L'effroi est une très grande peur."],
+   ["Du moins fort au plus fort :",["frais, froid, glacial","glacial, froid, frais","froid, frais, glacial"],"L'intensité augmente à chaque mot."],
+   ["Quel mot est du langage familier ?",["bouquin","livre","ouvrage"],"Bouquin est familier, livre est courant, ouvrage est soutenu."],
+   ["Quel verbe est le plus précis pour « parler tout bas » ?",["chuchoter","crier","répondre"],"Chuchoter : parler à voix basse."]]}]},
+ {id:"entiers",subject:"math",icon:"🔢",title:"Grands nombres",lessons:["Les grands nombres","Écrire et décomposer les grands nombres entiers"],series:[
+  {id:"ent-1",icon:"✍️",title:"Lire, écrire, décomposer",goal:"Aller jusqu'aux centaines de millions.",items:[
+   ["Écris en chiffres : quatre millions vingt mille six.","4 020 006","Trois classes : millions, mille, unités. Complète avec des zéros.","4 millions, 020 mille, 006 : 4 020 006.","4e6+20*1e3+6"],
+   ["Écris en chiffres : trente-sept millions cinq cent mille.","37 500 000","La classe des unités est vide.","37 500 000.","37e6+500e3"],
+   ["Écris en chiffres : deux cent huit mille quatre-vingt-dix.","208 090","Chaque classe a trois chiffres.","208 mille, puis 090 : 208 090.","208e3+90"],
+   ["6 000 000 + 40 000 + 300 = …","6 040 300","Il n'y a ni centaine de mille ni unité de mille.","6 040 300.","6e6+4e4+300"],
+   ["Combien y a-t-il de milliers en tout dans 2 450 000 ?","2 450","Cache la classe des unités.","2 450 000 = 2 450 × 1 000.","2450000/1000"],
+   ["Dans 58 317 204, quel est le chiffre des dizaines de mille ?",["1","3","7"],"Classe des mille : 317. Son chiffre des dizaines est 1."],
+   ["Dans 91 062 845, que vaut le chiffre 6 ?",["60 000","600 000","6 000"],"062 mille : 6 dizaines de mille, soit 60 000."],
+   ["Que faut-il ajouter à 999 990 pour obtenir un million ?","10","Un million vient juste après 999 999.","999 990 + 10 = 1 000 000.","1e6-999990"]]},
+  {id:"ent-2",icon:"📏",title:"Comparer, encadrer, arrondir",goal:"Comparer les classes de gauche à droite.",items:[
+   ["Quel est le plus grand nombre ?",["10 100 010","10 010 999","9 999 999"],"Même nombre de millions pour les deux premiers : 100 mille est plus grand que 10 mille."],
+   ["Quel signe ? 4 305 060 … 4 350 006",["<",">","="],"305 mille est plus petit que 350 mille."],
+   ["Quel nombre vient juste avant 3 000 000 ?","2 999 999","Enlève 1.","3 000 000 − 1 = 2 999 999.","3e6-1"],
+   ["Arrondis 672 480 au millier le plus proche.","672 000","Regarde le chiffre des centaines.","480 est plus proche de 0 que de 1 000 : 672 000.","Math.round(672480/1000)*1000"],
+   ["Arrondis 7 860 000 au million le plus proche.","8 000 000","Regarde le chiffre des centaines de mille.","860 mille dépasse la moitié d'un million : 8 000 000.","Math.round(7.86)*1e6"],
+   ["Entre quels millions se trouve 12 405 000 ?",["12 000 000 et 13 000 000","11 000 000 et 12 000 000","12 400 000 et 12 500 000"],"Il y a 12 millions entiers. Le dernier encadrement est à la centaine de mille."],
+   ["25 000 × 100 = …","2 500 000","Chaque chiffre avance de deux rangs.","25 000 × 100 = 2 500 000.","25000*100"],
+   ["Quel nombre est au milieu de 1 000 000 et 2 000 000 ?","1 500 000","Ajoute la moitié de l'écart.","1 000 000 + 500 000 = 1 500 000.","(1e6+2e6)/2"]]}]},
+ {id:"fractions",subject:"math",icon:"🍕",title:"Fractions",lessons:["Les fractions","Additionner et soustraire des fractions de même dénominateur","Les fractions : placer, comparer et encadrer","Calculer une fraction d'une quantité","Fractions supérieures à 1 : décomposer et recomposer","Placer et repérer des fractions sur une droite graduée","Comparer et ordonner des fractions de dénominateurs différents","Additionner et soustraire des fractions avec un dénominateur commun"],series:[
+  {id:"fra-1",icon:"⚖️",title:"Comparer et encadrer",goal:"Se repérer par rapport à 1 et utiliser des fractions égales.",items:[
+   ["Quelle fraction est plus grande que 1 ?",["9/7","7/9","7/7"],"Le numérateur est plus grand que le dénominateur : 9/7 > 1."],
+   ["Quel signe ? 3/8 … 3/5",["<",">","="],"Même nombre de parts, mais les huitièmes sont plus petits que les cinquièmes."],
+   ["Quelle fraction est égale à 2/3 ?",["8/12","4/5","3/2"],"On multiplie le numérateur et le dénominateur par 4."],
+   ["1/2 = …/10. Quel est le nombre manquant ?","5","Par combien multiplie-t-on 2 pour obtenir 10 ?","2 × 5 = 10, donc 1 × 5 = 5.","10/2"],
+   ["3/4 = …/20. Quel est le nombre manquant ?","15","Par combien multiplie-t-on 4 pour obtenir 20 ?","4 × 5 = 20, donc 3 × 5 = 15.","3*20/4"],
+   ["Entre quels entiers se trouve 17/5 ?",["3 et 4","2 et 3","4 et 5"],"15/5 = 3 et 20/5 = 4."],
+   ["Quel signe ? 5/6 … 2/3",[">","<","="],"2/3 = 4/6, et 5/6 est plus grand que 4/6."],
+   ["Du plus petit au plus grand :",["1/4, 1/2, 3/4","1/2, 1/4, 3/4","3/4, 1/2, 1/4"],"1/2 = 2/4 : on range 1/4, 2/4, 3/4."]]},
+  {id:"fra-2",icon:"➕",title:"Décomposer, additionner, soustraire",goal:"Garder des parts de même taille.",items:[
+   ["11/4 = 2 + …/4. Quel est le nombre manquant ?","3","Combien de quarts y a-t-il dans 2 unités ?","2 = 8/4, et 11 − 8 = 3.","11-8"],
+   ["3 + 2/5 = …/5. Quel est le nombre manquant ?","17","Combien de cinquièmes y a-t-il dans 3 unités ?","3 = 15/5, et 15 + 2 = 17.","3*5+2"],
+   ["2/9 + 5/9 = … (écris une fraction)","7/9","Le dénominateur ne change pas.","2 + 5 = 7 neuvièmes.","7/9"],
+   ["7/8 − 4/8 = … (écris une fraction)","3/8","Le dénominateur ne change pas.","7 − 4 = 3 huitièmes.","7/8-4/8"],
+   ["1/2 + 1/4 = … (écris une fraction)","3/4","Transforme 1/2 en quarts.","2/4 + 1/4 = 3/4.","1/2+1/4"],
+   ["2/3 + 1/6 = … (écris une fraction)","5/6","Transforme 2/3 en sixièmes.","4/6 + 1/6 = 5/6.","2/3+1/6"],
+   ["1 − 3/10 = … (écris une fraction)","7/10","Écris 1 en dixièmes.","10/10 − 3/10 = 7/10.","1-3/10"],
+   ["Pourquoi 1/3 + 1/4 ne fait-il pas 2/7 ?",["Les parts n'ont pas la même taille","Il faut multiplier les fractions","2/7 est trop grand"],"On ne peut additionner directement que des parts de même taille. D'ailleurs 2/7 est plus petit que 1/3."]]},
+  {id:"fra-3",icon:"🍰",title:"Fraction d'une quantité",goal:"Partager, puis prendre le bon nombre de parts.",items:[
+   ["1/4 de 32 = …","8","Partage 32 en 4 parts égales.","32 ÷ 4 = 8.","32/4"],
+   ["3/4 de 32 = …","24","Calcule d'abord un quart.","32 ÷ 4 = 8, puis 8 × 3 = 24.","32/4*3"],
+   ["2/3 de 27 = …","18","Calcule d'abord un tiers.","27 ÷ 3 = 9, puis 9 × 2 = 18.","27/3*2"],
+   ["2/5 de 60 € = … €","24","Calcule d'abord un cinquième.","60 ÷ 5 = 12, puis 12 × 2 = 24.","60/5*2"],
+   ["7/10 de 200 g = … g","140","Calcule d'abord un dixième.","200 ÷ 10 = 20, puis 20 × 7 = 140.","200/10*7"],
+   ["Dans une classe de 28 élèves, 3/7 portent des lunettes. Combien d'élèves ?","12","Calcule d'abord un septième de 28.","28 ÷ 7 = 4, puis 4 × 3 = 12.","28/7*3"],
+   ["Un livre a 120 pages. J'en ai lu les 5/6. Combien de pages reste-t-il à lire ?","20","Quelle fraction reste-t-il ?","Il reste 1/6 : 120 ÷ 6 = 20.","120-120/6*5"],
+   ["1/3 d'un nombre vaut 9. Quel est ce nombre ?","27","Il y a trois tiers dans le nombre entier.","9 × 3 = 27.","9*3"]]}]},
+ {id:"decimaux",subject:"math",icon:"🔟",title:"Nombres décimaux",lessons:["Les nombres décimaux","Fractions décimales et écritures décimales","Lire, écrire et comparer les nombres décimaux jusqu'aux millièmes","Décomposer les nombres décimaux en unités, dixièmes, centièmes et millièmes","Intercaler, encadrer et arrondir des nombres décimaux","Utiliser les fractions décimales et les nombres décimaux","Placer des nombres entiers et décimaux sur une droite graduée"],series:[
+  {id:"dec-1",icon:"🔍",title:"Lire et décomposer",goal:"Relier fractions décimales et écriture à virgule.",items:[
+   ["Écris avec une virgule : 7/10","0,7","Les dixièmes sont juste après la virgule.","7 dixièmes = 0,7.","7/10"],
+   ["Écris avec une virgule : 4/100","0,04","Les centièmes sont au deuxième rang.","4 centièmes = 0,04.","4/100"],
+   ["Écris avec une virgule : 253/100","2,53","Combien d'unités y a-t-il dans 253 centièmes ?","200 centièmes = 2 unités, et il reste 53 centièmes.","253/100"],
+   ["Écris avec une virgule : 5 + 3/10 + 8/1000","5,308","Il n'y a pas de centième.","5 unités, 3 dixièmes, 0 centième, 8 millièmes.","5+3/10+8/1000"],
+   ["Dans 46,295, quel est le chiffre des centièmes ?",["9","2","5"],"2 dixièmes, 9 centièmes, 5 millièmes."],
+   ["Combien y a-t-il de dixièmes en tout dans 3,4 ?","34","Une unité vaut 10 dixièmes.","30 dixièmes + 4 dixièmes = 34.","3.4*10"],
+   ["Quel nombre est égal à 2,5 ?",["2,50","2,05","25"],"Un zéro à droite de la partie décimale ne change pas la valeur."],
+   ["Écris en chiffres : douze unités et six millièmes.","12,006","Il faut trois chiffres après la virgule.","12,006.","12+6/1000"]]},
+  {id:"dec-2",icon:"⚖️",title:"Comparer, intercaler, arrondir",goal:"Comparer rang par rang, sans regarder la longueur.",items:[
+   ["Quel est le plus grand nombre ?",["3,4","3,125","3,39"],"4 dixièmes dépassent 1 ou 3 dixièmes, même si le nombre est plus court."],
+   ["Quel signe ? 0,8 … 0,75",[">","<","="],"0,80 est plus grand que 0,75."],
+   ["Quel signe ? 6,07 … 6,7",["<",">","="],"0 dixième est plus petit que 7 dixièmes."],
+   ["Quel nombre est entre 2,4 et 2,5 ?",["2,45","2,51","2,04"],"2,40 < 2,45 < 2,50."],
+   ["Du plus petit au plus grand :",["1,09 ; 1,3 ; 1,35","1,3 ; 1,09 ; 1,35","1,35 ; 1,3 ; 1,09"],"1,090 < 1,300 < 1,350."],
+   ["Arrondis 8,639 à l'unité la plus proche.","9","Regarde le chiffre des dixièmes.","6 dixièmes : on arrondit à 9.","Math.round(8.639)"],
+   ["Arrondis 4,27 au dixième le plus proche.","4,3","Regarde le chiffre des centièmes.","4,27 est plus proche de 4,30.","Math.round(42.7)/10"],
+   ["Sur une droite graduée en dixièmes, quel nombre est juste après 5,9 ?","6","Ajoute un dixième.","5,9 + 0,1 = 6.","5.9+0.1"]]}]},
+ {id:"calculdec",subject:"math",icon:"🧮",title:"Calculer avec des décimaux",lessons:["Multiplier des nombres décimaux","Effectuer des divisions décimales posées","Calculer avec des nombres décimaux","Calcul mental : décomposer et compenser"],series:[
+  {id:"cde-1",icon:"➕",title:"Additionner et soustraire",goal:"Aligner les unités, dixièmes et centièmes.",items:[
+   ["3,5 + 2,7 = …","6,2","5 dixièmes + 7 dixièmes = 12 dixièmes, soit une unité et 2 dixièmes.","6,2, et non 5,12.","3.5+2.7"],
+   ["4,25 + 1,8 = …","6,05","Écris 1,8 avec deux chiffres après la virgule.","4,25 + 1,80 = 6,05.","4.25+1.8"],
+   ["10 − 3,6 = …","6,4","Va de 3,6 à 4, puis de 4 à 10.","0,4 + 6 = 6,4.","10-3.6"],
+   ["7,3 − 2,45 = …","4,85","Écris 7,3 avec deux chiffres après la virgule.","7,30 − 2,45 = 4,85.","7.3-2.45"],
+   ["12 + 0,75 = …","12,75","12 est un nombre entier d'unités.","12 unités et 75 centièmes.","12+0.75"],
+   ["Combien manque-t-il à 0,64 pour faire 1 ?","0,36","Pense à 100 centièmes.","100 − 64 = 36 centièmes.","1-0.64"],
+   ["2,9 + 4,6 = …","7,5","Ajoute 3, puis enlève 0,1.","4,6 + 3 = 7,6, puis 7,6 − 0,1 = 7,5.","2.9+4.6"],
+   ["Je paie 13,40 € avec un billet de 20 €. Combien me rend-on ? … €","6,60","Va de 13,40 à 14, puis à 20.","0,60 + 6 = 6,60.","20-13.4"]]},
+  {id:"cde-2",icon:"✖️",title:"Multiplier et diviser",goal:"Vérifier l'ordre de grandeur du résultat.",items:[
+   ["3,45 × 10 = …","34,5","Chaque chiffre prend une valeur 10 fois plus grande.","34,5, et non 3,450.","3.45*10"],
+   ["0,7 × 100 = …","70","7 dixièmes multipliés par 100.","0,7 × 100 = 70.","0.7*100"],
+   ["52 ÷ 10 = …","5,2","Chaque chiffre prend une valeur 10 fois plus petite.","5,2.","52/10"],
+   ["2,4 × 3 = …","7,2","Calcule 24 dixièmes × 3.","72 dixièmes = 7,2.","2.4*3"],
+   ["1,25 × 4 = …","5","Pense à quatre quarts, en plus de quatre unités.","4 + 1 = 5.","1.25*4"],
+   ["0,6 × 5 = …","3","Calcule 6 dixièmes × 5.","30 dixièmes = 3.","0.6*5"],
+   ["9 ÷ 2 = … (écris le quotient décimal)","4,5","4 fois 2 font 8, il reste 1 à partager.","9 ÷ 2 = 4,5.","9/2"],
+   ["7,2 ÷ 6 = …","1,2","Calcule 72 dixièmes ÷ 6.","12 dixièmes = 1,2.","7.2/6"]]}]},
+ {id:"operations",subject:"math",icon:"➗",title:"Division, multiples et calcul",lessons:["Les quatre opérations","La division posée","Partager une quantité et comprendre la division","Diviseurs, multiples et critères de divisibilité","Poser et effectuer les quatre opérations","Mémoriser et mobiliser les faits numériques"],series:[
+  {id:"ope-1",icon:"➗",title:"Quotient et reste",goal:"Contrôler que le reste est plus petit que le diviseur.",items:[
+   ["Quel est le quotient entier de 47 ÷ 6 ?","7","6 × 7 = 42, 6 × 8 = 48.","6 × 7 = 42 : le quotient est 7.","Math.floor(47/6)"],
+   ["Quel est le reste de 47 ÷ 6 ?","5","Cherche le multiple de 6 juste en dessous de 47.","47 − 42 = 5.","47%6"],
+   ["156 ÷ 4 = …","39","Pense à 160 ÷ 4, puis corrige.","160 ÷ 4 = 40, une fois 4 en moins : 39.","156/4"],
+   ["Quel nombre divisé par 8 donne 12 et il reste 3 ?","99","diviseur × quotient + reste","8 × 12 + 3 = 99.","8*12+3"],
+   ["On divise un nombre par 7. Quel reste est impossible ?",["7","6","0"],"Le reste est toujours plus petit que le diviseur."],
+   ["38 élèves vont en barque, 4 par barque. Combien de barques faut-il ?","10","Que fait-on des élèves qui restent ?","38 ÷ 4 = 9, reste 2 : il faut une barque de plus, donc 10.","Math.ceil(38/4)"],
+   ["J'ai 38 € ; un livre coûte 4 €. Combien de livres puis-je acheter ?","9","L'argent qui reste suffit-il pour un autre livre ?","38 ÷ 4 = 9, reste 2 € : 9 livres.","Math.floor(38/4)"],
+   ["936 ÷ 3 = …","312","Divise les centaines, les dizaines, puis les unités.","900 ÷ 3 = 300 ; 36 ÷ 3 = 12.","936/3"]]},
+  {id:"ope-2",icon:"🧩",title:"Multiples et diviseurs",goal:"Utiliser les critères de divisibilité par 2, 3, 5, 9 et 10.",items:[
+   ["Quel nombre est un multiple de 3 ?",["471","472","470"],"4 + 7 + 1 = 12, qui est dans la table de 3."],
+   ["Quel nombre est divisible à la fois par 2 et par 5 ?",["340","345","342"],"Il se termine par 0."],
+   ["Quel nombre est un multiple de 9 ?",["738","739","736"],"7 + 3 + 8 = 18, qui est un multiple de 9."],
+   ["Quel nombre est un diviseur de 24 ?",["8","5","48"],"8 × 3 = 24. 48 est un multiple de 24, pas un diviseur."],
+   ["Combien 12 a-t-il de diviseurs ?","6","Cherche les produits égaux à 12 : 1 × 12, …","1, 2, 3, 4, 6 et 12.","[1,2,3,4,5,6,7,8,9,10,11,12].filter(d=>12%d===0).length"],
+   ["Quel est le plus petit multiple commun à 4 et 6, à part 0 ?","12","Récite la table de 6 et cherche dans la table de 4.","6 n'est pas dans la table de 4, 12 y est.","[6,12,18].find(x=>x%4===0)"],
+   ["Vrai ou faux : tous les multiples de 10 sont des multiples de 5.",["Vrai","Faux"],"10 = 5 × 2, donc tout multiple de 10 est un multiple de 5."],
+   ["Vrai ou faux : un nombre qui se termine par 3 est divisible par 3.",["Faux","Vrai"],"13 n'est pas divisible par 3 : il faut additionner les chiffres."]]},
+  {id:"ope-3",icon:"⚡",title:"Calcul réfléchi",goal:"Choisir une astuce avant de calculer.",items:[
+   ["99 × 7 = …","693","Pense à 100 × 7.","700 − 7 = 693.","99*7"],
+   ["25 × 16 = …","400","Pense que 4 × 25 = 100.","16 = 4 × 4, donc 4 × 100 = 400.","25*16"],
+   ["48 × 5 = …","240","Multiplie par 10, puis prends la moitié.","480 ÷ 2 = 240.","48*5"],
+   ["11 × 23 = …","253","10 fois 23, plus une fois 23.","230 + 23 = 253.","11*23"],
+   ["367 + 198 = …","565","Ajoute 200, puis corrige.","567 − 2 = 565.","367+198"],
+   ["1 000 − 356 = …","644","Avance de 356 à 400, puis à 1 000.","44 + 600 = 644.","1000-356"],
+   ["15 × 12 = …","180","10 fois 12, plus 5 fois 12.","120 + 60 = 180.","15*12"],
+   ["2 × 37 × 5 = …","370","Change l'ordre des facteurs.","2 × 5 = 10, puis 10 × 37 = 370.","2*37*5"]]}]},
+ {id:"mesures",subject:"math",icon:"📐",title:"Périmètres et aires",lessons:["Périmètre et aire","Les aires : comparer et mesurer"],series:[
+  {id:"mes-1",icon:"📐",title:"Contour ou surface ?",goal:"Ne pas confondre périmètre et aire.",items:[
+   ["Pour poser une clôture autour d'un jardin, on calcule…",["le périmètre","l'aire","le volume"],"La clôture suit le contour."],
+   ["Pour acheter de la moquette, on calcule…",["l'aire","le périmètre","la masse"],"La moquette couvre une surface."],
+   ["Périmètre d'un carré de 7 cm de côté : … cm","28","Il y a quatre côtés égaux.","4 × 7 = 28 cm.","4*7"],
+   ["Périmètre d'un rectangle de 9 cm sur 4 cm : … cm","26","Additionne les quatre côtés.","9 + 4 + 9 + 4 = 26 cm.","2*(9+4)"],
+   ["Un rectangle est recouvert par 4 rangées de 9 carreaux de 1 cm². Quelle est son aire ? … cm²","36","Compte les carreaux.","4 × 9 = 36 cm².","4*9"],
+   ["Un carré a un périmètre de 36 cm. Combien mesure un côté ? … cm","9","Partage le contour en quatre.","36 ÷ 4 = 9 cm.","36/4"],
+   ["Deux figures ont la même aire. Ont-elles forcément le même périmètre ?",["Non","Oui"],"Un rectangle de 1 sur 4 et un carré de 2 sur 2 ont la même aire, mais des périmètres de 10 et 8."],
+   ["On découpe une figure et on recolle tous les morceaux autrement, sans superposer. Que devient l'aire ?",["Elle ne change pas","Elle augmente","Elle diminue"],"La surface totale est la même ; seul le contour peut changer."]]},
+  {id:"mes-2",icon:"🏡",title:"Figures et problèmes",goal:"Décomposer et raisonner par étapes.",items:[
+   ["Un rectangle a un périmètre de 30 cm et une longueur de 10 cm. Quelle est sa largeur ? … cm","5","Une longueur et une largeur font la moitié du périmètre.","30 ÷ 2 = 15, puis 15 − 10 = 5 cm.","30/2-10"],
+   ["Un terrain carré de 25 m de côté est entouré d'un grillage. Combien de mètres ? … m","100","Quatre côtés égaux.","4 × 25 = 100 m.","4*25"],
+   ["Figure faite d'un rectangle de 12 cm² et d'un carré de 9 cm² collés. Quelle est son aire ? … cm²","21","Les surfaces s'ajoutent.","12 + 9 = 21 cm².","12+9"],
+   ["Dans une plaque de 48 cm², on découpe un trou de 13 cm². Quelle aire reste-t-il ? … cm²","35","On retire une surface.","48 − 13 = 35 cm².","48-13"],
+   ["Un côté d'un hexagone régulier mesure 6 cm. Quel est son périmètre ? … cm","36","Un hexagone a six côtés.","6 × 6 = 36 cm.","6*6"],
+   ["Marie fait 3 fois le tour d'un stade rectangulaire de 100 m sur 50 m. Quelle distance ? … m","900","Calcule d'abord un tour.","Un tour : 300 m. Trois tours : 900 m.","3*2*(100+50)"],
+   ["Un triangle équilatéral a un périmètre de 21 cm. Combien mesure un côté ? … cm","7","Trois côtés égaux.","21 ÷ 3 = 7 cm.","21/3"],
+   ["Quelle unité convient pour l'aire d'une chambre ?",["m²","m","km²"],"Une surface se mesure en unités carrées."]]}]},
+ {id:"proportion",subject:"math",icon:"⚖️",title:"Proportionnalité",lessons:["Proportionnalité et problèmes","Les problèmes de proportionnalité à plusieurs étapes","Construire et interpréter un tableau de proportionnalité simple"],series:[
+  {id:"pro-1",icon:"🛒",title:"Doubler, ajouter, passer par un",goal:"Raisonner avec les quantités, sans recette toute faite.",items:[
+   ["3 cahiers coûtent 6 €. Combien coûtent 6 cahiers ? … €","12","6 cahiers, c'est deux fois 3 cahiers.","2 × 6 = 12 €.","6/3*6"],
+   ["4 stylos coûtent 10 €. Combien coûtent 2 stylos ? … €","5","2, c'est la moitié de 4.","10 ÷ 2 = 5 €.","10/4*2"],
+   ["2 kg de pommes coûtent 5 € et 4 kg coûtent 10 €. Combien coûtent 6 kg ? … €","15","6 kg = 2 kg + 4 kg.","5 + 10 = 15 €.","5/2*6"],
+   ["5 tickets coûtent 35 €. Combien coûte un ticket ? … €","7","Partage le prix en 5.","35 ÷ 5 = 7 €.","35/5"],
+   ["5 tickets coûtent 35 €. Combien coûtent 8 tickets ? … €","56","Cherche d'abord le prix d'un ticket.","7 € le ticket, 8 × 7 = 56 €.","35/5*8"],
+   ["Pour 4 personnes, il faut 200 g de riz. Combien pour 10 personnes ? … g","500","Combien pour 2 personnes ?","2 personnes : 100 g. 10 personnes : 5 × 100 = 500 g.","200/4*10"],
+   ["À 2 ans, Zoé mesure 85 cm. Peut-on prévoir sa taille à 4 ans en doublant ?",["Non, ce n'est pas proportionnel","Oui, 170 cm","Oui, 87 cm"],"La taille n'est pas proportionnelle à l'âge."],
+   ["Une piscine : 1 entrée 4 €, 10 entrées 30 €. Le prix est-il proportionnel ?",["Non","Oui"],"10 entrées à 4 € coûteraient 40 €. Il y a une réduction."]]},
+  {id:"pro-2",icon:"🚲",title:"Problèmes à étapes",goal:"Écrire chaque étape et garder les unités.",items:[
+   ["Une voiture roule à vitesse constante : 60 km en 1 h. Quelle distance en 2 h 30 ? … km","150","2 h, puis une demi-heure.","120 + 30 = 150 km.","60*2.5"],
+   ["Un robinet verse 12 L en 3 min. Combien en 5 min ? … L","20","Cherche d'abord en 1 min.","4 L par minute, 5 × 4 = 20 L.","12/3*5"],
+   ["3 crêpes demandent 2 œufs. Combien d'œufs pour 12 crêpes ?","8","12, c'est combien de fois 3 ?","4 fois plus : 4 × 2 = 8 œufs.","2/3*12"],
+   ["Sur un plan, 1 cm représente 5 m. Quelle longueur réelle pour 7 cm ? … m","35","Chaque centimètre vaut 5 m.","7 × 5 = 35 m.","7*5"],
+   ["Sur le même plan (1 cm pour 5 m), combien de cm pour 20 m ? … cm","4","Combien de fois 5 m dans 20 m ?","20 ÷ 5 = 4 cm.","20/5"],
+   ["6 croissants coûtent 7,20 €. Combien coûtent 3 croissants ? … €","3,60","3 est la moitié de 6.","7,20 ÷ 2 = 3,60 €.","7.2/2"],
+   ["Un pack de 4 yaourts coûte 2 €. J'achète 12 yaourts et je paie avec 10 €. Combien me rend-on ? … €","4","Combien de packs faut-il ?","3 packs : 6 €. 10 − 6 = 4 €.","10-12/4*2"],
+   ["50 % des 80 places sont occupées. Combien de places sont libres ?","40","50 %, c'est la moitié.","La moitié de 80 est 40 : 40 occupées, 40 libres.","80-80*0.5"]]}]},
+ {id:"grandeurs",subject:"math",icon:"⏱️",title:"Durées et conversions",lessons:["Durées et horaires","Convertir les longueurs et les masses","Contenances : comparer et mesurer"],series:[
+  {id:"gra-1",icon:"⏱️",title:"Durées et horaires",goal:"Avancer par étapes ; une heure compte 60 minutes.",items:[
+   ["De 9 h 40 à 10 h 25, combien de minutes ?","45","Va d'abord jusqu'à 10 h.","20 min + 25 min = 45 min.","(10*60+25)-(9*60+40)"],
+   ["2 h 15 min = … min","135","Une heure vaut 60 minutes.","120 + 15 = 135 min.","2*60+15"],
+   ["190 min = 3 h … min. Quel est le nombre manquant ?","10","Combien de minutes dans 3 heures ?","190 − 180 = 10.","190-180"],
+   ["Un film commence à 14 h 50 et dure 1 h 30 min. À quelle heure finit-il ? (exemple : 9 h 05)","16 h 20|16:20","Ajoute l'heure, puis les 30 minutes par étapes.","15 h 50, puis 10 min jusqu'à 16 h, puis 20 min : 16 h 20."],
+   ["Le train arrive à 11 h 10 après 45 min de trajet. À quelle heure est-il parti ? (exemple : 9 h 05)","10 h 25|10:25","Recule de 10 min, puis de 35 min.","11 h, puis 10 h 25."],
+   ["3 min 20 s = … s","200","Une minute vaut 60 secondes.","180 + 20 = 200 s.","3*60+20"],
+   ["Trois quarts d'heure = … min","45","Un quart d'heure dure 15 minutes.","3 × 15 = 45 min.","3*15"],
+   ["1,5 h, c'est…",["1 h 30 min","1 h 50 min","1 h 5 min"],"0,5 heure est la moitié d'une heure : 30 minutes."]]},
+  {id:"gra-2",icon:"📏",title:"Longueurs, masses, contenances",goal:"Convertir en gardant le sens de l'unité.",items:[
+   ["3,5 km = … m","3 500","1 km vaut 1 000 m.","3,5 × 1 000 = 3 500 m.","3.5*1000"],
+   ["240 cm = … m","2,4","1 m vaut 100 cm.","240 ÷ 100 = 2,4 m.","240/100"],
+   ["1,25 kg = … g","1 250","1 kg vaut 1 000 g.","1,25 × 1 000 = 1 250 g.","1.25*1000"],
+   ["750 g = … kg","0,75","Il faut 1 000 g pour faire 1 kg.","750 ÷ 1 000 = 0,75 kg.","750/1000"],
+   ["2 L = … cL","200","1 L vaut 100 cL.","2 × 100 = 200 cL.","2*100"],
+   ["33 cL = … mL","330","1 cL vaut 10 mL.","33 × 10 = 330 mL.","33*10"],
+   ["Combien de verres de 20 cL remplit-on avec 1,5 L ? (verres entiers)","7","Convertis 1,5 L en centilitres.","150 ÷ 20 = 7, il reste 10 cL.","Math.floor(150/20)"],
+   ["Quelle est la plus grande longueur ?",["1,2 m","118 cm","1 m 9 cm"],"120 cm > 118 cm > 109 cm."]]}]},
+ {id:"problemes",subject:"math",icon:"🧠",title:"Problèmes, égalités et suites",lessons:["Choisir la bonne opération dans un problème","Résoudre un problème en quatre phases","Résoudre des égalités à trous et des problèmes algébriques","Résoudre un problème en plusieurs étapes","Les programmes de calcul et les suites","Décrire un programme de calcul et raisonner sur une suite","Construire et utiliser des programmes de calcul"],series:[
+  {id:"prb-1",icon:"🧠",title:"Problèmes à étapes",goal:"Repérer la question intermédiaire.",items:[
+   ["Un cinéma a 12 rangées de 15 places ; 34 places sont vides. Combien de spectateurs ?","146","Calcule d'abord le nombre total de places.","12 × 15 = 180, puis 180 − 34 = 146.","12*15-34"],
+   ["Tom achète 3 livres à 8 € et un jeu à 17 €. Combien paie-t-il ? … €","41","Calcule d'abord le prix des livres.","24 + 17 = 41 €.","3*8+17"],
+   ["Léa a 24 billes, 3 fois plus que Max. Combien Max a-t-il de billes ?","8","Qui en a le plus ?","Léa en a plus : 24 ÷ 3 = 8.","24/3"],
+   ["Sam a 15 cartes de plus que Nina, qui en a 27. Combien en ont-ils ensemble ?","69","Calcule d'abord les cartes de Sam.","Sam : 42. Ensemble : 42 + 27 = 69.","27+15+27"],
+   ["Un sac plein de 6 balles pèse 900 g ; vide, il pèse 300 g. Combien pèse une balle ? … g","100","Enlève d'abord le sac.","600 g de balles, 600 ÷ 6 = 100 g.","(900-300)/6"],
+   ["Un bus part avec 32 passagers. 9 descendent, puis 14 montent. Combien sont dans le bus ?","37","Suis les étapes dans l'ordre.","32 − 9 = 23, puis 23 + 14 = 37.","32-9+14"],
+   ["On range 250 œufs dans des boîtes de 12. Combien de boîtes pleines ?","20","Cherche le multiple de 12 le plus proche en dessous.","12 × 20 = 240, il reste 10 œufs.","Math.floor(250/12)"],
+   ["4 amis partagent 62 € d'achats, après une remise de 6 €. Combien paie chacun ? … €","14","Enlève d'abord la remise.","56 ÷ 4 = 14 €.","(62-6)/4"]]},
+  {id:"prb-2",icon:"❓",title:"Nombres manquants et suites",goal:"Remonter le calcul ou trouver la règle.",items:[
+   ["… + 37 = 92. Quel est le nombre manquant ?","55","Fais l'opération inverse.","92 − 37 = 55.","92-37"],
+   ["… × 8 = 96. Quel est le nombre manquant ?","12","Combien de fois 8 dans 96 ?","96 ÷ 8 = 12.","96/8"],
+   ["3 × … + 4 = 25. Quel est le nombre manquant ?","7","Enlève d'abord 4.","21 ÷ 3 = 7.","(25-4)/3"],
+   ["Deux gommes identiques et un crayon à 2 € coûtent 5 €. Combien coûte une gomme ? … €","1,50","Enlève le prix du crayon, puis partage.","3 ÷ 2 = 1,50 €.","(5-2)/2"],
+   ["4, 9, 14, 19, … Quel est le nombre suivant ?","24","Quel est l'écart entre deux nombres ?","On ajoute 5 : 24.","19+5"],
+   ["3, 6, 12, 24, … Quel est le nombre suivant ?","48","L'écart change : cherche une multiplication.","On double : 48.","24*2"],
+   ["Programme : choisis 6, multiplie par 3, ajoute 5. Quel résultat ?","23","Respecte l'ordre des étapes.","18 + 5 = 23.","6*3+5"],
+   ["Même programme (× 3, puis + 5). Le résultat est 35. Quel était le nombre de départ ?","10","Remonte les étapes à l'envers.","35 − 5 = 30, puis 30 ÷ 3 = 10.","(35-5)/3"]]}]},
+ {id:"geometrie",subject:"math",icon:"🔺",title:"Géométrie, angles et hasard",lessons:["Les angles","Les angles : comparer et mesurer en degrés","Les solides et leurs représentations","La symétrie axiale","Construire et décrire des figures géométriques","Les probabilités simples","Découvrir les probabilités dans des situations simples"],series:[
+  {id:"geo-1",icon:"🔺",title:"Figures et angles",goal:"Utiliser les propriétés, pas seulement l'apparence.",items:[
+   ["Combien de degrés mesure un angle droit ? … °","90","C'est le quart d'un tour complet de 360°.","360 ÷ 4 = 90°.","360/4"],
+   ["Un angle de 120° est…",["obtus","aigu","droit"],"Il est plus grand qu'un angle droit."],
+   ["Quand on allonge les côtés d'un angle, sa mesure…",["ne change pas","augmente","diminue"],"L'angle mesure l'ouverture, pas la longueur des côtés."],
+   ["Un quadrilatère a quatre côtés égaux, mais aucun angle droit. C'est…",["un losange","un carré","un rectangle"],"Quatre côtés égaux : losange. Avec des angles droits, ce serait un carré."],
+   ["Le rayon d'un cercle mesure 4 cm. Quel est son diamètre ? … cm","8","Le diamètre traverse tout le cercle.","2 × 4 = 8 cm.","2*4"],
+   ["Un triangle avec deux côtés égaux est…",["isocèle","rectangle","forcément équilatéral"],"Équilatéral demande trois côtés égaux."],
+   ["Combien d'axes de symétrie a un carré ?","4","Pense aussi aux diagonales.","Deux axes par le milieu des côtés et deux diagonales."],
+   ["Deux droites perpendiculaires à une même droite sont…",["parallèles","perpendiculaires","sécantes"],"Dans un plan, elles ne se croisent jamais."]]},
+  {id:"geo-2",icon:"🎲",title:"Solides et probabilités",goal:"Compter faces, arêtes, sommets et chances.",items:[
+   ["Combien d'arêtes a un cube ?","12","4 en haut, 4 en bas, et les verticales.","4 + 4 + 4 = 12.","4+4+4"],
+   ["Combien de sommets a un pavé droit ?","8","4 en haut et 4 en bas.","4 + 4 = 8.","4+4"],
+   ["Une pyramide à base carrée a combien de faces ?","5","Compte la base et les triangles.","1 carré + 4 triangles = 5.","1+4"],
+   ["Quel solide roule et a deux disques pour bases ?",["le cylindre","le cône","la boule"],"Le cône n'a qu'un seul disque."],
+   ["On lance un dé à six faces. Combien de chances sur 6 d'obtenir un nombre pair ?","3","Écris la liste des nombres pairs.","2, 4 et 6 : 3 chances sur 6.","6/2"],
+   ["On lance une pièce équilibrée. Elle est tombée 4 fois sur pile. Au lancer suivant…",["pile et face ont autant de chances","face est plus probable","pile est plus probable"],"La pièce n'a pas de mémoire."],
+   ["Un sac contient 5 billes rouges et 2 bleues. Tirer une bille verte est…",["impossible","peu probable","certain"],"Il n'y a aucune bille verte."],
+   ["Un sac contient 3 billes rouges et 7 bleues. Combien de chances sur 10 de tirer une rouge ?","3","Compte les billes rouges parmi toutes les billes.","3 rouges sur 10 billes.","3"]]}]},
+ {id:"histoire",subject:"hist",icon:"🏛️",title:"Repères d'histoire",lessons:["La République en France ; citoyenneté au quotidien","La révolution industrielle","Les deux guerres mondiales ; Première Guerre mondiale ; Seconde Guerre mondiale et Résistance","La construction européenne","La République et la citoyenneté au quotidien","La Première Guerre mondiale","La Seconde Guerre mondiale et la Résistance"],series:[
+  {id:"his-1",icon:"🇫🇷",title:"République et âge industriel",goal:"Situer les grands changements du XIXe siècle.",items:[
+   ["En quelle année la Première République est-elle proclamée en France ?",["1792","1789","1804"],"1789 est le début de la Révolution ; la République est proclamée en septembre 1792."],
+   ["En quelle année l'esclavage est-il définitivement aboli dans les colonies françaises ?",["1848","1789","1905"],"Le décret préparé par Victor Schœlcher date du 27 avril 1848."],
+   ["Que rendent les lois de Jules Ferry de 1881 et 1882 ?",["L'école publique gratuite, l'instruction obligatoire et l'enseignement public laïque","L'école réservée aux garçons","L'école payante pour tous"],"1881 : gratuité. 1882 : instruction obligatoire et laïcité de l'enseignement public."],
+   ["Que décide la loi de 1905 ?",["La séparation des Églises et de l'État","Le droit de vote des femmes","La fin de la monarchie"],"L'État garantit la liberté de culte et ne finance aucun culte."],
+   ["En quelle année les Françaises obtiennent-elles le droit de vote ?","1944","C'est pendant la Seconde Guerre mondiale, l'année du Débarquement.","L'ordonnance date du 21 avril 1944 ; elles votent pour la première fois en 1945."],
+   ["Quelle énergie fait fonctionner les premières machines à vapeur industrielles ?",["Le charbon","Le pétrole","Le nucléaire"],"Le charbon chauffe l'eau, qui se transforme en vapeur."],
+   ["Que permet le chemin de fer au XIXe siècle ?",["Transporter plus vite voyageurs et marchandises","Traverser l'Atlantique","Supprimer les usines"],"Les villes et les régions sont mieux reliées."],
+   ["Pourquoi de nombreux ruraux partent-ils en ville au XIXe siècle ?",["Pour travailler, notamment dans les usines","Parce que les villages sont interdits","Pour fuir la Première Guerre mondiale"],"C'est l'exode rural, qui se poursuit au XXe siècle."]]},
+  {id:"his-2",icon:"🕊️",title:"Guerres mondiales et Europe",goal:"Retenir les dates et comprendre leur sens.",items:[
+   ["En quelle année commence la Première Guerre mondiale ?","1914","Elle dure un peu plus de quatre ans et finit en 1918.","1914-1918."],
+   ["Quel jour commémore-t-on l'armistice de 1918 ?",["Le 11 novembre","Le 8 mai","Le 14 juillet"],"Le 8 mai rappelle la fin de la Seconde Guerre mondiale en Europe."],
+   ["Comment appelle-t-on les soldats français des tranchées ?",["Les poilus","Les maquisards","Les sans-culottes"],"Les maquisards sont des résistants de la Seconde Guerre mondiale."],
+   ["Qui lance un appel à continuer le combat le 18 juin 1940 ?",["Charles de Gaulle","Philippe Pétain","Jean Moulin"],"De Gaulle parle depuis Londres, à la BBC."],
+   ["Qu'est-ce que la Shoah ?",["Le génocide des Juifs d'Europe par les nazis","Une bataille navale","Un traité de paix"],"Environ six millions de Juifs ont été assassinés."],
+   ["Que se passe-t-il le 6 juin 1944 ?",["Le débarquement allié en Normandie","La capitulation de l'Allemagne","L'appel de De Gaulle"],"La guerre se termine en Europe le 8 mai 1945."],
+   ["En quelle année est signé le traité de Rome, qui crée la Communauté économique européenne ?","1957","C'est douze ans après la fin de la guerre.","1945 + 12 = 1957. Six pays le signent.","1945+12"],
+   ["Pourquoi des pays d'Europe se rapprochent-ils après 1945 ?",["Pour garantir la paix et se reconstruire","Pour préparer une guerre","Pour supprimer leurs langues"],"Coopérer rend une nouvelle guerre entre eux plus difficile."]]}]},
+ {id:"geographie",subject:"geo",icon:"🌍",title:"Géographie de tous les jours",lessons:["Se déplacer en France et dans le monde ; lire une carte ; espaces urbains et ruraux","Communiquer grâce à Internet","Mieux habiter","Produire, consommer et réduire les déchets","Lire une carte : légende, échelle et orientation","Les espaces urbains et ruraux en France","Développement durable et préservation des ressources"],series:[
+  {id:"gge-1",icon:"🗺️",title:"Cartes et territoires",goal:"Lire une carte et décrire un espace.",items:[
+   ["À quoi sert la légende d'une carte ?",["À expliquer les couleurs et les symboles","À donner le titre","À indiquer le nord"],"Sans légende, on ne peut pas interpréter les symboles."],
+   ["Sur une carte, 1 cm représente 10 km. Quelle distance réelle pour 6 cm ? … km","60","Chaque centimètre vaut 10 km.","6 × 10 = 60 km.","6*10"],
+   ["Je regarde vers le nord. Quel point cardinal est à ma droite ?",["L'est","L'ouest","Le sud"],"Dans l'ordre des aiguilles d'une montre : nord, est, sud, ouest."],
+   ["Quel fleuve traverse Paris ?",["La Seine","La Loire","Le Rhône"],"La Loire passe par Orléans, Tours et Nantes ; le Rhône par Lyon."],
+   ["Quel espace est rural ?",["Un village entouré de champs","Un centre-ville","Un quartier d'affaires"],"L'espace rural est moins dense, avec des champs, des forêts et des villages."],
+   ["Laquelle est une région française d'outre-mer ?",["La Réunion","La Corse","La Bretagne"],"La Réunion est dans l'océan Indien. La Corse est en France métropolitaine."],
+   ["Quel est le plus vaste océan du monde ?",["Le Pacifique","L'Atlantique","L'océan Indien"],"Il couvre à lui seul près d'un tiers de la planète."],
+   ["Combien de kilomètres un TGV à 300 km/h de moyenne parcourt-il en 2 h ? … km","600","300 km chaque heure.","2 × 300 = 600 km.","2*300"]]},
+  {id:"gge-2",icon:"♻️",title:"Habiter, consommer, préserver",goal:"Comprendre les effets de nos choix.",items:[
+   ["Quel est le meilleur geste pour réduire les déchets ?",["Ne pas produire le déchet","Le recycler","L'enterrer"],"L'ordre est : réduire, réutiliser, puis recycler."],
+   ["Quelle énergie est renouvelable ?",["L'énergie du vent","Le pétrole","Le charbon"],"Le vent se renouvelle ; le pétrole et le charbon s'épuisent."],
+   ["À quoi sert un écoquartier ?",["À limiter l'effet de la ville sur l'environnement","À interdire les habitants","À construire plus d'autoroutes"],"Il favorise les économies d'énergie, les transports doux et la nature."],
+   ["Par où passe la plus grande partie des échanges Internet entre continents ?",["Par des câbles sous-marins","Par des satellites","Par des avions"],"Les câbles posés au fond des mers transportent presque toutes les données."],
+   ["Tout le monde a-t-il le même accès à Internet dans le monde ?",["Non, il existe de fortes inégalités","Oui, partout pareil"],"L'équipement, le réseau et le prix varient beaucoup."],
+   ["Que signifie « acheter local » ?",["Acheter un produit fabriqué ou cultivé près de chez soi","Acheter le moins cher","Acheter sur Internet"],"Cela réduit souvent le transport, mais la saison compte aussi."],
+   ["Pour 2 km en ville, quel trajet rejette le moins de CO₂ ?",["À vélo","En voiture","En scooter à essence"],"Le vélo ne brûle pas de carburant."],
+   ["Que devient le compost ?",["Un produit qui enrichit la terre","Du plastique","Du verre"],"Les épluchures se décomposent grâce à de petits êtres vivants."]]}]},
+ {id:"sciences",subject:"sci",icon:"🔬",title:"Sciences : comprendre et raisonner",lessons:["La matière et ses états","L'énergie et l'électricité","Le vivant et le corps humain","La Terre et les risques","Mélanges, solutions et séparation","Concevoir une expérience et rédiger un compte rendu","Les chaînes alimentaires et les relations entre êtres vivants","La Lune, ses phases et le système Soleil-Terre-Lune","La digestion : le trajet des aliments","Les circuits électriques : réaliser et expliquer un montage","Le mouvement : trajectoire et vitesse","Météo et climat : observer, comparer, distinguer"],series:[
+  {id:"sci-1",icon:"⚗️",title:"Matière, énergie, expériences",goal:"Prévoir un résultat et le justifier.",items:[
+   ["Comment s'appelle le passage de l'état liquide à l'état solide ?",["La solidification","La fusion","La vaporisation"],"La fusion est le passage inverse, de solide à liquide."],
+   ["On dissout 10 g de sel dans 200 g d'eau. Quelle est la masse du mélange ? … g","210","Le sel a-t-il disparu ?","Le sel n'est plus visible, mais il est toujours là : 200 + 10 = 210 g.","200+10"],
+   ["Comment récupérer le sel dissous dans l'eau ?",["En faisant évaporer l'eau","En filtrant","En attendant que le sel se dépose"],"Le sel dissous traverse le filtre. C'est la méthode des marais salants."],
+   ["Quand l'eau gèle, son volume…",["augmente","diminue","ne change pas"],"C'est pourquoi une bouteille pleine peut éclater au congélateur."],
+   ["Dans un circuit en série, une ampoule est dévissée. L'autre…",["s'éteint","brille plus","ne change pas"],"Le circuit est ouvert : le courant ne passe plus."],
+   ["Quel matériau conduit le courant électrique ?",["Le cuivre","Le bois sec","Le plastique"],"Les métaux sont conducteurs."],
+   ["Je veux savoir si la lumière aide une plante à pousser. Que dois-je changer entre deux plantes ?",["Seulement la lumière","La lumière et l'eau","Tout"],"On ne change qu'une chose à la fois, sinon on ne sait pas ce qui a agi."],
+   ["Un coureur parcourt 100 m en 20 s ; un autre en 16 s. Qui est le plus rapide ?",["Celui qui met 16 s","Celui qui met 20 s","Ils ont la même vitesse"],"Pour une même distance, le plus rapide met moins de temps."]]},
+  {id:"sci-2",icon:"🌱",title:"Vivant, corps et Terre",goal:"Relier les causes et les effets.",items:[
+   ["Dans la chaîne herbe → lapin → renard, qui est le producteur ?",["L'herbe","Le lapin","Le renard"],"Les végétaux fabriquent leur propre matière."],
+   ["Que veut dire la flèche dans une chaîne alimentaire ?",["« est mangé par »","« mange »","« ressemble à »"],"herbe → lapin : l'herbe est mangée par le lapin."],
+   ["Où passent les nutriments dans le sang ?",["Dans l'intestin grêle","Dans l'œsophage","Dans l'estomac"],"C'est l'absorption, à travers la paroi de l'intestin grêle."],
+   ["Que se passe-t-il quand on fait un effort ?",["Le cœur et la respiration accélèrent","Le cœur s'arrête","La respiration ralentit"],"Les muscles ont besoin de plus d'oxygène et de nutriments."],
+   ["Pourquoi y a-t-il le jour et la nuit ?",["La Terre tourne sur elle-même","Le Soleil tourne autour de la Terre","La Lune cache le Soleil"],"Un tour dure environ 24 heures."],
+   ["La Lune brille parce qu'elle…",["renvoie la lumière du Soleil","produit sa lumière","est très chaude"],"Elle n'est pas une source de lumière."],
+   ["« Il pleut aujourd'hui à Nantes » décrit…",["la météo","le climat"],"Le climat se décrit sur de longues périodes, environ 30 ans."],
+   ["Qu'est-ce qu'un séisme ?",["Un tremblement de terre","Une éruption","Une inondation"],"Il vient d'une rupture brutale de roches en profondeur."]]}]},
+ {id:"anglais",subject:"eng",icon:"🇬🇧",title:"English practice",lessons:["Se présenter","Les goûts et les loisirs","La routine et l'heure","Parler de ses habitudes et de sa journée","Comprendre des consignes et dialogues en anglais","Décrire une personne en anglais","Parler de ses capacités et demander de l'aide"],series:[
+  {id:"ang-1",icon:"👋",title:"Se présenter et décrire",goal:"Utiliser be, have got, he et she.",items:[
+   ["« How old are you? » Quelle réponse convient ?",["I'm ten.","I have ten.","I'm fine."],"En anglais, on dit « je suis dix » : on emploie be pour l'âge."],
+   ["Complète : She … my sister.","is","Le verbe be avec she.","She is my sister."],
+   ["Complète : They … from London.","are","Le verbe be avec they.","They are from London."],
+   ["Complète : He … got blue eyes.","has","Avec he et she, have change de forme.","He has got blue eyes."],
+   ["Quel groupe est correct ?",["a red car","a car red","a reds car"],"L'adjectif se place avant le nom et ne prend jamais de s."],
+   ["Tom a une sœur. On parle de la sœur de Tom :",["his sister","her sister","he sister"],"On regarde le possesseur : Tom est un garçon, donc his."],
+   ["« Where do you live? » demande…",["où tu habites","quel âge tu as","comment tu vas"],"Where = où."],
+   ["Quel est le pluriel de « child » ?",["children","childs","childrens"],"C'est un pluriel irrégulier."]]},
+  {id:"ang-2",icon:"⏰",title:"Goûts, routine et capacités",goal:"Utiliser like, can, l'heure et le présent simple.",items:[
+   ["Complète : She … chocolate. (like)","likes","Avec she, le verbe prend une lettre de plus.","He, she, it : on ajoute un s."],
+   ["Quelle phrase est correcte ?",["I don't like fish.","I not like fish.","I like not fish."],"La négation se forme avec don't."],
+   ["« It's half past seven. » Quelle heure est-il ?",["7 h 30","6 h 30","7 h 15"],"Half past seven : une demi-heure après sept heures."],
+   ["« It's quarter to nine. » Quelle heure est-il ?",["8 h 45","9 h 15","9 h 45"],"To = avant : un quart d'heure avant neuf heures."],
+   ["Complète : I can … (swim / to swim / swimming)","swim","Après can, le verbe ne change pas.","I can swim : pas de to ni de -ing."],
+   ["« Can you help me? » Quelle réponse est polie et correcte ?",["Yes, of course.","Yes, I am.","Yes, I like."],"Avec can, on répond « Yes, of course » ou « Yes, I can »."],
+   ["Quel jour vient après Tuesday ?","Wednesday","Il contient un d qu'on n'entend pas.","Tuesday, Wednesday, Thursday."],
+   ["« I get up at seven, then I have breakfast. » Que fait-on en premier ?",["On se lève","On prend le petit déjeuner","On va à l'école"],"Get up = se lever ; then = ensuite."]]}]}
 ];
-let passeComposeRun=null;
-function passeComposeScores(){
+// Les séries écrites en tableau : [question, [bonne réponse, autres…], explication] ou [question, "réponse|variante", indice, explication, calcul de contrôle].
+// La bonne réponse est toujours la première dans les données ; l'ordre affiché est mélangé à chaque passage.
+exerciseNotions.forEach(n=>n.series.forEach(s=>{s.items=s.items.map(x=>!Array.isArray(x)?x:Array.isArray(x[1])?{t:"choix",q:x[0],c:x[1],a:0,e:x[2]}:{t:"ecrire",q:x[0],r:x[1].split("|"),h:x[2],e:x[3],calc:x[4]});}));
+let exerciseRun=null;
+function exerciseScores(){
  if(!state.practice||typeof state.practice!=="object")state.practice={answers:{},rubrics:{}};
  const c=state.practice.conjugation;
  if(!c||typeof c!=="object"||Array.isArray(c))state.practice.conjugation={};
  return state.practice.conjugation;
 }
-function passeComposeBest(series){
+function exerciseBest(series){
  const best=Number(state.practice?.conjugation?.[series.id]?.best);
  return Number.isFinite(best)?Math.max(0,Math.min(best,series.items.length)):null;
 }
-function passeComposeNormalize(text){
- return String(text||"").normalize("NFC").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,;:!?«»"…]/g," ").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim();
+function exercisePassMark(total){return Math.ceil(total*.75);}
+function exerciseDoneCount(notion){return notion.series.filter(s=>(exerciseBest(s)??-1)>=exercisePassMark(s.items.length)).length;}
+function exerciseNotion(id){return exerciseNotions.find(n=>n.id===id);}
+function exerciseNormalize(text){
+ return String(text||"").normalize("NFC").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,;!?«»"…]/g," ").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").replace(/ ?(\d) ?/g,"$1").trim();
+}
+// Lit un nombre saisi (espaces, virgule ou point, fraction) ; null si ce n'en est pas un.
+function exerciseNumber(text){
+ const m=String(text||"").trim().match(/^(\d[\d\s]*)(?:[.,]\s*(\d+))?\s*(?:\/\s*(\d+))?\s*(.*)$/);
+ if(!m||(m[2]&&m[3])||(m[3]&&Number(m[3])===0))return null;
+ const whole=m[1].replace(/\s/g,"");
+ return {fraction:!!m[3],value:m[3]?Number(whole)/Number(m[3]):Number(whole+(m[2]?"."+m[2]:"")),rest:m[4].trim()};
+}
+function exerciseIsNumeric(x){return x.t==="ecrire"&&x.r.length===1&&/^\d[\d ]*(,\d+)?$|^\d+\/\d+$/.test(x.r[0]);}
+function exerciseMatches(x,typed){
+ if(!exerciseIsNumeric(x))return x.r.some(r=>exerciseNormalize(r)===exerciseNormalize(typed));
+ const got=exerciseNumber(typed),want=exerciseNumber(x.r[0]);
+ // L'unité est facultative, mais si elle est écrite, ce doit être celle demandée juste après les points.
+ return !!got&&got.fraction===want.fraction&&Math.abs(got.value-want.value)<1e-9&&(!got.rest||x.q.split("…").pop().trim().startsWith(got.rest));
 }
 // Dit où chercher l'erreur, sans donner la réponse.
-function passeComposeDiagnose(typed,expected){
+function exerciseDiagnose(x,raw){
+ if(exerciseIsNumeric(x)){
+  const got=exerciseNumber(raw),want=exerciseNumber(x.r[0]);
+  if(!got)return "Écris un nombre en chiffres.";
+  if(got.fraction!==want.fraction)return want.fraction?"Écris ta réponse sous forme de fraction, par exemple 1/2.":"Écris un nombre, pas une fraction.";
+  if(got.value===want.value)return "Le nombre est juste. Vérifie l'unité.";
+  const ratio=got.value&&want.value?Math.log10(got.value/want.value):.5;
+  return !want.fraction&&Math.abs(ratio-Math.round(ratio))<1e-9?"Les chiffres sont bons. Vérifie la virgule ou le nombre de zéros.":"";
+ }
+ const typed=exerciseNormalize(raw),expected=exerciseNormalize(x.r[0]);
  const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
- if(plain(typed)===plain(expected))return "Presque : vérifie les accents.";
+ if(plain(typed)===plain(expected))return "Presque : vérifie les accents et la cédille.";
  const got=typed.split(" "),want=expected.split(" ");
- if(want.length===2&&got.length===1)return "Il manque un mot : il faut l'auxiliaire et le participe passé.";
+ const compound=want.length===2&&/^(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont|avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient)$/.test(want[0]);
+ if(compound&&got.length===1)return "Il manque un mot : il faut l'auxiliaire et le participe passé.";
  if(got.length!==want.length)return "";
- if(want.length===2&&got[0]!==want[0])return got[1]===want[1]?"Le participe passé est juste. Vérifie l'auxiliaire.":"Vérifie d'abord l'auxiliaire.";
+ if(compound&&got[0]!==want[0])return got[1]===want[1]?"Le participe passé est juste. Vérifie l'auxiliaire.":"Vérifie d'abord l'auxiliaire.";
  const g=got[got.length-1],w=want[want.length-1];
  if(got.slice(0,-1).join(" ")!==want.slice(0,-1).join(" "))return "";
  if(/é(e|s|es)?$/.test(w)&&/(er|ez|ais|ait|ai)$/.test(g))return "On entend le même son, mais ce n'est pas la terminaison d'un participe passé.";
  const stem=s=>plain(s.replace(/e?s?$/,""));
- if(stem(g)===stem(w)||g+"t"===w)return "Le début est bon. Vérifie la fin du mot.";
+ if(w.length>2&&(stem(g)===stem(w)||g+"t"===w))return "Le début est bon. Vérifie la fin du mot.";
  return "";
 }
-function showPasseCompose(){
- currentLesson=null;passeComposeRun=null;renderSubjects();
- $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Français • Conjugaison</div><h2>⏳ Exercices : le passé composé</h2><p class="tiny">Six séries, de la plus simple à la plus complète.</p></div><button class="smallBtn" onclick="renderMain()">Retour aux matières</button></div>
- <div class="callout"><strong>Comment ça marche ?</strong> Quand tu dois écrire, tu as deux essais : après une erreur, un indice t'aide à te corriger. Le point compte si tu réussis du premier coup.</div>
- <div class="actions" style="margin:0 0 14px"><button class="smallBtn" onclick="openPasseComposeLesson()">📖 Relire la leçon</button></div>
- <div class="lessonGrid">${passeComposeSeries.map((s,i)=>{const best=passeComposeBest(s),n=s.items.length;return `<article class="lessonCard"><div class="eyebrow">Série ${i+1}</div><h3>${s.icon} ${s.title}</h3><p>${s.goal}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${best===null?n+" exercices":(best===n?"✅ ":"")+"Meilleur score : "+best+"/"+n}</span><button class="btn" onclick="startPasseCompose(${i})">${best===null?"Commencer":"Refaire"} →</button></div></article>`;}).join("")}</div>`;
+function showExerciseHub(){
+ currentLesson=null;exerciseRun=null;renderSubjects();
+ const all=exerciseNotions.flatMap(n=>n.series),done=exerciseNotions.reduce((t,n)=>t+exerciseDoneCount(n),0);
+ const groups=courses.map(c=>{const list=exerciseNotions.filter(n=>n.subject===c.id);return list.length?`<h3 style="margin:20px 0 10px">${c.icon} ${c.name}</h3><div class="lessonGrid">${list.map(n=>{const d=exerciseDoneCount(n),t=n.series.length;return `<article class="lessonCard"><h3>${n.icon} ${n.title}</h3><p>${t*8} exercices en ${t} séries</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${d===t?"✅ ":""}${d}/${t} séries réussies</span><button class="btn" onclick="showExercises('${n.id}')">Ouvrir →</button></div></article>`;}).join("")}</div>`:"";}).join("");
+ $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Entraînement CM2</div><h2>✏️ Exercices par notion</h2><p class="tiny">${all.reduce((t,s)=>t+s.items.length,0)} exercices • ${done}/${all.length} séries réussies</p></div><button class="smallBtn" onclick="renderMain()">Retour aux matières</button></div>
+ <div class="callout"><strong>Comment ça marche ?</strong> Choisis une notion, puis une série de 8 exercices. Une série est réussie à partir de 6 bonnes réponses du premier coup.</div>${groups}`;
 }
-function openPasseComposeLesson(){
- const i=courses.find(c=>c.id==="fr").lessons.findIndex(l=>l.title==="Le passé composé");
- if(i<0)return;
- activeSubject="fr";openLesson(i);
+function showExercises(id){
+ const n=exerciseNotion(id);if(!n)return;
+ currentLesson=null;exerciseRun=null;activeSubject=n.subject;renderSubjects();
+ const lessons=courses.find(c=>c.id===n.subject).lessons.map((l,i)=>({l,i})).filter(o=>n.lessons.includes(o.l.title));
+ $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">${courses.find(c=>c.id===n.subject).name}</div><h2>${n.icon} Exercices : ${n.title}</h2><p class="tiny">${n.series.length} séries, de la plus simple à la plus complète.</p></div><button class="smallBtn" onclick="showExerciseHub()">Toutes les notions</button></div>
+ <div class="callout"><strong>Comment ça marche ?</strong> Quand tu dois écrire, tu as deux essais : après une erreur, un indice t'aide à te corriger. Le point compte si tu réussis du premier coup.</div>
+ <div class="lessonGrid">${n.series.map((s,i)=>{const best=exerciseBest(s),t=s.items.length;return `<article class="lessonCard"><div class="eyebrow">Série ${i+1}</div><h3>${s.icon} ${s.title}</h3><p>${s.goal}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${best===null?t+" exercices":(best>=exercisePassMark(t)?"✅ ":"")+"Meilleur score : "+best+"/"+t}</span><button class="btn" onclick="startExercises('${n.id}',${i})">${best===null?"Commencer":"Refaire"} →</button></div></article>`;}).join("")}</div>
+ ${lessons.length?`<h3 style="margin:20px 0 10px">📖 Relire ${lessons.length>1?"les leçons":"la leçon"}</h3><div class="actions" style="margin:0">${lessons.map(o=>`<button class="smallBtn" onclick="activeSubject='${n.subject}';openLesson(${o.i})">${o.l.title}</button>`).join("")}</div>`:""}`;
 }
 // only : numéros des exercices à reprendre après une série (le meilleur score n'est alors pas modifié).
-function startPasseCompose(index,only){
- const series=passeComposeSeries[index];if(!series)return;
- const list=Array.isArray(only)&&only.length?only:series.items.map((_,i)=>i);
- passeComposeRun={index,list,retry:Array.isArray(only)&&only.length>0,pos:0,tries:0,done:false,ok:false,picked:null,typed:"",note:"",missed:[]};
- renderPasseCompose();scrollToMainView();
+function startExercises(id,index,only){
+ const n=exerciseNotion(id),series=n?.series[index];if(!series)return;
+ const retry=Array.isArray(only)&&only.length>0;
+ exerciseRun={id,index,series,list:retry?only:series.items.map((_,i)=>i),retry,pos:0,missed:[]};
+ exerciseLoad(0);renderExercise();scrollToMainView();
 }
-function renderPasseCompose(){
- const run=passeComposeRun;if(!run)return;
- const series=passeComposeSeries[run.index],x=series.items[run.list[run.pos]],last=run.pos===run.list.length-1;
+function exerciseLoad(pos){
+ const run=exerciseRun,x=run.series.items[run.list[pos]];
+ let order=null;
+ if(x.t==="choix"){order=x.c.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}
+ Object.assign(run,{pos,x,order,tries:0,done:false,ok:false,picked:null,typed:"",note:""});
+}
+function renderExercise(){
+ const run=exerciseRun;if(!run)return;
+ const {series,x}=run,last=run.pos===run.list.length-1;
+ const decimal=exerciseIsNumeric(x)&&!x.r[0].includes("/");
  const zone=x.t==="choix"
-  ?`<div class="answers">${x.c.map((c,j)=>`<button class="answer ${run.done&&j===x.a?"correct":run.done&&j===run.picked?"wrong":""}" onclick="answerPasseCompose(${j})" ${run.done?"disabled":""}>${String.fromCharCode(65+j)}. ${c}</button>`).join("")}</div>`
-  :`<label class="tiny" for="pcInput" style="display:block;margin-top:12px">Ta réponse</label><input id="pcInput" type="text" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${escapeHTML(run.typed)}" ${run.done?"disabled":""} onkeydown="if(event.key==='Enter'){event.preventDefault();checkPasseCompose();}" style="width:100%;margin-top:6px;background:#0d1527;color:var(--text);border:1px solid ${run.done?(run.ok?"var(--green)":"var(--red)"):"#435170"};border-radius:10px;padding:12px;font:inherit;font-size:17px">${run.done?"":`<div class="actions"><button class="btn" onclick="checkPasseCompose()">Vérifier</button></div>`}`;
- $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showPasseCompose()">← Retour aux séries</button><div class="eyebrow">Passé composé • Série ${run.index+1}${run.retry?" • Reprise":""}</div><h2>${series.icon} ${series.title}</h2><div class="pill">Exercice ${run.pos+1} sur ${run.list.length}</div>
- <div class="quizQ"><strong style="font-size:17px;line-height:1.5">${x.q}</strong>${zone}<div class="feedback" id="pcFeedback" role="status" style="font-size:15px;color:${run.done&&run.ok?"var(--green)":"var(--yellow)"}">${run.note}</div>${run.done?`<div class="actions"><button class="btn" id="pcNext" onclick="nextPasseCompose()">${last?"Voir mon résultat":"Suivant"} →</button></div>`:""}</div></div>`;
- const focus=$(run.done?"pcNext":"pcInput");if(focus)focus.focus({preventScroll:true});
+  ?`<div class="answers">${run.order.map((j,k)=>`<button class="answer ${run.done&&j===x.a?"correct":run.done&&j===run.picked?"wrong":""}" onclick="answerExercise(${j})" ${run.done?"disabled":""}>${String.fromCharCode(65+k)}. ${escapeHTML(x.c[j])}</button>`).join("")}</div>`
+  :`<label class="tiny" for="exInput" style="display:block;margin-top:12px">Ta réponse</label><input id="exInput" type="text" ${decimal?'inputmode="decimal"':""} maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${escapeHTML(run.typed)}" ${run.done?"disabled":""} onkeydown="if(event.key==='Enter'){event.preventDefault();checkExercise();}" style="width:100%;margin-top:6px;background:#0d1527;color:var(--text);border:1px solid ${run.done?(run.ok?"var(--green)":"var(--red)"):"#435170"};border-radius:10px;padding:12px;font:inherit;font-size:17px">${run.done?"":`<div class="actions"><button class="btn" onclick="checkExercise()">Vérifier</button></div>`}`;
+ $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showExercises('${run.id}')">← Retour aux séries</button><div class="eyebrow">${exerciseNotion(run.id).title} • Série ${run.index+1}${run.retry?" • Reprise":""}</div><h2>${series.icon} ${series.title}</h2><div class="pill">Exercice ${run.pos+1} sur ${run.list.length}</div>
+ <div class="quizQ"><strong style="font-size:17px;line-height:1.5">${escapeHTML(x.q)}</strong>${zone}<div class="feedback" id="exFeedback" role="status" style="font-size:15px;color:${run.done&&run.ok?"var(--green)":"var(--yellow)"}">${run.note}</div>${run.done?`<div class="actions"><button class="btn" id="exNext" onclick="nextExercise()">${last?"Voir mon résultat":"Suivant"} →</button></div>`:""}</div></div>`;
+ const focus=$(run.done?"exNext":"exInput");if(focus)focus.focus({preventScroll:true});
 }
-function passeComposeClose(ok){
- const run=passeComposeRun;run.done=true;run.ok=ok;
+function exerciseClose(ok){
+ const run=exerciseRun;run.done=true;run.ok=ok;
  if(!ok||run.tries>1)run.missed.push(run.list[run.pos]);
 }
-function answerPasseCompose(j){
- const run=passeComposeRun;if(!run||run.done)return;
- const x=passeComposeSeries[run.index].items[run.list[run.pos]];if(x.t!=="choix"||!x.c[j])return;
- run.tries=1;run.picked=j;passeComposeClose(j===x.a);
- run.note=(run.ok?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+x.e;
- renderPasseCompose();
+function answerExercise(j){
+ const run=exerciseRun;if(!run||run.done||run.x.t!=="choix"||run.x.c[j]===undefined)return;
+ run.tries=1;run.picked=j;exerciseClose(j===run.x.a);
+ run.note=(run.ok?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+escapeHTML(run.x.e);
+ renderExercise();
 }
-function checkPasseCompose(){
- const run=passeComposeRun,input=$("pcInput");if(!run||run.done||!input)return;
- const x=passeComposeSeries[run.index].items[run.list[run.pos]];if(x.t!=="ecrire")return;
- run.typed=input.value;const typed=passeComposeNormalize(run.typed);
- if(!typed){run.note="Écris d'abord ta réponse.";renderPasseCompose();return;}
+function checkExercise(){
+ const run=exerciseRun,input=$("exInput");if(!run||run.done||!input||run.x.t!=="ecrire")return;
+ const x=run.x;run.typed=input.value;
+ if(!exerciseNormalize(run.typed)){run.note="Écris d'abord ta réponse.";renderExercise();return;}
  run.tries++;
- if(x.r.some(r=>passeComposeNormalize(r)===typed)){passeComposeClose(true);run.note=(run.tries===1?"✓ Bonne réponse ! ":"✓ Bien corrigé ! ")+x.e;}
- else if(run.tries===1)run.note=("✏️ Pas encore. "+passeComposeDiagnose(typed,passeComposeNormalize(x.r[0]))).trim()+"<br>💡 "+x.h;
- else{passeComposeClose(false);run.note=`✗ La bonne réponse est « ${x.r[0]} ». ${x.e}`;}
- renderPasseCompose();
+ if(exerciseMatches(x,run.typed)){exerciseClose(true);run.note=(run.tries===1?"✓ Bonne réponse ! ":"✓ Bien corrigé ! ")+escapeHTML(x.e);}
+ else if(run.tries===1)run.note=("✏️ Pas encore. "+exerciseDiagnose(x,run.typed)).trim()+"<br>💡 "+escapeHTML(x.h);
+ else{exerciseClose(false);run.note=`✗ La bonne réponse est « ${escapeHTML(x.r[0])} ». ${escapeHTML(x.e)}`;}
+ renderExercise();
 }
-function nextPasseCompose(){
- const run=passeComposeRun;if(!run||!run.done)return;
- if(run.pos===run.list.length-1){finishPasseCompose();return;}
- Object.assign(run,{pos:run.pos+1,tries:0,done:false,ok:false,picked:null,typed:"",note:""});
- renderPasseCompose();
+function nextExercise(){
+ const run=exerciseRun;if(!run||!run.done)return;
+ if(run.pos===run.list.length-1){finishExercises();return;}
+ exerciseLoad(run.pos+1);renderExercise();
 }
-function finishPasseCompose(){
- const run=passeComposeRun,series=passeComposeSeries[run.index],total=run.list.length,score=total-run.missed.length;
+function finishExercises(){
+ const run=exerciseRun,series=run.series,n=exerciseNotion(run.id),total=run.list.length,score=total-run.missed.length,pass=exercisePassMark(total);
  let gain=0;
  if(!run.retry){
-  const scores=passeComposeScores(),old=scores[series.id]&&typeof scores[series.id]==="object"?scores[series.id]:{};
+  const scores=exerciseScores(),old=scores[series.id]&&typeof scores[series.id]==="object"?scores[series.id]:{};
   // 15 XP une seule fois par série, à partir de 6 bonnes réponses sur 8.
-  if(!old.rewarded&&score>=Math.ceil(total*.75)){gain=15;state.xp=Math.min((Number(state.xp)||0)+gain,10000000);}
+  if(!old.rewarded&&score>=pass){gain=15;state.xp=Math.min((Number(state.xp)||0)+gain,10000000);}
   scores[series.id]={best:Math.max(Number(old.best)||0,score),attempts:(Number(old.attempts)||0)+1,last:score,rewarded:!!old.rewarded||gain>0,date:new Date().toISOString()};
   save();
  }
- const index=run.index,missed=run.missed.slice();passeComposeRun=null;
- const next=index+1<passeComposeSeries.length;
- $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showPasseCompose()">← Retour aux séries</button><div class="eyebrow">Passé composé • Série ${index+1}</div><h2>${series.icon} ${series.title}</h2>
- <div class="callout"><div class="scoreBig">${score}/${total}</div><strong>${score===total?"Bravo, tout est juste du premier coup !":score>=Math.ceil(total*.75)?"Bon travail ! Reprends ce qui reste à consolider.":"Relis la leçon, puis reprends les exercices à revoir."}</strong>${gain?`<p>+${gain} XP</p>`:""}</div>
- ${missed.length?`<h3>À revoir</h3>${missed.map(i=>{const x=series.items[i];return `<div class="example" style="margin:8px 0">${x.q}<br><strong>${x.t==="choix"?x.c[x.a]:x.r[0]}</strong> — ${x.e}</div>`;}).join("")}`:""}
- <div class="actions">${missed.length?`<button class="btn" onclick="startPasseCompose(${index},[${missed.join(",")}])">Reprendre ${missed.length>1?"ces "+missed.length+" exercices":"cet exercice"}</button><button class="btn secondary" onclick="openPasseComposeLesson()">📖 Relire la leçon</button>`:""}${next?`<button class="btn ${missed.length?"secondary":""}" onclick="startPasseCompose(${index+1})">Série suivante →</button>`:""}<button class="btn secondary" onclick="showPasseCompose()">Toutes les séries</button></div></div>`;
+ const index=run.index,missed=run.missed.slice();exerciseRun=null;
+ const next=index+1<n.series.length;
+ $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showExercises('${n.id}')">← Retour aux séries</button><div class="eyebrow">${n.title} • Série ${index+1}</div><h2>${series.icon} ${series.title}</h2>
+ <div class="callout"><div class="scoreBig">${score}/${total}</div><strong>${score===total?"Bravo, tout est juste du premier coup !":score>=pass?"Bon travail ! Reprends ce qui reste à consolider.":"Relis la leçon, puis reprends les exercices à revoir."}</strong>${gain?`<p>+${gain} XP</p>`:""}</div>
+ ${missed.length?`<h3>À revoir</h3>${missed.map(i=>{const x=series.items[i];return `<div class="example" style="margin:8px 0">${escapeHTML(x.q)}<br><strong>${escapeHTML(x.t==="choix"?x.c[x.a]:x.r[0])}</strong> — ${escapeHTML(x.e)}</div>`;}).join("")}`:""}
+ <div class="actions">${missed.length?`<button class="btn" onclick="startExercises('${n.id}',${index},[${missed.join(",")}])">Reprendre ${missed.length>1?"ces "+missed.length+" exercices":"cet exercice"}</button>`:""}${next?`<button class="btn ${missed.length?"secondary":""}" onclick="startExercises('${n.id}',${index+1})">Série suivante →</button>`:""}<button class="btn secondary" onclick="showExercises('${n.id}')">Séries et leçons</button><button class="btn secondary" onclick="showExerciseHub()">Toutes les notions</button></div></div>`;
  scrollToMainView();
 }
 
@@ -4930,7 +5552,7 @@ function selectSubject(id){activeSubject=id;currentLesson=null;renderSubjects();
 function renderMain(){
  if(currentLesson){renderLesson();return}
  const s=courses.find(x=>x.id===activeSubject);
- $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Matière sélectionnée</div><h2>${s.icon} ${s.name}</h2><div class="tiny">${lessonCount(s)} missions pour progresser</div></div><span class="pill">${s.lessons.filter((l,i)=>state.completed.includes(s.id+":"+i)).length} / ${lessonCount(s)} terminées</span></div><div class="lessonGrid">${s.lessons.map((l,i)=>{let done=state.completed.includes(s.id+":"+i);return `<article class="lessonCard"><div class="eyebrow">${l.level}</div><h3>${l.title}</h3><p>${l.goal}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${done?"✅ Mission réussie":"⏱ 10–15 min"}</span><button class="btn" onclick="openLesson(${i})">${done?"Revoir":"Commencer"} →</button></div></article>`}).join("")}</div>`;
+ $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Matière sélectionnée</div><h2>${s.icon} ${s.name}</h2><div class="tiny">${lessonCount(s)} missions pour progresser</div></div><span class="pill">${s.lessons.filter((l,i)=>state.completed.includes(s.id+":"+i)).length} / ${lessonCount(s)} terminées</span></div>${(list=>list.length?`<div class="callout"><strong>✏️ S'entraîner par notion</strong><div class="actions" style="margin-top:10px">${list.map(n=>`<button class="smallBtn" onclick="showExercises('${n.id}')">${n.icon} ${n.title}</button>`).join("")}</div></div>`:"")(exerciseNotions.filter(n=>n.subject===s.id))}<div class="lessonGrid">${s.lessons.map((l,i)=>{let done=state.completed.includes(s.id+":"+i);return `<article class="lessonCard"><div class="eyebrow">${l.level}</div><h3>${l.title}</h3><p>${l.goal}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${done?"✅ Mission réussie":"⏱ 10–15 min"}</span><button class="btn" onclick="openLesson(${i})">${done?"Revoir":"Commencer"} →</button></div></article>`}).join("")}</div>`;
 }
 function scrollToMainView(){
  const target=document.getElementById("main");
@@ -4946,7 +5568,7 @@ function renderLesson(){
  const s=courses.find(x=>x.id===activeSubject), l=s.lessons[currentLesson], key=s.id+":"+currentLesson, done=state.completed.includes(key);
  let body=l.body.map((b,i)=>`<h3>${i+1}. ${b[0]}</h3><p>${b[1]}</p>`).join("");
  let quiz=l.quiz.map((q,i)=>`<div class="quizQ"><strong>${i+1}. ${q[0]}</strong><div class="answers">${q[1].map((a,j)=>`<button class="answer ${answers[i]===j?(j===q[2]?"correct":"wrong"):""}" onclick="choose(${i},${j})" ${answers[i]!==undefined?"disabled":""}>${String.fromCharCode(65+j)}. ${a}</button>`).join("")}</div><div class="feedback" id="fb${i}">${answers[i]!==undefined?(answers[i]===q[2]?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+q[3]:""}</div><button class="smallBtn" style="margin-top:7px" onclick="toggleHint(${i})">💡 ${shownHints[i]?"Masquer l'indice":"Afficher un indice"}</button>${shownHints[i]?`<div class="hintBox">${l.body[Math.min(i,l.body.length-1)][1]}</div>`:""}</div>`).join("");
- $("main").innerHTML=`<div class="lesson"><button class="back" onclick="currentLesson=null;renderSubjects();renderMain()">← Retour aux missions</button><div class="eyebrow">${s.name} • ${l.level}</div><h2>${l.title}</h2><div class="pill">🎯 ${l.goal}</div><div class="lessonBox">${body}</div><h3>💡 Exemple à comprendre</h3><div class="example">${l.example}</div><div class="callout"><strong>À retenir :</strong> Lis chaque partie tranquillement. Tu peux relire la leçon autant de fois que nécessaire avant de répondre au quiz.</div><h3>🧩 À toi de jouer !</h3><p class="tiny">Réponds aux trois questions. Une explication apparaît après chaque réponse.</p>${quiz}<div class="actions"><button class="btn" id="finish" onclick="finishLesson()" ${Object.keys(answers).length!==l.quiz.length?"disabled":""}>${done?"Revalider la mission":"Valider la mission"}</button><button class="btn secondary" onclick="answers={};renderLesson()">Recommencer le quiz</button></div><div id="result" class="feedback"></div>${s.id==="fr"&&l.title==="Le passé composé"?`<div class="callout"><strong>✏️ Pour t'entraîner davantage</strong><p>48 exercices en six séries : auxiliaire, participe passé, accords et histoire à compléter.</p><button class="btn" onclick="showPasseCompose()">Faire les exercices →</button></div>`:""}</div>`;
+ $("main").innerHTML=`<div class="lesson"><button class="back" onclick="currentLesson=null;renderSubjects();renderMain()">← Retour aux missions</button><div class="eyebrow">${s.name} • ${l.level}</div><h2>${l.title}</h2><div class="pill">🎯 ${l.goal}</div><div class="lessonBox">${body}</div><h3>💡 Exemple à comprendre</h3><div class="example">${l.example}</div><div class="callout"><strong>À retenir :</strong> Lis chaque partie tranquillement. Tu peux relire la leçon autant de fois que nécessaire avant de répondre au quiz.</div><h3>🧩 À toi de jouer !</h3><p class="tiny">Réponds aux trois questions. Une explication apparaît après chaque réponse.</p>${quiz}<div class="actions"><button class="btn" id="finish" onclick="finishLesson()" ${Object.keys(answers).length!==l.quiz.length?"disabled":""}>${done?"Revalider la mission":"Valider la mission"}</button><button class="btn secondary" onclick="answers={};renderLesson()">Recommencer le quiz</button></div><div id="result" class="feedback"></div>${(list=>list.length?`<div class="callout"><strong>✏️ Pour t'entraîner davantage</strong><div class="actions" style="margin-top:10px">${list.map(n=>`<button class="btn" onclick="showExercises('${n.id}')">${n.icon} ${n.title} : ${n.series.length*8} exercices →</button>`).join("")}</div></div>`:"")(exerciseNotions.filter(n=>n.subject===s.id&&n.lessons.includes(l.title)))}</div>`;
 }
 function choose(q,a){
  const active=courses.find(x=>x.id===activeSubject)?.lessons[currentLesson];
@@ -4984,7 +5606,7 @@ function finishLesson(){
 }
 
 (function(){
- const navigationFunctions=["showPasseCompose","showSpacedReviews","startSpacedReview","showAdaptivePath","launchAdaptiveLesson","startDaily","showSkillObservationForm","showSkillFramework","showIEFPeriodDashboard","showFamilyLearningDashboard","showFamilyWeekPlanner","showChildDashboard","switchLearnerProfile","showFamilyHome","openLearnerHome","showLearnerHome","showAddLearnerForm","createLearnerFromFamilyHome","showFamilyComparison","activateLearnerFromFamily","showCPPath","showCPPositioning","showCPFollowupPlan","showPersonalLearningPath","showCM2Positioning","showCM2FollowupPlan","showCM2CurriculumAudit","openRecommendedLesson","showLearnerSchoolProfile","showParent","showPrivacyGuide","showAnnualPlanner","showWeeklyReview","showWeeklySchedule","showEvidenceJournal","showIEFReport","showReadingWorkshop","showReadingModel","showWorkshop","startAssessment","startMixedChallenge","showMathGym","showV6Lab","startV6Evaluation","showMathChallenge","showMultiStepLab","startDiagnostic","showDiagnosticResult","showCollegeMission","showSkillEvolutionDashboard","showSkillDashboard","showReflectionWorkshop","showPracticeLab","startCompetencyAssessment","showDetailedAssessments","startDetailedAssessment","startMockExam","showWeeklyReport","showGalaxyMap","showTrophyRoom","showCollegeSimulations","startCollegeScenario","showCollegeScenarioStep","showCollegeScenarioResult","showSchoolAgenda","showCollegePath","selectSubject","openLesson"];
+ const navigationFunctions=["showExerciseHub","showExercises","showSpacedReviews","startSpacedReview","showAdaptivePath","launchAdaptiveLesson","startDaily","showSkillObservationForm","showSkillFramework","showIEFPeriodDashboard","showFamilyLearningDashboard","showFamilyWeekPlanner","showChildDashboard","switchLearnerProfile","showFamilyHome","openLearnerHome","showLearnerHome","showAddLearnerForm","createLearnerFromFamilyHome","showFamilyComparison","activateLearnerFromFamily","showCPPath","showCPPositioning","showCPFollowupPlan","showPersonalLearningPath","showCM2Positioning","showCM2FollowupPlan","showCM2CurriculumAudit","openRecommendedLesson","showLearnerSchoolProfile","showParent","showPrivacyGuide","showAnnualPlanner","showWeeklyReview","showWeeklySchedule","showEvidenceJournal","showIEFReport","showReadingWorkshop","showReadingModel","showWorkshop","startAssessment","startMixedChallenge","showMathGym","showV6Lab","startV6Evaluation","showMathChallenge","showMultiStepLab","startDiagnostic","showDiagnosticResult","showCollegeMission","showSkillEvolutionDashboard","showSkillDashboard","showReflectionWorkshop","showPracticeLab","startCompetencyAssessment","showDetailedAssessments","startDetailedAssessment","startMockExam","showWeeklyReport","showGalaxyMap","showTrophyRoom","showCollegeSimulations","startCollegeScenario","showCollegeScenarioStep","showCollegeScenarioResult","showSchoolAgenda","showCollegePath","selectSubject","openLesson"];
  let scrollFrame1=0,scrollFrame2=0;
  function scrollToActiveView(){
   if(scrollFrame1)cancelAnimationFrame(scrollFrame1);
