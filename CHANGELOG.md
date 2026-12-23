@@ -1,5 +1,26 @@
 # Journal des modifications — Mission École
 
+## V148 — exercices par notion pour tout le CM2 (23 décembre 2026)
+
+### Ajouté
+
+- **544 exercices, 68 séries, 25 notions** (48 exercices et une notion en V147) : français 11 notions, mathématiques 10, histoire, géographie, sciences et anglais 1 chacune.
+- Écran « Exercices par notion » dans la colonne (il remplace le bouton « Passé composé », rangé dedans).
+- Accès depuis chaque matière et depuis les 113 leçons concernées ; depuis une notion, liens vers ses leçons.
+- Réponses numériques : espaces, virgule ou point, unité facultative ; une unité fausse est refusée. Indice si seule la virgule ou le nombre de zéros est faux.
+- Les propositions à choix sont mélangées à chaque passage.
+- Espace parent : nombre de séries d'exercices réussies.
+
+### Non modifié
+
+- Scores de la V147 conservés (même emplacement, `practice.conjugation`). Leçons, quiz et numéros de leçons inchangés.
+- Sans exercices : EMC, arts plastiques, musique, EPS, vie affective ; en français, lecture, rédaction et oral ne se prêtent pas à une correction automatique.
+
+### Vérifié
+
+- `tests/exercices.test.js` (remplace `passe-compose.test.js`) : 26/26 PASS dans Chromium. Toutes les séries jouées en juste et en faux ; 134 réponses numériques recalculées.
+- **Non vérifié** : tablette ; relecture du contenu par un enseignant.
+
 ## V147 — exercices de passé composé (23 décembre 2026)
 
 ### Ajouté
