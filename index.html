@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 146</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 147</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -206,6 +206,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <button class="subjectBtn" onclick="runAppAction('showCollegePath')"><span class="subjectIcon">🎒</span><span class="subjectName">Parcours Mission 6e</span></button>
 
 <div class="sectionTitle" style="margin-top:18px">Ateliers spéciaux</div>
+<button class="subjectBtn" onclick="runAppAction('showPasseCompose')"><span class="subjectIcon">⏳</span><span class="subjectName">Passé composé</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','dictation')"><span class="subjectIcon">✍️</span><span class="subjectName">Dictées</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','writing')"><span class="subjectIcon">📝</span><span class="subjectName">Rédaction</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','reading')"><span class="subjectIcon">📚</span><span class="subjectName">Lecture & compréhension</span></button>
@@ -215,11 +216,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V146 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V147 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="146";
+const APP_VERSION="147";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -4761,6 +4762,170 @@ function saveCollegeObservation(key){
  save();showCollegePath();
 }
 function saveCollegeSimulation(id){const el=$("sim_"+id);if(!el)return;state.collegePath.simulations[id]=el.value;save();alert("Réflexion enregistrée sur cet appareil.");}
+// V147 — exercices de passé composé : six séries progressives, choix ou réponse écrite.
+// t:"choix" → c = propositions, a = bonne réponse ; t:"ecrire" → r = réponses acceptées, h = indice après une première erreur.
+// Meilleur score gardé dans state.practice.conjugation (ajout facultatif, le reste du stockage ne change pas).
+const passeComposeSeries=[
+ {id:"pc-1",icon:"🔎",title:"Reconnaître le passé composé",goal:"Repérer le verbe entier et ne pas le confondre avec un autre temps.",items:[
+  {t:"choix",q:"Quelle phrase est au passé composé ?",c:["Nous jouons dehors.","Nous avons joué dehors.","Nous jouerons dehors."],a:1,e:"« Avons joué » : auxiliaire avoir au présent + participe passé."},
+  {t:"choix",q:"« Ce matin, Malik a oublié son goûter. » Quel est le verbe conjugué au passé composé ?",c:["a oublié","oublié","a"],a:0,e:"Le verbe au passé composé comporte toujours deux mots : l'auxiliaire et le participe passé."},
+  {t:"choix",q:"« Elle a faim. » À quel temps est le verbe ?",c:["Au passé composé","À l'imparfait","Au présent"],a:2,e:"« Faim » est un nom, pas un participe passé. « A » est ici le verbe avoir, seul, au présent."},
+  {t:"choix",q:"« Vous êtes contents. » À quel temps est le verbe ?",c:["Au présent","Au passé composé","Au futur"],a:0,e:"« Contents » est un adjectif. « Êtes » est le verbe être au présent."},
+  {t:"choix",q:"« Nous sommes rentrés tard. » À quel temps est le verbe ?",c:["Au présent","Au passé composé","À l'imparfait"],a:1,e:"« Sommes » + « rentrés », participe passé de rentrer : c'est le passé composé."},
+  {t:"choix",q:"« Ils avaient fini. » À quel temps est le verbe ?",c:["Au passé composé","Au présent","Au plus-que-parfait"],a:2,e:"L'auxiliaire « avaient » est à l'imparfait : c'est le plus-que-parfait. Au passé composé, on dirait « ils ont fini »."},
+  {t:"choix",q:"« Je n'ai pas compris la consigne. » Quel est le verbe au passé composé ?",c:["ai pas","ai compris","compris"],a:1,e:"La négation entoure l'auxiliaire : n'ai pas compris. Le verbe est « ai compris »."},
+  {t:"choix",q:"« Elles ont pris le train. » Quel est l'infinitif du verbe ?",c:["prendre","avoir","prier"],a:0,e:"« Pris » est le participe passé de prendre. « Ont » n'est que l'auxiliaire."}]},
+ {id:"pc-2",icon:"⚖️",title:"Avoir ou être ?",goal:"Choisir le bon auxiliaire.",items:[
+  {t:"choix",q:"Nous … arrivés à huit heures.",c:["avons","sommes"],a:1,e:"Arriver se conjugue avec être : nous sommes arrivés."},
+  {t:"choix",q:"Tu … mangé une pomme.",c:["as","es"],a:0,e:"Manger se conjugue avec avoir : tu as mangé."},
+  {t:"choix",q:"Les enfants … couru jusqu'à l'arrêt de bus.",c:["sont","ont"],a:1,e:"Courir exprime un déplacement, mais se conjugue avec avoir : ils ont couru. Tous les verbes de mouvement ne prennent pas être."},
+  {t:"choix",q:"Elles … nées en juin.",c:["sont","ont"],a:0,e:"Naître se conjugue avec être : elles sont nées."},
+  {t:"choix",q:"Léo … tombé de son vélo.",c:["a","est"],a:1,e:"Tomber se conjugue avec être : il est tombé."},
+  {t:"choix",q:"Vous vous … lavé les mains.",c:["avez","êtes"],a:1,e:"Se laver est un verbe pronominal : il se conjugue avec être."},
+  {t:"choix",q:"Mamie … montée au grenier.",c:["est","a"],a:0,e:"Elle se déplace, sans complément d'objet direct : elle est montée."},
+  {t:"choix",q:"Papa … monté les valises au grenier.",c:["est","a"],a:1,e:"Il monte quelque chose : « les valises » est un complément d'objet direct. Dans ce cas, monter prend avoir."}]},
+ {id:"pc-3",icon:"🧱",title:"Trouver le participe passé",goal:"Écrire le participe passé des verbes fréquents, avec leurs lettres muettes.",items:[
+  {t:"ecrire",q:"Nous avons … une chanson. (chanter)",r:["chanté"],h:"Remplace par « vendre » : on dirait « nous avons vendu », pas « vendre ». Il faut donc un participe passé en -é.",e:"Les verbes en -er ont un participe passé en -é : chanté."},
+  {t:"ecrire",q:"J'ai … mes devoirs. (finir)",r:["fini"],h:"Au féminin, on dit « finie » : entends-tu une consonne à la fin ?",e:"Au féminin « finie », on n'entend pas de consonne : on écrit fini, sans lettre muette."},
+  {t:"ecrire",q:"Tu as … le bus. (prendre)",r:["pris"],h:"Au féminin, on dit « la route est prise » : écoute la consonne.",e:"Au féminin « prise », on entend le s : on écrit pris."},
+  {t:"ecrire",q:"Elle a … un gâteau. (faire)",r:["fait"],h:"Au féminin, on dit « une tarte bien faite » : écoute la consonne.",e:"Au féminin « faite », on entend le t : on écrit fait."},
+  {t:"ecrire",q:"Vous avez … la vérité. (dire)",r:["dit"],h:"Au féminin, on dit « une phrase bien dite » : écoute la consonne.",e:"Au féminin « dite », on entend le t : on écrit dit."},
+  {t:"ecrire",q:"Ils ont … un arc-en-ciel. (voir)",r:["vu"],h:"Ce participe passé n'a que deux lettres et se termine par le son « u ».",e:"Le participe passé de voir est vu."},
+  {t:"ecrire",q:"J'ai … peur du tonnerre. (avoir)",r:["eu"],h:"On entend seulement « u », mais il s'écrit avec deux lettres.",e:"Le participe passé d'avoir s'écrit eu et se prononce « u »."},
+  {t:"ecrire",q:"Tu as … courageux. (être)",r:["été"],h:"Il s'écrit comme le nom d'une saison.",e:"Le participe passé d'être est été : tu as été."}]},
+ {id:"pc-4",icon:"🔗",title:"Accorder le participe passé",goal:"Accorder avec le sujet quand l'auxiliaire est être. Attention au piège avec avoir.",items:[
+  {t:"ecrire",q:"Mon frère est … en retard. (arriver)",r:["arrivé"],h:"Le sujet est « mon frère » : masculin singulier.",e:"Masculin singulier : arrivé."},
+  {t:"ecrire",q:"Ma tante est … nous voir. (venir)",r:["venue"],h:"Le sujet est « ma tante » : féminin singulier.",e:"Féminin singulier : on ajoute -e, venue."},
+  {t:"ecrire",q:"Mes cousins sont … à la mer. (aller)",r:["allés"],h:"Le sujet est « mes cousins » : masculin pluriel.",e:"Masculin pluriel : on ajoute -s, allés."},
+  {t:"ecrire",q:"Les feuilles sont … dans la cour. (tomber)",r:["tombées"],h:"Le sujet est « les feuilles » : une feuille, donc féminin, et au pluriel.",e:"Féminin pluriel : on ajoute -es, tombées."},
+  {t:"ecrire",q:"Elles ont … des crêpes. (manger)",r:["mangé"],h:"Regarde bien l'auxiliaire : est-ce être ou avoir ?",e:"Avec avoir, le participe passé ne s'accorde jamais avec le sujet : elles ont mangé."},
+  {t:"ecrire",q:"Paul et Inès sont … dans la salle. (entrer)",r:["entrés"],h:"Un garçon et une fille ensemble : quel genre emploie-t-on au pluriel ?",e:"Un masculin et un féminin réunis : l'accord se fait au masculin pluriel, entrés."},
+  {t:"ecrire",q:"« Nous sommes … très tôt », racontent Lina et sa sœur. (partir)",r:["parties"],h:"Qui est « nous » ? Cherche qui parle.",e:"« Nous » désigne deux filles : féminin pluriel, parties."},
+  {t:"ecrire",q:"La neige est … toute la nuit. (tomber)",r:["tombée"],h:"« Toute la nuit » n'est pas le sujet. Qu'est-ce qui est tombé ?",e:"Le sujet est « la neige », féminin singulier : tombée."}]},
+ {id:"pc-5",icon:"🔄",title:"Du présent au passé composé",goal:"Écrire le verbe en entier : auxiliaire + participe passé.",items:[
+  {t:"ecrire",q:"Nous regardons un film. → Hier, nous … un film.",r:["avons regardé"],h:"Il faut deux mots : avoir au présent avec « nous », puis le participe passé de regarder.",e:"Nous avons regardé."},
+  {t:"ecrire",q:"Je choisis un livre. → Hier, j'… un livre.",r:["ai choisi"],h:"Il faut deux mots. Au féminin, on dit « choisie » : pas de consonne à entendre.",e:"J'ai choisi, sans lettre muette."},
+  {t:"ecrire",q:"Elle va à la piscine. → Hier, elle … à la piscine.",r:["est allée"],h:"Quel est l'infinitif de « va » ? Ce verbe se conjugue avec être.",e:"« Va » vient d'aller, qui prend être : elle est allée, accordé au féminin singulier."},
+  {t:"ecrire",q:"Ils font une cabane. → Hier, ils … une cabane.",r:["ont fait"],h:"L'infinitif est faire, avec l'auxiliaire avoir.",e:"Ils ont fait. Avec avoir, pas d'accord avec le sujet."},
+  {t:"ecrire",q:"Tu prends ton sac. → Hier, tu … ton sac.",r:["as pris"],h:"Avec « tu », l'auxiliaire avoir se termine par -s. Pense aussi à « prise ».",e:"Tu as pris."},
+  {t:"ecrire",q:"Les filles viennent à pied. → Hier, les filles … à pied.",r:["sont venues"],h:"Venir se conjugue avec être : pense à l'accord avec « les filles ».",e:"Elles sont venues : féminin pluriel."},
+  {t:"ecrire",q:"Vous voyez un renard. → Hier, vous … un renard.",r:["avez vu"],h:"L'infinitif est voir, avec l'auxiliaire avoir.",e:"Vous avez vu."},
+  {t:"ecrire",q:"Il ne mange pas. → Écris la phrase entière : Hier, …",r:["il n'a pas mangé","hier il n'a pas mangé"],h:"« Ne … pas » entoure l'auxiliaire, et le participe passé vient après.",e:"Hier, il n'a pas mangé."}]},
+ {id:"pc-6",icon:"🦒",title:"Défi : une journée au zoo",goal:"Compléter une histoire en mélangeant tout : auxiliaire, participe passé et accord.",items:[
+  {t:"ecrire",q:"Samedi, mes parents et moi … au zoo. (aller)",r:["sommes allés"],h:"« Mes parents et moi », c'est « nous ». Aller se conjugue avec être.",e:"Nous sommes allés : masculin pluriel."},
+  {t:"ecrire",q:"Une girafe … vers nous. (marcher)",r:["a marché"],h:"Marcher est un verbe de mouvement, mais dit-on « elle est marché » ?",e:"Marcher se conjugue avec avoir : elle a marché, sans accord avec le sujet."},
+  {t:"ecrire",q:"Ma petite sœur … un peu peur. (avoir)",r:["a eu"],h:"Le verbe avoir sert ici deux fois : comme auxiliaire, puis comme participe passé.",e:"Elle a eu peur."},
+  {t:"ecrire",q:"Soudain, deux loutres … de l'eau. (sortir)",r:["sont sorties"],h:"Sortir prend ici être. Une loutre : quel est le genre ?",e:"Elles sont sorties : féminin pluriel."},
+  {t:"ecrire",q:"Mon père … des photos. (prendre)",r:["a pris"],h:"Pense au féminin « prise » pour trouver la lettre muette.",e:"Il a pris."},
+  {t:"ecrire",q:"Vers midi, une grosse averse … d'un coup. (tomber)",r:["est tombée"],h:"Tomber se conjugue avec être. Le sujet est « une grosse averse ».",e:"Elle est tombée : féminin singulier."},
+  {t:"ecrire",q:"Nous … la visite en courant ! (finir)",r:["avons fini"],h:"Finir quelque chose : l'auxiliaire est avoir.",e:"Nous avons fini. Avec avoir, pas d'accord avec « nous »."},
+  {t:"ecrire",q:"Le soir, je … cette journée dans mon carnet. (raconter)",r:["j'ai raconté","ai raconté"],h:"Devant l'auxiliaire « ai », « je » devient « j' ».",e:"J'ai raconté cette journée dans mon carnet."}]}
+];
+let passeComposeRun=null;
+function passeComposeScores(){
+ if(!state.practice||typeof state.practice!=="object")state.practice={answers:{},rubrics:{}};
+ const c=state.practice.conjugation;
+ if(!c||typeof c!=="object"||Array.isArray(c))state.practice.conjugation={};
+ return state.practice.conjugation;
+}
+function passeComposeBest(series){
+ const best=Number(state.practice?.conjugation?.[series.id]?.best);
+ return Number.isFinite(best)?Math.max(0,Math.min(best,series.items.length)):null;
+}
+function passeComposeNormalize(text){
+ return String(text||"").normalize("NFC").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,;:!?«»"…]/g," ").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim();
+}
+// Dit où chercher l'erreur, sans donner la réponse.
+function passeComposeDiagnose(typed,expected){
+ const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ if(plain(typed)===plain(expected))return "Presque : vérifie les accents.";
+ const got=typed.split(" "),want=expected.split(" ");
+ if(want.length===2&&got.length===1)return "Il manque un mot : il faut l'auxiliaire et le participe passé.";
+ if(got.length!==want.length)return "";
+ if(want.length===2&&got[0]!==want[0])return got[1]===want[1]?"Le participe passé est juste. Vérifie l'auxiliaire.":"Vérifie d'abord l'auxiliaire.";
+ const g=got[got.length-1],w=want[want.length-1];
+ if(got.slice(0,-1).join(" ")!==want.slice(0,-1).join(" "))return "";
+ if(/é(e|s|es)?$/.test(w)&&/(er|ez|ais|ait|ai)$/.test(g))return "On entend le même son, mais ce n'est pas la terminaison d'un participe passé.";
+ const stem=s=>plain(s.replace(/e?s?$/,""));
+ if(stem(g)===stem(w)||g+"t"===w)return "Le début est bon. Vérifie la fin du mot.";
+ return "";
+}
+function showPasseCompose(){
+ currentLesson=null;passeComposeRun=null;renderSubjects();
+ $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Français • Conjugaison</div><h2>⏳ Exercices : le passé composé</h2><p class="tiny">Six séries, de la plus simple à la plus complète.</p></div><button class="smallBtn" onclick="renderMain()">Retour aux matières</button></div>
+ <div class="callout"><strong>Comment ça marche ?</strong> Quand tu dois écrire, tu as deux essais : après une erreur, un indice t'aide à te corriger. Le point compte si tu réussis du premier coup.</div>
+ <div class="actions" style="margin:0 0 14px"><button class="smallBtn" onclick="openPasseComposeLesson()">📖 Relire la leçon</button></div>
+ <div class="lessonGrid">${passeComposeSeries.map((s,i)=>{const best=passeComposeBest(s),n=s.items.length;return `<article class="lessonCard"><div class="eyebrow">Série ${i+1}</div><h3>${s.icon} ${s.title}</h3><p>${s.goal}</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${best===null?n+" exercices":(best===n?"✅ ":"")+"Meilleur score : "+best+"/"+n}</span><button class="btn" onclick="startPasseCompose(${i})">${best===null?"Commencer":"Refaire"} →</button></div></article>`;}).join("")}</div>`;
+}
+function openPasseComposeLesson(){
+ const i=courses.find(c=>c.id==="fr").lessons.findIndex(l=>l.title==="Le passé composé");
+ if(i<0)return;
+ activeSubject="fr";openLesson(i);
+}
+// only : numéros des exercices à reprendre après une série (le meilleur score n'est alors pas modifié).
+function startPasseCompose(index,only){
+ const series=passeComposeSeries[index];if(!series)return;
+ const list=Array.isArray(only)&&only.length?only:series.items.map((_,i)=>i);
+ passeComposeRun={index,list,retry:Array.isArray(only)&&only.length>0,pos:0,tries:0,done:false,ok:false,picked:null,typed:"",note:"",missed:[]};
+ renderPasseCompose();scrollToMainView();
+}
+function renderPasseCompose(){
+ const run=passeComposeRun;if(!run)return;
+ const series=passeComposeSeries[run.index],x=series.items[run.list[run.pos]],last=run.pos===run.list.length-1;
+ const zone=x.t==="choix"
+  ?`<div class="answers">${x.c.map((c,j)=>`<button class="answer ${run.done&&j===x.a?"correct":run.done&&j===run.picked?"wrong":""}" onclick="answerPasseCompose(${j})" ${run.done?"disabled":""}>${String.fromCharCode(65+j)}. ${c}</button>`).join("")}</div>`
+  :`<label class="tiny" for="pcInput" style="display:block;margin-top:12px">Ta réponse</label><input id="pcInput" type="text" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${escapeHTML(run.typed)}" ${run.done?"disabled":""} onkeydown="if(event.key==='Enter'){event.preventDefault();checkPasseCompose();}" style="width:100%;margin-top:6px;background:#0d1527;color:var(--text);border:1px solid ${run.done?(run.ok?"var(--green)":"var(--red)"):"#435170"};border-radius:10px;padding:12px;font:inherit;font-size:17px">${run.done?"":`<div class="actions"><button class="btn" onclick="checkPasseCompose()">Vérifier</button></div>`}`;
+ $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showPasseCompose()">← Retour aux séries</button><div class="eyebrow">Passé composé • Série ${run.index+1}${run.retry?" • Reprise":""}</div><h2>${series.icon} ${series.title}</h2><div class="pill">Exercice ${run.pos+1} sur ${run.list.length}</div>
+ <div class="quizQ"><strong style="font-size:17px;line-height:1.5">${x.q}</strong>${zone}<div class="feedback" id="pcFeedback" role="status" style="font-size:15px;color:${run.done&&run.ok?"var(--green)":"var(--yellow)"}">${run.note}</div>${run.done?`<div class="actions"><button class="btn" id="pcNext" onclick="nextPasseCompose()">${last?"Voir mon résultat":"Suivant"} →</button></div>`:""}</div></div>`;
+ const focus=$(run.done?"pcNext":"pcInput");if(focus)focus.focus({preventScroll:true});
+}
+function passeComposeClose(ok){
+ const run=passeComposeRun;run.done=true;run.ok=ok;
+ if(!ok||run.tries>1)run.missed.push(run.list[run.pos]);
+}
+function answerPasseCompose(j){
+ const run=passeComposeRun;if(!run||run.done)return;
+ const x=passeComposeSeries[run.index].items[run.list[run.pos]];if(x.t!=="choix"||!x.c[j])return;
+ run.tries=1;run.picked=j;passeComposeClose(j===x.a);
+ run.note=(run.ok?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+x.e;
+ renderPasseCompose();
+}
+function checkPasseCompose(){
+ const run=passeComposeRun,input=$("pcInput");if(!run||run.done||!input)return;
+ const x=passeComposeSeries[run.index].items[run.list[run.pos]];if(x.t!=="ecrire")return;
+ run.typed=input.value;const typed=passeComposeNormalize(run.typed);
+ if(!typed){run.note="Écris d'abord ta réponse.";renderPasseCompose();return;}
+ run.tries++;
+ if(x.r.some(r=>passeComposeNormalize(r)===typed)){passeComposeClose(true);run.note=(run.tries===1?"✓ Bonne réponse ! ":"✓ Bien corrigé ! ")+x.e;}
+ else if(run.tries===1)run.note=("✏️ Pas encore. "+passeComposeDiagnose(typed,passeComposeNormalize(x.r[0]))).trim()+"<br>💡 "+x.h;
+ else{passeComposeClose(false);run.note=`✗ La bonne réponse est « ${x.r[0]} ». ${x.e}`;}
+ renderPasseCompose();
+}
+function nextPasseCompose(){
+ const run=passeComposeRun;if(!run||!run.done)return;
+ if(run.pos===run.list.length-1){finishPasseCompose();return;}
+ Object.assign(run,{pos:run.pos+1,tries:0,done:false,ok:false,picked:null,typed:"",note:""});
+ renderPasseCompose();
+}
+function finishPasseCompose(){
+ const run=passeComposeRun,series=passeComposeSeries[run.index],total=run.list.length,score=total-run.missed.length;
+ let gain=0;
+ if(!run.retry){
+  const scores=passeComposeScores(),old=scores[series.id]&&typeof scores[series.id]==="object"?scores[series.id]:{};
+  // 15 XP une seule fois par série, à partir de 6 bonnes réponses sur 8.
+  if(!old.rewarded&&score>=Math.ceil(total*.75)){gain=15;state.xp=Math.min((Number(state.xp)||0)+gain,10000000);}
+  scores[series.id]={best:Math.max(Number(old.best)||0,score),attempts:(Number(old.attempts)||0)+1,last:score,rewarded:!!old.rewarded||gain>0,date:new Date().toISOString()};
+  save();
+ }
+ const index=run.index,missed=run.missed.slice();passeComposeRun=null;
+ const next=index+1<passeComposeSeries.length;
+ $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showPasseCompose()">← Retour aux séries</button><div class="eyebrow">Passé composé • Série ${index+1}</div><h2>${series.icon} ${series.title}</h2>
+ <div class="callout"><div class="scoreBig">${score}/${total}</div><strong>${score===total?"Bravo, tout est juste du premier coup !":score>=Math.ceil(total*.75)?"Bon travail ! Reprends ce qui reste à consolider.":"Relis la leçon, puis reprends les exercices à revoir."}</strong>${gain?`<p>+${gain} XP</p>`:""}</div>
+ ${missed.length?`<h3>À revoir</h3>${missed.map(i=>{const x=series.items[i];return `<div class="example" style="margin:8px 0">${x.q}<br><strong>${x.t==="choix"?x.c[x.a]:x.r[0]}</strong> — ${x.e}</div>`;}).join("")}`:""}
+ <div class="actions">${missed.length?`<button class="btn" onclick="startPasseCompose(${index},[${missed.join(",")}])">Reprendre ${missed.length>1?"ces "+missed.length+" exercices":"cet exercice"}</button><button class="btn secondary" onclick="openPasseComposeLesson()">📖 Relire la leçon</button>`:""}${next?`<button class="btn ${missed.length?"secondary":""}" onclick="startPasseCompose(${index+1})">Série suivante →</button>`:""}<button class="btn secondary" onclick="showPasseCompose()">Toutes les séries</button></div></div>`;
+ scrollToMainView();
+}
+
 function selectSubject(id){activeSubject=id;currentLesson=null;renderSubjects();renderMain()}
 function renderMain(){
  if(currentLesson){renderLesson();return}
@@ -4781,7 +4946,7 @@ function renderLesson(){
  const s=courses.find(x=>x.id===activeSubject), l=s.lessons[currentLesson], key=s.id+":"+currentLesson, done=state.completed.includes(key);
  let body=l.body.map((b,i)=>`<h3>${i+1}. ${b[0]}</h3><p>${b[1]}</p>`).join("");
  let quiz=l.quiz.map((q,i)=>`<div class="quizQ"><strong>${i+1}. ${q[0]}</strong><div class="answers">${q[1].map((a,j)=>`<button class="answer ${answers[i]===j?(j===q[2]?"correct":"wrong"):""}" onclick="choose(${i},${j})" ${answers[i]!==undefined?"disabled":""}>${String.fromCharCode(65+j)}. ${a}</button>`).join("")}</div><div class="feedback" id="fb${i}">${answers[i]!==undefined?(answers[i]===q[2]?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+q[3]:""}</div><button class="smallBtn" style="margin-top:7px" onclick="toggleHint(${i})">💡 ${shownHints[i]?"Masquer l'indice":"Afficher un indice"}</button>${shownHints[i]?`<div class="hintBox">${l.body[Math.min(i,l.body.length-1)][1]}</div>`:""}</div>`).join("");
- $("main").innerHTML=`<div class="lesson"><button class="back" onclick="currentLesson=null;renderSubjects();renderMain()">← Retour aux missions</button><div class="eyebrow">${s.name} • ${l.level}</div><h2>${l.title}</h2><div class="pill">🎯 ${l.goal}</div><div class="lessonBox">${body}</div><h3>💡 Exemple à comprendre</h3><div class="example">${l.example}</div><div class="callout"><strong>À retenir :</strong> Lis chaque partie tranquillement. Tu peux relire la leçon autant de fois que nécessaire avant de répondre au quiz.</div><h3>🧩 À toi de jouer !</h3><p class="tiny">Réponds aux trois questions. Une explication apparaît après chaque réponse.</p>${quiz}<div class="actions"><button class="btn" id="finish" onclick="finishLesson()" ${Object.keys(answers).length!==l.quiz.length?"disabled":""}>${done?"Revalider la mission":"Valider la mission"}</button><button class="btn secondary" onclick="answers={};renderLesson()">Recommencer le quiz</button></div><div id="result" class="feedback"></div></div>`;
+ $("main").innerHTML=`<div class="lesson"><button class="back" onclick="currentLesson=null;renderSubjects();renderMain()">← Retour aux missions</button><div class="eyebrow">${s.name} • ${l.level}</div><h2>${l.title}</h2><div class="pill">🎯 ${l.goal}</div><div class="lessonBox">${body}</div><h3>💡 Exemple à comprendre</h3><div class="example">${l.example}</div><div class="callout"><strong>À retenir :</strong> Lis chaque partie tranquillement. Tu peux relire la leçon autant de fois que nécessaire avant de répondre au quiz.</div><h3>🧩 À toi de jouer !</h3><p class="tiny">Réponds aux trois questions. Une explication apparaît après chaque réponse.</p>${quiz}<div class="actions"><button class="btn" id="finish" onclick="finishLesson()" ${Object.keys(answers).length!==l.quiz.length?"disabled":""}>${done?"Revalider la mission":"Valider la mission"}</button><button class="btn secondary" onclick="answers={};renderLesson()">Recommencer le quiz</button></div><div id="result" class="feedback"></div>${s.id==="fr"&&l.title==="Le passé composé"?`<div class="callout"><strong>✏️ Pour t'entraîner davantage</strong><p>48 exercices en six séries : auxiliaire, participe passé, accords et histoire à compléter.</p><button class="btn" onclick="showPasseCompose()">Faire les exercices →</button></div>`:""}</div>`;
 }
 function choose(q,a){
  const active=courses.find(x=>x.id===activeSubject)?.lessons[currentLesson];
@@ -4819,7 +4984,7 @@ function finishLesson(){
 }
 
 (function(){
- const navigationFunctions=["showSpacedReviews","startSpacedReview","showAdaptivePath","launchAdaptiveLesson","startDaily","showSkillObservationForm","showSkillFramework","showIEFPeriodDashboard","showFamilyLearningDashboard","showFamilyWeekPlanner","showChildDashboard","switchLearnerProfile","showFamilyHome","openLearnerHome","showLearnerHome","showAddLearnerForm","createLearnerFromFamilyHome","showFamilyComparison","activateLearnerFromFamily","showCPPath","showCPPositioning","showCPFollowupPlan","showPersonalLearningPath","showCM2Positioning","showCM2FollowupPlan","showCM2CurriculumAudit","openRecommendedLesson","showLearnerSchoolProfile","showParent","showPrivacyGuide","showAnnualPlanner","showWeeklyReview","showWeeklySchedule","showEvidenceJournal","showIEFReport","showReadingWorkshop","showReadingModel","showWorkshop","startAssessment","startMixedChallenge","showMathGym","showV6Lab","startV6Evaluation","showMathChallenge","showMultiStepLab","startDiagnostic","showDiagnosticResult","showCollegeMission","showSkillEvolutionDashboard","showSkillDashboard","showReflectionWorkshop","showPracticeLab","startCompetencyAssessment","showDetailedAssessments","startDetailedAssessment","startMockExam","showWeeklyReport","showGalaxyMap","showTrophyRoom","showCollegeSimulations","startCollegeScenario","showCollegeScenarioStep","showCollegeScenarioResult","showSchoolAgenda","showCollegePath","selectSubject","openLesson"];
+ const navigationFunctions=["showPasseCompose","showSpacedReviews","startSpacedReview","showAdaptivePath","launchAdaptiveLesson","startDaily","showSkillObservationForm","showSkillFramework","showIEFPeriodDashboard","showFamilyLearningDashboard","showFamilyWeekPlanner","showChildDashboard","switchLearnerProfile","showFamilyHome","openLearnerHome","showLearnerHome","showAddLearnerForm","createLearnerFromFamilyHome","showFamilyComparison","activateLearnerFromFamily","showCPPath","showCPPositioning","showCPFollowupPlan","showPersonalLearningPath","showCM2Positioning","showCM2FollowupPlan","showCM2CurriculumAudit","openRecommendedLesson","showLearnerSchoolProfile","showParent","showPrivacyGuide","showAnnualPlanner","showWeeklyReview","showWeeklySchedule","showEvidenceJournal","showIEFReport","showReadingWorkshop","showReadingModel","showWorkshop","startAssessment","startMixedChallenge","showMathGym","showV6Lab","startV6Evaluation","showMathChallenge","showMultiStepLab","startDiagnostic","showDiagnosticResult","showCollegeMission","showSkillEvolutionDashboard","showSkillDashboard","showReflectionWorkshop","showPracticeLab","startCompetencyAssessment","showDetailedAssessments","startDetailedAssessment","startMockExam","showWeeklyReport","showGalaxyMap","showTrophyRoom","showCollegeSimulations","startCollegeScenario","showCollegeScenarioStep","showCollegeScenarioResult","showSchoolAgenda","showCollegePath","selectSubject","openLesson"];
  let scrollFrame1=0,scrollFrame2=0;
  function scrollToActiveView(){
   if(scrollFrame1)cancelAnimationFrame(scrollFrame1);
