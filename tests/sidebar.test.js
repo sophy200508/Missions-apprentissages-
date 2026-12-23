@@ -2,7 +2,7 @@
 const {chromium,open,alertBox,createChild,out}=require('./lib.js');
 (async()=>{
  const b=await chromium.launch();const rows=[];let fail=0;
- for(const lv of ["CP","CE1","CE2","CM1","CM2","6e","5e","4e","3e"]){
+ for(const lv of (process.argv[2]||"CP,CE1,CE2,CM1,CM2,6e,5e,4e,3e").split(",")){
   const p=await open(b);await createChild(p,'T',lv);
   for(const ctx of (lv==='CM2'?['famille','espace']:['famille'])){
    const reset=async()=>{await p.evaluate(c=>{if(c==='famille')showFamilyHome();else{showLearnerHome();renderSubjects();}},ctx);};
@@ -29,5 +29,5 @@ const {chromium,open,alertBox,createChild,out}=require('./lib.js');
   const mine=rows.filter(r=>r.level===lv);console.log(lv,'boutons testés:',mine.length,'PASS:',mine.filter(r=>r.status==='PASS').length);
   await p.context().close();
  }
- require('fs').writeFileSync(out('res_sidebar.json'),JSON.stringify(rows,null,1));console.log('FAIL='+fail);await b.close();
+ require('fs').writeFileSync(out('res_sidebar'+(process.argv[2]?'_'+process.argv[2].replace(/,/g,'-'):'')+'.json'),JSON.stringify(rows,null,1));console.log('FAIL='+fail);await b.close();
 })();

@@ -1,5 +1,28 @@
 # Journal des modifications — Mission École
 
+## V149 — douze textes de lecture CM2 (23 décembre 2026)
+
+### Ajouté
+
+- **12 textes originaux** (140 à 250 mots, 72 questions) : aventure, policier, conte, documentaire, article, lettre, poème, théâtre, texte historique, notice, deux documents à comparer, science-fiction. L'atelier passe de 3 à 15 textes.
+- Pour chacun : 6 questions à choix expliquées, une réponse à rédiger et un exemple de réponse.
+- Écran d'accueil de la lecture : textes rangés par niveau, avec genre et dernier score.
+- Paragraphes, vers et listes affichés comme tels.
+
+### Corrigé
+
+- La réponse rédigée en cours était effacée si l'enfant répondait ensuite à une question à choix.
+
+### Non modifié
+
+- Les trois premiers textes et les résultats enregistrés.
+
+### Vérifié
+
+- `tests/lecture.test.js` (nouveau) : 11/11 PASS dans Chromium, les 15 textes faits en entier. Autres tests : 0 échec.
+- `tests/sidebar.test.js` accepte une liste de niveaux, pour être lancé en parallèle.
+- **Non vérifié** : tablette, relecture par un enseignant.
+
 ## V148 — exercices par notion pour tout le CM2 (23 décembre 2026)
 
 ### Ajouté
