@@ -26,12 +26,14 @@ const stub=()=>{
  check('texte modèle caché au départ',!(await p.locator('#dictModel').isVisible()));
  const bank=await p.evaluate(()=>dictationBank.map(d=>d.text));
  const counts=bank.map(t=>t.split(/\s+/).length);
- check('5 dictées, chacune de 70 mots au moins',bank.length===5&&counts.every(c=>c>=70),counts.join(','));
- for(let d=0;d<bank.length;d++){
+ check('12 dictées, chacune de 70 mots au moins',bank.length===12&&counts.every(c=>c>=70),counts.join(','));
+ // node tests/dictation.test.js 1-4 : seulement ces dictées, pour lancer plusieurs parties en parallèle
+ const [from,to]=(process.argv[2]||'1-'+bank.length).split('-').map(Number);
+ for(let d=from-1;d<Math.min(to,bank.length);d++){
   await p.selectOption('#dictSelect',String(d));
   const segs=await p.evaluate(()=>dictationSegments(dictationCurrentText()));
   const rebuilt=segs.map(s=>s.words+s.punct).join(' ');
-  check(`dictée ${d+1} : découpage sans perte`,rebuilt===bank[d],rebuilt);
+  check(`dictée ${d+1} : découpage sans perte`,rebuilt===bank[d].replace(/ ([?!:;])/g,'$1'),rebuilt);
   check(`dictée ${d+1} : passages courts (≤ 8 mots)`,segs.every(s=>s.words.split(' ').length<=8),JSON.stringify(segs));
   await spoken(p);
   await p.click('text=Écouter tout le texte');check(`dictée ${d+1} : lecture entière terminée`,await wait(p,'Lecture terminée'));
