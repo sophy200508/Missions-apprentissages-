@@ -13,6 +13,12 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
+## V153 — prête sur la branche, pas encore publiée
+- « Mes exercices CP » : 17 thèmes, 142 séries, 1 080 exercices par passage, consignes lues à voix haute ; 70 activités réelles ; 25 leçons CP réparties dans les périodes.
+- Scores rangés dans `state.practice.conjugation` (identifiants `cpx-…`), réglage de la voix dans `state.practice.cpVoiceOff`.
+- Tests Chromium en local : cp 18/18, ateliers 15/15, lecture 11/11, exercices 26/26, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CP et CM2 : 0 échec. Profil CP de la V152 rouvert sans perte.
+- Non vérifié : vraie voix et images sur la tablette, relecture par un enseignant.
+
 ## V152 — publiée le 26 décembre 2026 (site public : ateliers 15/15, lecture 11/11, exercices 26/26, leçons sans échec), testée par la famille sur tablette : tout fonctionne
 - Ateliers du CM2 : 24 défis, 12 modèles de problèmes à étapes, 21 textes de lecture, 20 consignes de réflexion, 12 travaux libres, 8 simulations 6e, calcul avec des nombres à virgule.
 - Deux anciens défis de maths refusaient la bonne réponse : corrigés.
@@ -70,9 +76,10 @@
 - `index.html` : toute l'application.
 - `CHANGELOG.md` : détail des changements ; `docs/DIAGNOSTIC_V142.md` : diagnostic, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
-- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `crawl`, `matrice`, `audit-niveau`).
+- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `cp`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Laisser l'enfant se servir du CM2, puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
-2. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V151 sur `main` ; les données des enfants ne sont pas touchées.
+1. Publier la V153 après accord, puis tester sur la tablette : la voix (français et anglais), les images, un exercice de chaque thème.
+2. Laisser les enfants s'en servir (CP et CM2), puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
+3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
+Retour arrière : `index.html` du commit de la V152 sur `main` ; les données des enfants ne sont pas touchées.

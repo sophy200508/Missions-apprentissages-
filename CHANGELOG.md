@@ -1,5 +1,30 @@
 # Journal des modifications — Mission École
 
+## V153 — Exercices CP lus à voix haute (26 décembre 2026)
+
+### Ajouté
+
+- **« Mes exercices CP »** : 17 thèmes, 142 séries, 1 080 exercices par passage. 44 séries (surtout de mathématiques) tirent de nouveaux exercices à chaque fois.
+  - Français : sons, syllabes, lettres, 96 mots à lire, à trouver et à compléter, phrases, vocabulaire, 10 petits textes, 4 histoires à écouter.
+  - Mathématiques : nombres jusqu'à 100, calcul, problèmes, monnaie, heure, mesures, formes, déplacements.
+  - Temps et espace, sciences, anglais, vivre ensemble, arts, musique et sport.
+- Consignes lues par la voix de la tablette (bouton 🔊, voix automatique que l'on peut couper), gros boutons, images, deux essais. Sans voix disponible, le texte s'affiche pour l'adulte.
+- Accès depuis l'accueil de l'enfant, le parcours CP et chaque leçon CP.
+- 70 activités « dans la vraie vie » pour les 35 leçons CP qui n'en avaient pas.
+
+### Corrigé
+
+- 25 leçons CP n'avaient pas de période et s'empilaient toutes en période 1 : elles sont réparties sur l'année (répartition proposée, à ajuster).
+
+### Non modifié
+
+- Leçons CP et leur progression, autres niveaux, format de sauvegarde.
+
+### Vérifié
+
+- Dans Chromium, en local, avec une voix simulée : toutes les séries jouées, 24 000 exercices tirés et contrôlés, profil CP de la V152 rouvert sans perte, pas de débordement à 360 px. Autres tests : 0 échec.
+- **Non vérifié** : la vraie voix de la tablette, l'affichage des images sur la tablette, relecture par un enseignant.
+
 ## V152 — Ateliers du CM2 enrichis (26 décembre 2026)
 
 ### Ajouté
