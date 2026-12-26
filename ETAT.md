@@ -13,10 +13,10 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V151 — prête sur la branche, pas encore publiée
+## V151 — publiée le 26 décembre 2026 (site public : exercices 26/26, lecture 11/11, leçons sans échec), testée par la famille : tout fonctionne
 - CM2 : 20 leçons ajoutées en fin de matière (182 en tout) et 328 exercices (1 104 en tout, 36 notions, dont des bilans de français et de mathématiques).
 - Tests Chromium en local : exercices 26/26, lecture 11/11, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CM2 : 0 échec. Profil de la V150 rouvert sans perte.
-- Non vérifié : tablette, relecture par un enseignant.
+- Non vérifié : relecture par un enseignant.
 
 ## V150 — publiée le 23 décembre 2026 (site public : exercices 26/26, lecture 11/11, dictées 4 à 12 sans échec), testée par la famille : tout fonctionne
 - CM2 enrichi partout : 776 exercices (34 notions, toutes les matières), 12 dictées, 12 sujets d'écriture, 15 textes de lecture.
@@ -67,8 +67,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Relire la leçon « Grandir : la puberté » (parent), puis fusionner la PR de la V151 dans `main` (cela publie le site).
-2. Sur la tablette : recharger (pied de page « V151 »), ouvrir une nouvelle leçon d'histoire, la valider, faire un bilan de français.
-3. Noter ce qui est trop facile, trop dur ou trop long, puis ajuster le CM2.
-4. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
+1. Laisser l'enfant se servir du CM2, puis noter ce qui est trop facile, trop dur ou trop long.
+2. Ajuster le CM2 selon ces retours, ou reprendre les exercices par notion pour un autre niveau.
+3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
 Retour arrière : `index.html` du commit de la V150 sur `main` ; les données des enfants ne sont pas touchées.
