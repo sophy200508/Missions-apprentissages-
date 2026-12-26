@@ -13,6 +13,12 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
+## V154 — prête sur la branche, pas encore publiée
+- CP : 18 thèmes, 179 séries, 1 320 exercices par passage ; mots et phrases à écrire avec des étiquettes ; « Mon chemin » ; leçons et bilans lus à voix haute ; quatre questions par leçon.
+- Scores au même endroit que la V153 ; aucun nouveau champ enregistré.
+- Tests Chromium en local : cp 22/22, ateliers 15/15, lecture 11/11, exercices 26/26, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CP et CM2 : 0 échec. Profil CP de la V153 rouvert sans perte.
+- Non vérifié : nouveaux textes avec la vraie voix, relecture par un enseignant.
+
 ## V153 — publiée le 26 décembre 2026 (site public : cp 18/18, ateliers 15/15, profils 53/53, leçons sans échec), testée par la famille sur tablette : tout fonctionne
 - « Mes exercices CP » : 17 thèmes, 142 séries, 1 080 exercices par passage, consignes lues à voix haute ; 70 activités réelles ; 25 leçons CP réparties dans les périodes.
 - Scores rangés dans `state.practice.conjugation` (identifiants `cpx-…`), réglage de la voix dans `state.practice.cpVoiceOff`.
@@ -79,6 +85,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `cp`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Laisser les enfants s'en servir (CP et CM2), puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
-2. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V152 sur `main` ; les données des enfants ne sont pas touchées.
+1. Publier la V154 après accord, puis tester sur la tablette : une série d'étiquettes, « Mon chemin », une leçon lue à voix haute.
+2. Laisser les enfants s'en servir (CP et CM2), puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
+3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
+Retour arrière : `index.html` du commit de la V153 sur `main` ; les données des enfants ne sont pas touchées.

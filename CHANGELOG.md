@@ -1,5 +1,27 @@
 # Journal des modifications — Mission École
 
+## V154 — CP : écrire, lire davantage, leçons lues à voix haute (26 décembre 2026)
+
+### Ajouté
+
+- « Écrire avec des étiquettes » : 96 mots à écrire et 24 phrases à remettre dans l'ordre, après écoute (15 séries).
+- 10 petits textes, 4 histoires à écouter, 8 séries de mathématiques (nombre qui manque, passer par 10, enlever des dizaines, ranger, encadrer, payer, rendre la monnaie).
+- « Mon chemin » : l'application propose les prochaines séries à faire, dans un ordre progressif. Rien de nouveau n'est enregistré.
+- Leçons et bilans CP lus à voix haute (bouton 🔊 devant chaque passage et chaque question).
+- Quatre questions par leçon CP au lieu de deux (190 nouvelles).
+
+Total des exercices CP : 18 thèmes, 179 séries, 1 320 exercices par passage.
+
+### Modifié
+
+- 9 questions de leçons CP s'adressaient à l'adulte (choisir un texte, évaluer un graphème…) : une question pour l'enfant les remplace.
+- Valider une leçon CP demande maintenant de répondre aux quatre questions. Les leçons déjà validées le restent.
+
+### Vérifié
+
+- Dans Chromium, en local, avec une voix simulée : cp 22/22, autres tests sans échec, profil CP de la V153 rouvert sans perte.
+- **Non vérifié** : les nouveaux textes lus par la vraie voix, relecture par un enseignant.
+
 ## V153 — Exercices CP lus à voix haute (26 décembre 2026)
 
 ### Ajouté
