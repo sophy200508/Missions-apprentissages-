@@ -1,5 +1,22 @@
 # Journal des modifications — Mission École
 
+## V151 — 20 leçons et 328 exercices de plus en CM2 (26 décembre 2026)
+
+### Ajouté
+
+- **20 leçons** (182 en tout), placées après les anciennes : histoire 3, géographie 3, anglais 3, EMC 3, arts plastiques 2, musique 2, EPS 2, vie affective et relationnelle 2.
+- **328 exercices** (41 séries) : 1 104 en tout, 36 notions, 138 séries. Au moins une série de plus pour la plupart des notions, et deux nouvelles notions : bilans de français et bilans de mathématiques.
+
+### Non modifié
+
+- Leçons existantes et leurs numéros, scores, textes écrits, exercices précédents.
+- Conséquence normale : le pourcentage de progression CM2 baisse un peu, car il y a plus de leçons à faire.
+
+### Vérifié
+
+- Dans Chromium, en local : toutes les séries jouées (faux puis juste), calculs refaits, 182 leçons ouvertes et validées, profil de la V150 rouvert sans perte, pas de débordement à 360 px. Autres tests : 0 échec.
+- **Non vérifié** : tablette, relecture par un enseignant.
+
 ## V150 — CM2 enrichi dans toutes les matières (23 décembre 2026)
 
 ### Ajouté

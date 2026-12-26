@@ -172,7 +172,7 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 150</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 151</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -216,11 +216,11 @@ body.learner-non-cm2 .layout .main{width:100%;max-width:none}
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V150 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V151 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="150";
+const APP_VERSION="151";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -1893,6 +1893,46 @@ cm2AdditionalLessons.fr.push(...[{"title":"Écrire des mots dictés et mémorise
 cm2AdditionalLessons.math.push(...[{"title":"Écrire et décomposer les grands nombres entiers","level":"CM2","goal":"Lire, écrire, comparer et décomposer des nombres entiers en respectant la valeur de position.","body":[["Lire les classes","Les chiffres se regroupent par classes de trois : unités, milliers, millions. Les espaces facilitent la lecture du nombre."],["Comprendre la valeur des chiffres","La position d'un chiffre détermine sa valeur : dans 4 582, le 5 représente cinq centaines."],["Décomposer","On peut écrire 4 582 = 4 000 + 500 + 80 + 2. Cette décomposition aide à comprendre le nombre et à calculer."]],"example":"36 204 se lit « trente-six mille deux cent quatre » et se décompose en 30 000 + 6 000 + 200 + 4.","quiz":[["Dans 52 381, le chiffre 2 représente…",["2 unités","2 centaines","2 milliers"],2,"Le 2 est placé au rang des milliers."],["Quelle décomposition correspond à 4 306 ?",["4 000 + 300 + 6","4 000 + 30 + 6","400 + 30 + 6"],0,"Le chiffre 3 vaut 300 et le chiffre 6 vaut 6."]]},{"title":"Placer des nombres entiers et décimaux sur une droite graduée","level":"CM2","goal":"Lire une échelle, repérer des intervalles et placer précisément un nombre sur une droite graduée.","body":[["Lire les repères","Repère deux graduations numérotées et calcule l'écart entre elles. Compte le nombre d'intervalles pour connaître la valeur d'une graduation."],["Estimer la position","Situe d'abord le nombre entre deux repères connus. Puis partage l'intervalle en fonction de l'échelle."],["Vérifier","Contrôle que les graduations sont régulières et que le nombre placé respecte l'ordre croissant."]],"example":"Entre 20 et 30, si l'intervalle comporte cinq parts égales, chaque graduation vaut 2.","quiz":[["Entre 0 et 10, un segment partagé en cinq intervalles égaux a des graduations de…",["1","2","5"],1,"10 ÷ 5 = 2."],["Sur une droite graduée, les nombres augmentent généralement…",["De gauche à droite","De droite à gauche","Dans les deux sens sans règle"],0,"La droite numérique est ordonnée de gauche à droite."]]},{"title":"Choisir une représentation adaptée d'un nombre","level":"CM2","goal":"Passer entre écriture chiffrée, décomposition, représentation orale et représentation sur une droite graduée.","body":[["Plusieurs représentations","Un même nombre peut être écrit en chiffres, en lettres, sous forme décomposée ou placé sur une droite graduée."],["Relier les représentations","Chaque représentation met en évidence une propriété : la décomposition montre la valeur des rangs ; la droite montre l'ordre et les écarts."],["Contrôler l'équivalence","Vérifie que toutes les écritures représentent la même quantité. Attention aux zéros qui indiquent une position vide."]],"example":"2 045 = deux mille quarante-cinq = 2 000 + 40 + 5.","quiz":[["Quelle écriture correspond à « trois mille soixante-deux » ?",["3 620","3 062","362"],1,"Le nombre contient 3 milliers, 0 centaine, 6 dizaines et 2 unités."],["Pourquoi le zéro est-il important dans 5 008 ?",["Il indique l'absence de centaines et de dizaines","Il ne sert jamais","Il transforme le nombre en décimal"],0,"Le zéro conserve la position des milliers et des unités."]]},{"title":"Poser et effectuer les quatre opérations","level":"CM2","goal":"Choisir une opération et poser un calcul en contrôlant les étapes et le résultat.","body":[["Choisir l'opération","La situation indique ce que l'on cherche : réunir ou augmenter, comparer ou retirer, former des groupes égaux, ou partager."],["Organiser le calcul","Aligne les rangs pour l'addition et la soustraction. Pour la multiplication et la division, respecte les étapes de la technique étudiée."],["Estimer et vérifier","Évalue l'ordre de grandeur avant de calculer. Vérifie ensuite avec une opération inverse ou une autre stratégie lorsque c'est possible."]],"example":"Pour 245 + 178, on peut estimer environ 250 + 180 = 430 ; le résultat exact est 423.","quiz":[["Pour partager 36 objets en 4 groupes égaux, on utilise…",["36 + 4","36 ÷ 4","36 × 4"],1,"La division partage une quantité en groupes égaux."],["Une estimation sert à…",["Vérifier si le résultat est plausible","Remplacer toujours le calcul exact","Changer les données"],0,"L'estimation donne un ordre de grandeur pour contrôler le résultat."]]},{"title":"Mémoriser et mobiliser les faits numériques","level":"CM2","goal":"Renforcer les automatismes de calcul mental et choisir une stratégie efficace.","body":[["Connaître les relations","Les tables de multiplication, les compléments à 10, 100 ou 1 000 et les doubles facilitent de nombreux calculs."],["Décomposer pour calculer","Pour 8 × 7, on peut utiliser 8 × 5 + 8 × 2. Pour 49 + 26, on peut faire 50 + 25."],["S'entraîner avec régularité","Des séances courtes et fréquentes aident à mémoriser. Explique la stratégie utilisée plutôt que de donner uniquement le résultat."]],"example":"6 × 8 peut se retrouver avec 5 × 8 + 1 × 8 = 40 + 8 = 48.","quiz":[["9 × 7 = …",["56","63","72"],1,"9 × 7 = 63."],["Pour calculer 39 + 25 mentalement, une stratégie efficace est…",["40 + 24","30 + 25","39 + 20 puis oublier 5"],0,"Ajouter 1 à 39 et retirer 1 à 25 conserve la somme."]]},{"title":"Résoudre un problème en plusieurs étapes","level":"CM2","goal":"Organiser les informations, choisir une suite d'opérations et vérifier la réponse dans le contexte.","body":[["Comprendre la situation","Lis l'énoncé, repère la question et distingue les informations utiles de celles qui ne servent pas au calcul."],["Planifier les étapes","Détermine ce qu'il faut trouver en premier. Écris une phrase ou un schéma pour représenter les relations entre les quantités."],["Calculer et répondre","Effectue les calculs dans l'ordre, vérifie les unités et rédige une réponse qui répond exactement à la question."]],"example":"Un achat coûte 18 €. On paie avec 50 €. La monnaie rendue est 50 − 18 = 32 €.","quiz":[["Un problème en plusieurs étapes demande généralement…",["D'organiser plusieurs calculs liés","De choisir un nombre au hasard","De faire toujours une multiplication"],0,"Il faut déterminer les étapes nécessaires selon la situation."],["Une réponse finale correcte doit…",["Être cohérente avec la question et les unités","Donner uniquement un calcul sans explication","Ignorer le contexte"],0,"La réponse doit interpréter le résultat dans la situation."]]}]);
 courses.find(c=>c.id==="fr").lessons.push(...cm2AdditionalLessons.fr);
 courses.find(c=>c.id==="math").lessons.push(...cm2AdditionalLessons.math);
+
+// V151 — leçons CM2 ajoutées après les anciennes : les numéros enregistrés dans les profils ne changent pas.
+Object.entries({
+hist:[
+{"title": "La IIIe République et l'école de Jules Ferry", "level": "CM2", "goal": "Expliquer comment la République s'installe et change l'école.", "body": [["Une République qui s'installe", "La IIIe République est proclamée le 4 septembre 1870. Elle dure jusqu'en 1940. Ses symboles s'imposent peu à peu : Marianne, le 14 juillet, La Marseillaise."], ["L'école pour tous", "En 1881 et 1882, les lois de Jules Ferry rendent l'école primaire publique gratuite et laïque, et l'instruction obligatoire de 6 à 13 ans, pour les filles et les garçons."], ["Libertés et inégalités", "La presse et les associations deviennent libres. Mais les femmes ne votent pas, et la France domine par la force de nombreux peuples dans ses colonies."]], "example": "Un enfant d'une famille pauvre peut désormais apprendre à lire sans que ses parents paient l'école.", "quiz": [["Quand la IIIe République est-elle proclamée ?", ["En 1789", "En 1870", "En 1958"], 1, "Elle est proclamée le 4 septembre 1870."], ["L'école primaire publique devient…", ["payante", "réservée aux garçons", "gratuite, laïque et obligatoire"], 2, "Ce sont les lois de 1881 et 1882."], ["Sous la IIIe République, les femmes…", ["ne votent pas", "votent", "dirigent les colonies"], 0, "Elles obtiennent ce droit en 1944."]]},
+{"title": "Les femmes et la conquête de leurs droits", "level": "CM2", "goal": "Situer les grandes étapes vers l'égalité entre les femmes et les hommes.", "body": [["Longtemps sans droits politiques", "En 1791, Olympe de Gouges réclame l'égalité des femmes et des hommes. Elle n'est pas écoutée : au XIXe siècle, seuls les hommes votent."], ["Voter enfin", "Les Françaises obtiennent le droit de vote en 1944. Elles votent pour la première fois en 1945."], ["Des droits conquis peu à peu", "Depuis 1965, une femme mariée peut travailler et ouvrir un compte en banque sans demander l'autorisation de son mari. L'égalité est inscrite dans la loi, mais il reste des écarts, par exemple de salaire."]], "example": "1791 : Olympe de Gouges écrit. 1944 : droit de vote. 1965 : compte en banque sans autorisation du mari.", "quiz": [["Qui réclame l'égalité des femmes dès 1791 ?", ["Olympe de Gouges", "Jean Moulin", "Jules Ferry"], 0, "Elle écrit la Déclaration des droits de la femme et de la citoyenne."], ["Les Françaises votent pour la première fois en…", ["1848", "1905", "1945"], 2, "Elles ont obtenu ce droit l'année précédente."], ["Que change la loi de 1965 ?", ["Les femmes obtiennent le droit de vote", "Une femme mariée peut ouvrir un compte sans l'accord de son mari", "L'école devient obligatoire"], 1, "C'est une étape vers l'indépendance."]]},
+{"title": "Lire une frise et étudier une source", "level": "CM2", "goal": "Se repérer dans le temps et interroger un document historique.", "body": [["Les repères", "Une frise chronologique place les événements dans l'ordre. Un siècle dure 100 ans : le XIXe siècle va de 1801 à 1900."], ["Les sources", "Lettres, photos, objets, bâtiments, journaux et témoignages sont des traces du passé. L'historien les compare."], ["Les bonnes questions", "Qui a produit le document ? Quand ? Pour qui ? Que montre-t-il, et que ne dit-il pas ? Une affiche de guerre, par exemple, cherche à convaincre."]], "example": "L'année 1889 appartient au XIXe siècle, car elle est comprise entre 1801 et 1900.", "quiz": [["À quel siècle appartient 1914 ?", ["Au XIXe", "Au XXe", "Au XXIe"], 1, "Le XXe siècle va de 1901 à 2000."], ["Laquelle est une source historique ?", ["Une lettre de soldat de 1916", "Un roman inventé hier", "Une prévision météo"], 0, "C'est une trace écrite de l'époque."], ["Pourquoi comparer plusieurs sources ?", ["Pour écrire plus long", "Parce que c'est plus joli", "Parce qu'une seule peut être incomplète ou orientée"], 2, "Chaque témoin a son point de vue."]]}
+],
+geo:[
+{"title": "Reliefs, fleuves et régions de France", "level": "CM2", "goal": "Se repérer sur une carte de France.", "body": [["Les reliefs", "Les grandes montagnes sont les Alpes, les Pyrénées, le Massif central, le Jura, les Vosges et les montagnes de Corse. Le mont Blanc est le plus haut sommet des Alpes."], ["Les fleuves", "La Loire est le plus long fleuve de France. La Seine, la Garonne, le Rhône et le Rhin sont aussi de grands fleuves. Un fleuve se jette dans la mer."], ["Les régions", "La France compte 18 régions : 13 en métropole, dont la Corse, et 5 outre-mer : Guadeloupe, Martinique, Guyane, La Réunion et Mayotte."]], "example": "La Loire prend sa source dans le Massif central et se jette dans l'océan Atlantique, près de Saint-Nazaire.", "quiz": [["Quel est le plus long fleuve de France ?", ["La Seine", "Le Rhône", "La Loire"], 2, "Elle mesure environ 1 000 km."], ["Combien de régions sont outre-mer ?", ["5", "13", "18"], 0, "Guadeloupe, Martinique, Guyane, La Réunion et Mayotte."], ["Un fleuve est un cours d'eau qui…", ["se jette toujours dans un lac", "se jette dans la mer", "ne coule qu'en hiver"], 1, "Une rivière se jette dans un autre cours d'eau."]]},
+{"title": "L'eau et l'énergie : d'où viennent-elles ?", "level": "CM2", "goal": "Suivre le trajet de l'eau et distinguer les sources d'énergie.", "body": [["L'eau potable", "L'eau est prélevée dans une nappe, un lac ou une rivière, traitée, stockée, puis envoyée par des tuyaux jusqu'au robinet."], ["Les eaux usées", "Après usage, l'eau part vers une station d'épuration ou une installation individuelle. Elle est nettoyée avant de retourner dans la nature."], ["Les énergies", "Le pétrole, le gaz et le charbon sont des énergies fossiles : elles s'épuisent et leur combustion réchauffe le climat. Le soleil, le vent et l'eau sont renouvelables. En France, l'électricité vient surtout du nucléaire."]], "example": "Rivière → usine de traitement → château d'eau → robinet → égout → station d'épuration → rivière.", "quiz": [["À quoi sert une station d'épuration ?", ["À nettoyer les eaux usées", "À produire du pétrole", "À vendre de l'eau en bouteille"], 0, "L'eau y est nettoyée avant de rejoindre la nature."], ["Quelle énergie est renouvelable ?", ["Le charbon", "Le gaz", "Le vent"], 2, "Il ne s'épuise pas quand on l'utilise."], ["Avant d'arriver au robinet, l'eau est…", ["salée", "traitée et contrôlée", "congelée"], 1, "Elle doit être potable."]]},
+{"title": "Habiter le monde : populations et inégalités", "level": "CM2", "goal": "Comprendre que l'on vit très différemment selon les lieux.", "body": [["Une population mal répartie", "La Terre compte plus de 8 milliards d'habitants. Ils sont nombreux en Asie, dans les vallées et près des côtes ; ils sont rares dans les déserts et les régions glacées."], ["Des villes qui grandissent", "Plus de la moitié des humains vivent en ville. Certaines métropoles dépassent 20 millions d'habitants, comme Tokyo ou Delhi."], ["Des inégalités", "L'accès à l'eau potable, à l'école, aux soins ou à Internet n'est pas le même partout, y compris à l'intérieur d'un même pays."]], "example": "Le Sahara est immense mais très peu peuplé ; la vallée du Nil est étroite mais très peuplée.", "quiz": [["La Terre compte plus de…", ["8 millions d'habitants", "8 milliards d'habitants", "80 milliards d'habitants"], 1, "Ce seuil a été franchi en 2022."], ["Où la population est-elle rare ?", ["Dans les déserts", "Dans les grandes vallées", "Dans les métropoles"], 0, "Le manque d'eau rend la vie difficile."], ["Une métropole est…", ["un petit village", "une forêt", "une très grande ville influente"], 2, "Elle concentre emplois, transports et services."]]}
+],
+emc:[
+{"title": "Voter et comprendre les institutions", "level": "CM2", "goal": "Savoir qui décide quoi, de la commune au pays.", "body": [["La commune", "Les habitants élisent un conseil municipal, qui élit le maire. La commune s'occupe par exemple des écoles maternelles et élémentaires."], ["Le pays", "Le Président de la République est élu pour cinq ans. Le gouvernement dirige la politique du pays. Le Parlement, formé de l'Assemblée nationale et du Sénat, vote les lois."], ["Le vote", "On vote à partir de 18 ans, si l'on est inscrit et si l'on a le droit de vote. Le vote est libre et secret, et chaque voix compte autant."]], "example": "L'isoloir permet de choisir son bulletin sans être vu.", "quiz": [["Qui vote les lois ?", ["Le Parlement", "Le maire", "Les juges"], 0, "Il réunit l'Assemblée nationale et le Sénat."], ["À partir de quel âge vote-t-on ?", ["16 ans", "18 ans", "21 ans"], 1, "C'est l'âge de la majorité."], ["Pourquoi un isoloir ?", ["Pour se reposer", "Pour compter les voix", "Pour voter en secret"], 2, "Personne ne doit influencer le choix."]]},
+{"title": "Refuser les discriminations", "level": "CM2", "goal": "Reconnaître une discrimination et savoir réagir.", "body": [["Définir", "Discriminer, c'est traiter quelqu'un moins bien à cause, par exemple, de son origine, de son sexe, de son handicap, de sa religion ou de son apparence."], ["Ce que dit la loi", "Les discriminations, le racisme et l'antisémitisme sont interdits et punis par la loi."], ["Agir", "On peut dire que l'on n'est pas d'accord, soutenir la personne et prévenir un adulte. On peut aussi vérifier que nos propres règles de jeu n'excluent personne."]], "example": "Dire « tu ne joues pas parce que tu es une fille » est une discrimination.", "quiz": [["Laquelle est une discrimination ?", ["Attendre son tour", "Refuser un élève à cause de son handicap", "Perdre un match"], 1, "Il est traité moins bien pour ce qu'il est."], ["Le racisme est…", ["une opinion comme une autre", "un jeu", "interdit par la loi"], 2, "La loi protège chaque personne."], ["Que peut faire un témoin ?", ["Soutenir la victime et prévenir un adulte", "Rire", "Partir sans rien dire"], 0, "Le soutien change beaucoup de choses."]]},
+{"title": "Être responsable sur Internet", "level": "CM2", "goal": "Protéger sa vie privée et respecter celle des autres.", "body": [["Ses données", "Nom, adresse, école, photos et mots de passe sont des informations personnelles. On ne les donne pas à un inconnu."], ["Le droit à l'image", "On demande l'accord d'une personne avant de publier sa photo. Pour un enfant, il faut aussi celui des parents."], ["En cas de problème", "On n'insiste pas, on ne répond pas aux insultes, on garde une preuve et on parle à un adulte. Le 3018 aide les jeunes victimes de violences en ligne."]], "example": "Avant de publier : est-ce vrai ? Est-ce gentil ? La personne est-elle d'accord ?", "quiz": [["Laquelle est une donnée personnelle ?", ["La capitale de l'Italie", "Une recette", "Ton adresse"], 2, "Elle permet de te retrouver."], ["Pour publier la photo d'un camarade, il faut…", ["son accord et celui de ses parents", "seulement une belle photo", "rien"], 0, "C'est le droit à l'image."], ["Quel numéro aide en cas de cyberharcèlement ?", ["Le 15", "Le 3018", "Le 18"], 1, "L'appel est gratuit et confidentiel."]]}
+],
+arts:[
+{"title": "L'art à travers le temps", "level": "CM2", "goal": "Situer quelques œuvres de la Préhistoire à aujourd'hui.", "body": [["Des origines au Moyen Âge", "Les grottes de Lascaux sont ornées d'animaux préhistoriques. Les Romains réalisent des mosaïques. Au Moyen Âge, les cathédrales reçoivent des vitraux."], ["De la Renaissance au XIXe siècle", "Léonard de Vinci peint « La Joconde » au début du XVIe siècle. Au XIXe, les impressionnistes comme Claude Monet peignent la lumière et l'instant."], ["Le XXe siècle et après", "Picasso déforme les figures, d'autres artistes deviennent abstraits. Photographie, cinéma, installations et art urbain élargissent l'idée d'œuvre."]], "example": "Monet a peint plusieurs fois la cathédrale de Rouen, à des heures différentes, pour montrer la lumière qui change.", "quiz": [["De quand datent les peintures de Lascaux ?", ["De la Préhistoire", "Du Moyen Âge", "Du XIXe siècle"], 0, "Elles ont environ 20 000 ans."], ["Que cherchent à peindre les impressionnistes ?", ["Des rois seulement", "La lumière et l'instant", "Des plans de machines"], 1, "Ils peignent souvent dehors."], ["Une œuvre abstraite…", ["est toujours une photo", "est forcément ancienne", "ne représente pas forcément un objet reconnaissable"], 2, "Les formes et les couleurs suffisent."]]},
+{"title": "Photographie, affiche et bande dessinée", "level": "CM2", "goal": "Comprendre comment une image attire et raconte.", "body": [["Le cadrage", "Le gros plan montre un détail ou une émotion ; le plan large montre le décor. La plongée regarde d'en haut, la contre-plongée d'en bas."], ["L'affiche", "Elle associe une image forte, peu de mots et un slogan. Elle veut informer ou convaincre."], ["La bande dessinée", "Les cases se lisent de gauche à droite et de haut en bas. Les bulles contiennent les paroles, les cartouches le récit."]], "example": "Pour montrer un personnage impressionnant, on le photographie d'en bas.", "quiz": [["Le gros plan sert à…", ["montrer tout le paysage", "montrer un détail ou une émotion", "cacher le sujet"], 1, "On s'approche du sujet."], ["Dans une bande dessinée, où sont les paroles ?", ["Dans les bulles", "Dans la marge", "Au dos"], 0, "Le récit est plutôt dans les cartouches."], ["Une bonne affiche contient…", ["un très long texte", "aucune image", "peu de mots et une image forte"], 2, "On doit la comprendre d'un coup d'œil."]]}
+],
+mus:[
+{"title": "Genres musicaux et grands compositeurs", "level": "CM2", "goal": "Reconnaître quelques genres et connaître des repères.", "body": [["La musique classique", "Vivaldi compose « Les Quatre Saisons », Mozart « La Flûte enchantée », Beethoven neuf symphonies. L'orchestre réunit cordes, vents et percussions."], ["Le jazz", "Né aux États-Unis au début du XXe siècle dans les communautés afro-américaines, il laisse une grande place à l'improvisation."], ["Des musiques du monde entier", "Chanson, rock, rap, reggae, musiques traditionnelles : chaque genre a ses instruments, ses rythmes et son histoire."]], "example": "Improviser, c'est inventer la musique au moment où on la joue.", "quiz": [["Qui a composé « Les Quatre Saisons » ?", ["Mozart", "Beethoven", "Vivaldi"], 2, "Ce sont des concertos pour violon."], ["Improviser, c'est…", ["inventer en jouant", "jouer très fort", "s'arrêter"], 0, "C'est fréquent dans le jazz."], ["Où est né le jazz ?", ["En Italie", "Aux États-Unis", "En Russie"], 1, "Notamment à La Nouvelle-Orléans."]]},
+{"title": "Lire et inventer une partition simple", "level": "CM2", "goal": "Coder des sons : hauteur, durée et intensité.", "body": [["La portée", "Une portée a cinq lignes. Plus une note est placée haut, plus le son est aigu."], ["Les durées", "Une ronde dure 4 temps, une blanche 2 temps, une noire 1 temps, une croche un demi-temps. Les silences comptent aussi."], ["Les nuances", "p (piano) : doucement ; f (forte) : fort ; crescendo : de plus en plus fort."]], "example": "Une blanche et deux noires remplissent une mesure de 4 temps : 2 + 1 + 1.", "quiz": [["Combien de temps dure une blanche ?", ["1", "2", "4"], 1, "Elle vaut deux noires."], ["Une note placée plus haut sur la portée est…", ["plus aiguë", "plus forte", "plus longue"], 0, "La position indique la hauteur."], ["Que signifie « p » ?", ["Plus vite", "Pause", "Doucement"], 2, "C'est l'abréviation de piano."]]}
+],
+eps:[
+{"title": "Savoir nager et se comporter près de l'eau", "level": "CM2", "goal": "Connaître les règles qui évitent la noyade.", "body": [["Avant d'entrer", "On se baigne dans une zone surveillée, avec un adulte. On entre progressivement et on vérifie la profondeur avant de sauter."], ["Se déplacer", "On s'allonge, on inspire hors de l'eau et on souffle dans l'eau. Si on est fatigué, on se met sur le dos et on respire calmement."], ["Réagir", "On n'essaie pas de sauver seul quelqu'un : on alerte, on appelle à l'aide et on lance un objet qui flotte."]], "example": "Drapeau vert : baignade surveillée. Jaune : baignade dangereuse mais surveillée. Rouge : baignade interdite.", "quiz": [["Que signifie un drapeau rouge ?", ["Baignade interdite", "Eau chaude", "Zone de jeux"], 0, "On ne se baigne pas."], ["Tu es fatigué dans l'eau. Que fais-tu ?", ["Je nage plus vite", "Je retiens mon souffle", "Je me mets sur le dos et je respire"], 2, "Flotter permet de récupérer."], ["Quelqu'un se noie. Que faire d'abord ?", ["Sauter seul", "Alerter un adulte ou les sauveteurs", "Prendre une photo"], 1, "On ne se met pas soi-même en danger."]]},
+{"title": "Danser, s'orienter, relever un défi", "level": "CM2", "goal": "Coopérer dans des activités d'expression et de nature.", "body": [["Danser", "On joue avec l'espace, la vitesse, l'énergie et les relations entre danseurs : unisson, canon, miroir."], ["S'orienter", "On oriente la carte vers le nord, on repère où l'on est, on choisit un chemin et on respecte l'heure de retour."], ["Se fixer un but", "On mesure, on note ses résultats et on se compare d'abord à soi-même."]], "example": "« En miroir » : un danseur bouge, l'autre reproduit face à lui comme un reflet.", "quiz": [["Danser à l'unisson, c'est…", ["chacun son tour", "faire le même mouvement en même temps", "rester immobile"], 1, "Le canon décale les départs."], ["Avant de partir en course d'orientation, il faut…", ["orienter la carte", "la plier en deux et la ranger", "courir au hasard"], 0, "On sait alors dans quelle direction aller."], ["Pour progresser, il est utile de…", ["se moquer des autres", "ne rien mesurer", "noter ses résultats"], 2, "On voit ses propres progrès."]]}
+],
+var:[
+{"title": "Grandir : la puberté", "level": "CM2", "goal": "Comprendre les changements du corps et des émotions.", "body": [["Quand ?", "La puberté commence le plus souvent entre 8 et 13 ans chez les filles et entre 9 et 14 ans chez les garçons. Chacun a son rythme."], ["Quels changements ?", "On grandit vite, des poils poussent, la peau et l'odeur changent. Les seins se développent et les règles arrivent chez les filles ; la voix devient plus grave chez les garçons. Les émotions peuvent être plus fortes."], ["Prendre soin de soi", "On se lave chaque jour, on dort assez et on peut poser toutes ses questions à un parent, à l'infirmière scolaire ou au médecin."]], "example": "Deux amis du même âge peuvent mesurer 20 cm de différence : c'est normal.", "quiz": [["La puberté commence…", ["le jour des 10 ans", "à un âge différent selon chacun", "seulement au lycée"], 1, "Chaque corps a son rythme."], ["À qui poser ses questions ?", ["À un adulte de confiance ou à un soignant", "À un inconnu en ligne", "À personne"], 0, "Aucune question n'est ridicule."], ["Pendant la puberté, les émotions…", ["disparaissent", "sont interdites", "peuvent être plus fortes"], 2, "C'est fréquent, et en parler aide."]]},
+{"title": "Filles et garçons : égaux et libres de choisir", "level": "CM2", "goal": "Repérer un stéréotype et le remettre en question.", "body": [["Un stéréotype", "C'est une idée toute faite sur un groupe : « les garçons ne pleurent pas », « les filles sont nulles en maths ». Elle est fausse et peut blesser."], ["Des choix libres", "Jeux, vêtements, sports et métiers n'appartiennent ni aux filles ni aux garçons."], ["Dans la vie de tous les jours", "On partage la cour, la parole et les tâches. Les moqueries sur le genre ne sont pas acceptables."]], "example": "Marie Curie a reçu deux prix Nobel, en physique et en chimie.", "quiz": [["« Les garçons ne pleurent pas » est…", ["une loi", "un fait prouvé", "un stéréotype"], 2, "Tout le monde ressent des émotions."], ["Qui peut devenir pilote ?", ["Une femme ou un homme", "Seulement un homme", "Seulement une femme"], 0, "Il faut la formation, pas un sexe."], ["Partager les tâches, c'est…", ["laisser tout à une personne", "répartir selon l'âge et les capacités", "ne rien faire"], 1, "Chacun participe."]]}
+],
+eng:[
+{"title": "La maison, la famille et la nourriture en anglais", "level": "CM2", "goal": "Employer there is / there are et du vocabulaire courant.", "body": [["Family", "Mother = mère ; father = père ; sister = sœur ; brother = frère ; grandmother = grand-mère."], ["Home", "Kitchen = cuisine ; bedroom = chambre ; bathroom = salle de bains. There is a table. There are four chairs."], ["Food", "Bread = pain ; cheese = fromage ; apple = pomme. I'm hungry = j'ai faim ; I'm thirsty = j'ai soif."]], "example": "There is a cat in the kitchen. = Il y a un chat dans la cuisine.", "quiz": [["« Kitchen » veut dire…", ["cuisine", "poulet", "chambre"], 0, "Poulet se dit chicken."], ["Complète : There … three apples.", ["is", "are", "am"], 1, "Three apples est au pluriel."], ["« I'm hungry » signifie…", ["J'ai soif", "J'ai sommeil", "J'ai faim"], 2, "Thirsty = avoir soif."]]},
+{"title": "Dire ce que l'on fait en ce moment en anglais", "level": "CM2", "goal": "Former le présent en be + -ing.", "body": [["La forme", "Sujet + am / is / are + verbe en -ing : I am reading, she is singing, they are playing."], ["L'usage", "On l'emploie pour une action en cours : Look! It's raining. Pour une habitude, on garde le présent simple : I play every day."], ["La question", "What are you doing? = Que fais-tu ? I'm drawing. = Je dessine."]], "example": "He plays football on Mondays. (habitude) / He is playing football now. (en ce moment)", "quiz": [["Complète : She … reading.", ["are", "am", "is"], 2, "Avec she, on emploie is."], ["« Now » indique plutôt…", ["un souvenir", "une action en cours", "une habitude"], 1, "Now = maintenant."], ["« What are you doing? » veut dire…", ["Que fais-tu ?", "Où vas-tu ?", "Qui es-tu ?"], 0, "On répond avec I'm … -ing."]]},
+{"title": "Découvrir les pays anglophones", "level": "CM2", "goal": "Connaître des lieux, des fêtes et des habitudes.", "body": [["Le Royaume-Uni", "Il réunit l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord. Sa capitale est London. Son drapeau est l'Union Jack."], ["D'autres pays", "On parle anglais aux États-Unis (capitale : Washington, D.C.), en Irlande, au Canada, en Australie et dans de nombreux autres pays."], ["Des fêtes", "Halloween : 31 October. Christmas : 25 December. Thanksgiving, aux États-Unis : le quatrième jeudi de novembre."]], "example": "Au Royaume-Uni, on roule à gauche et on paie en pounds (livres).", "quiz": [["Quelle est la capitale des États-Unis ?", ["New York", "Washington, D.C.", "London"], 1, "New York est la plus grande ville."], ["L'Écosse fait partie…", ["du Royaume-Uni", "des États-Unis", "du Canada"], 0, "Avec l'Angleterre, le pays de Galles et l'Irlande du Nord."], ["« Christmas » est…", ["Pâques", "l'été", "Noël"], 2, "Easter = Pâques."]]}
+]
+}).forEach(([id,lessons])=>courses.find(c=>c.id===id).lessons.push(...lessons));
 
 const cpCurriculum=[
 {id:"cp-fr-sons",subject:"Français",icon:"📖",title:"Entendre et repérer les sons",goal:"Identifier un son dans un mot et le relier à son écriture.",body:["Écoute le mot « moto ». Tu entends le son /m/ au début.","Un même son peut s'écrire avec une ou plusieurs lettres. On apprend progressivement les correspondances entre les sons et les lettres.","Dis le mot lentement, repère les sons, puis observe les lettres qui les codent."],quiz:[["Quel mot commence par le son /f/ ?",["vélo","feuille","bateau"],1,"« Feuille » commence par le son /f/."],["Dans « lune », quel son entends-tu au début ?",["/l/","/m/","/s/"],0,"Le premier son de lune est /l/."]]},
@@ -4902,7 +4942,16 @@ const exerciseNotions=[
    ["Ils … à pied. (venir)","viendront","Radical viendr-.","Ils viendront."],
    ["Elle … la mer pour la première fois. (voir)","verra","Le radical comporte deux r.","Radical verr- : elle verra."],
    ["Tu … entrer sans frapper. (pouvoir)","pourras","Le radical comporte deux r.","Radical pourr- : tu pourras."],
-   ["Nous … au marché. (aller)","irons","Le radical ne ressemble pas du tout à l'infinitif : ir-.","Radical ir- : nous irons."]]}]},
+   ["Nous … au marché. (aller)","irons","Le radical ne ressemble pas du tout à l'infinitif : ir-.","Radical ir- : nous irons."]]},
+  {id:"tps-5",icon:"🎯",title:"Verbes difficiles, temps mêlés",goal:"Repérer l'indice de temps, puis choisir la bonne forme.",items:[
+   ["En ce moment, vous … un schéma. (faire)", "faites", "Ce verbe n'a pas la terminaison -ez au présent.", "Vous faites, vous dites, vous êtes : trois exceptions."],
+   ["Autrefois, nous … nos lettres à la plume. (écrire)", "écrivions", "Pars de « nous écrivons ».", "Imparfait : écriv- + -ions."],
+   ["La semaine prochaine, il … beau. (faire)", "fera", "Le radical change au futur.", "Je ferai, il fera, nous ferons."],
+   ["En ce moment, ils … leur manteau. (mettre)", "mettent", "Le pluriel garde les deux t.", "Il met, ils mettent."],
+   ["Demain, vous … votre carte. (recevoir)", "recevrez", "Au futur, on entend « -vrez ».", "Recevoir : je recevrai, vous recevrez."],
+   ["Chaque été, nous … les fraises du jardin. (cueillir, imparfait)", "cueillions", "Le radical est cueill-.", "Cueill- + -ions : le i de la terminaison s'écrit même si on l'entend mal."],
+   ["En ce moment, je … mes affaires. (chercher)", "cherche", "Verbe en -er, première personne.", "Je cherche, sans s."],
+   ["Dans dix ans, tu … conduire. (savoir)", "sauras", "Au futur, le radical est saur-.", "Je saurai, tu sauras."]]}]},
  {id:"recit",subject:"fr",icon:"🏰",title:"Passé simple et plus-que-parfait",lessons:["Le passé simple et le plus-que-parfait","Comprendre les valeurs des temps dans le discours et le récit"],series:[
   {id:"rec-1",icon:"🔎",title:"Reconnaître les temps du récit",goal:"Distinguer imparfait, passé simple et plus-que-parfait.",items:[
    ["« Soudain, la porte s'ouvrit. » Quel est le temps du verbe ?",["Passé simple","Imparfait","Présent"],"« S'ouvrit » est au passé simple. L'imparfait serait « s'ouvrait »."],
@@ -4930,7 +4979,16 @@ const exerciseNotions=[
    ["Tu … tes clés. (perdre)","avais perdu","Avoir à l'imparfait avec « tu ».","Tu avais perdu."],
    ["Mes sœurs … de bonne heure. (arriver)","étaient arrivées","Arriver se conjugue avec être : le sujet est féminin pluriel.","Elles étaient arrivées."],
    ["Vous … un beau dessin. (faire)","aviez fait","Avoir à l'imparfait avec « vous ».","Vous aviez fait."],
-   ["Le chat … du toit. (tomber)","était tombé","Tomber se conjugue avec être.","Il était tombé."]]}]},
+   ["Le chat … du toit. (tomber)","était tombé","Tomber se conjugue avec être.","Il était tombé."]]},
+  {id:"rec-4",icon:"📜",title:"Le récit au complet",goal:"Choisir entre passé simple, imparfait et plus-que-parfait.",items:[
+   ["« Il … (lire) tranquillement quand on sonna. »", ["lisait", "lut", "avait lu"], "L'action était en train de se dérouler : imparfait."],
+   ["« Tout à coup, la branche … (se casser). »", ["se cassa", "se cassait", "s'était cassée la veille"], "Une action soudaine se met au passé simple."],
+   ["« Il ne trouva pas sa clé : il l'… (oublier) chez lui. »", ["avait oubliée", "oublia", "oubliait"], "L'oubli a eu lieu avant : plus-que-parfait."],
+   ["« La vieille maison … (se dresser) au bord du lac. »", ["se dressait", "se dressa", "s'était dressée"], "Une description se fait à l'imparfait."],
+   ["Ils … la clé sous la pierre. (prendre, passé simple)", "prirent", "Il prit, ils…", "Prendre : il prit, ils prirent."],
+   ["Elle … la porte sans bruit. (ouvrir, passé simple)", "ouvrit", "Même terminaison que « elle finit ».", "Ouvrir : elle ouvrit, ils ouvrirent."],
+   ["Il … courir vers la forêt. (vouloir, passé simple)", "voulut", "Terminaison en -ut.", "Vouloir : il voulut, ils voulurent."],
+   ["Elles … longtemps. (attendre, plus-que-parfait)", "avaient attendu", "Auxiliaire à l'imparfait + participe passé.", "Avec avoir, pas d'accord avec le sujet."]]}]},
  {id:"modes",subject:"fr",icon:"📣",title:"Impératif et conditionnel présent",lessons:["L'impératif et le conditionnel présent","Conjuguer les temps et les modes étudiés en CM2"],series:[
   {id:"mod-1",icon:"📣",title:"Donner un ordre ou un conseil",goal:"Écrire l'impératif présent, sans sujet.",items:[
    ["Tu écoutes la consigne. → … la consigne !","écoute","À l'impératif, un verbe en -er perd une lettre avec « tu ».","Écoute ! Pas de -s pour les verbes en -er."],
@@ -4958,7 +5016,16 @@ const exerciseNotions=[
    ["Pourquoi dit-on « Je voudrais du pain » plutôt que « Je veux du pain » ?",["Pour être poli","Pour parler du passé","Pour donner un ordre"],"Le conditionnel adoucit la demande."],
    ["Quelle phrase est à l'impératif ?",["Ferme la porte.","Tu fermes la porte.","Il faut fermer la porte."],"Verbe conjugué sans sujet exprimé : impératif."],
    ["Complète : « … ta chambre ! »",["Range","Ranges","Ranger"],"À l'impératif, un verbe en -er n'a pas de -s avec la personne « tu »."],
-   ["À combien de personnes se conjugue l'impératif ?",["Trois","Six","Une"],"Seulement tu, nous et vous : range, rangeons, rangez."]]}]},
+   ["À combien de personnes se conjugue l'impératif ?",["Trois","Six","Une"],"Seulement tu, nous et vous : range, rangeons, rangez."]]},
+  {id:"mod-4",icon:"🎭",title:"Ordres, conseils et hypothèses",goal:"Écrire sans se tromper de terminaison.",items:[
+   ["Tu manges doucement. → … doucement !", "mange", "À l'impératif, les verbes en -er perdent une lettre.", "Mange ! Mais on écrit « manges-en »."],
+   ["Tu ne cours pas. → Ne … pas !", "cours", "Ce verbe garde sa lettre finale.", "Courir, 3e groupe : cours !"],
+   ["Vous êtes à l'heure. → … à l'heure !", "soyez", "Pense à « sois ».", "Être : sois, soyons, soyez."],
+   ["Si j'étais un oiseau, je … au-dessus de la mer. (voler)", "volerais", "Conditionnel : l'infinitif + -ais.", "Je volerais, avec -ais."],
+   ["Si nous avions une tente, nous … dehors. (dormir)", "dormirions", "Conditionnel, première personne du pluriel : -ions.", "Dormir- + -ions."],
+   ["Quelle phrase est correcte ?", ["Si je pouvais, je viendrais.", "Si je pourrais, je viendrais.", "Si je pouvais, je venais demain."], "Après « si », on emploie l'imparfait, jamais le conditionnel."],
+   ["« Tu devrais dormir plus tôt. » Le conditionnel exprime…", ["un conseil", "un ordre strict", "un fait passé"], "C'est plus doux que « Tu dois dormir »."],
+   ["Dans une recette, « Mélanger la farine et le sucre » est…", ["à l'infinitif", "à l'impératif", "au futur"], "On peut aussi écrire à l'impératif : « Mélangez »."]]}]},
  {id:"homophones",subject:"fr",icon:"👂",title:"Homophones grammaticaux",lessons:["Les homophones grammaticaux"],series:[
   {id:"hom-1",icon:"🔁",title:"a/à, et/est, son/sont, on/ont",goal:"Remplacer le mot pour vérifier.",items:[
    ["Mon oncle … acheté un vélo … Nantes.",["a … à","à … a","a … a"],"« Avait acheté » fonctionne : a. « Avait Nantes » ne fonctionne pas : à."],
@@ -4995,7 +5062,16 @@ const exerciseNotions=[
    ["Papa a … la voiture. (laver)","lavé","Essaie : « il a vendre » ou « il a vendu » ?","« Vendu » fonctionne : -é."],
    ["Merci de … le chat. (caresser)","caresser","Après « de », essaie « vendre ».","Après une préposition : infinitif en -er."],
    ["Demain, vous … un nouveau jeu. (essayer)","essayerez|essaierez","« Demain » : c'est le futur avec « vous ».","Futur avec « vous » : essayerez ou essaierez, les deux sont justes."],
-   ["Je l'ai vu … dans la cour. (jouer)","jouer","Essaie : « je l'ai vu vendre » ou « vu vendu » ?","« Vendre » fonctionne : -er."]]}]},
+   ["Je l'ai vu … dans la cour. (jouer)","jouer","Essaie : « je l'ai vu vendre » ou « vu vendu » ?","« Vendre » fonctionne : -er."]]},
+  {id:"hom-5",icon:"🌀",title:"Homophones : le grand mélange",goal:"Remplacer pour vérifier avant d'écrire.",items:[
+   ["Elle ne sait pas … aller. (ou / où)", "où", "On parle d'un lieu.", "Où, avec accent, indique le lieu."],
+   ["Elle range … chambre … midi.", ["sa / à", "ça / a", "sa / a"], "« Sa » = la sienne ; « à » devant une heure."],
+   ["… m'est égal ! (sa / ça)", "ça", "Remplace par « cela ».", "Ça = cela."],
+   ["Il est parti … dire au revoir. (sans / s'en)", "sans", "Le contraire de « avec ».", "Sans dire = en ne disant pas."],
+   ["Elle … va demain. (sans / s'en)", "s'en", "Conjugue avec « je » : je m'en…", "Je m'en vais, elle s'en va."],
+   ["J'ai … soif que je bois deux verres. (tant / temps / t'en)", "tant", "Remplace par « tellement ».", "Tant = tellement ; le temps passe ; tu t'en vas."],
+   ["Il n'est pas … grand que toi. (si / s'y)", "si", "Remplace par « aussi ».", "S'y se trouve devant un verbe : il s'y rend."],
+   ["Il … a plus de pain. (ni / n'y)", "n'y", "Pense à « il y a », avec une négation.", "N'y = ne + y. « Ni » relie : ni sel ni poivre."]]}]},
  {id:"accordsgn",subject:"fr",icon:"🧶",title:"Accords dans le groupe nominal",lessons:["Accords dans le groupe nominal","Maîtriser la chaîne des accords dans le groupe nominal"],series:[
   {id:"gn-1",icon:"👥",title:"Le pluriel des noms",goal:"Écrire les pluriels réguliers et les exceptions.",items:[
    ["un cheval → des …","chevaux","Les noms en -al changent de terminaison.","-al devient -aux : chevaux."],
@@ -5023,7 +5099,16 @@ const exerciseNotions=[
    ["une jupe et une veste … (vert)","vertes","L'adjectif décrit les deux noms.","Deux noms féminins : féminin pluriel, vertes."],
    ["un pull et une écharpe … (chaud)","chauds","Un masculin et un féminin ensemble : quel accord ?","Masculin pluriel : chauds."],
    ["de … amies (vieux)","vieilles","Au singulier : une vieille amie.","Féminin pluriel : vieilles."],
-   ["des yeux … (marron)","marron","Cet adjectif de couleur vient d'un nom.","Marron et orange, qui viennent de noms, restent invariables."]]}]},
+   ["des yeux … (marron)","marron","Cet adjectif de couleur vient d'un nom.","Marron et orange, qui viennent de noms, restent invariables."]]},
+  {id:"gn-4",icon:"🧵",title:"Accords : cas pièges",goal:"Vérifier le genre, le nombre et la place de l'adjectif.",items:[
+   ["des chemises … (orange)", "orange", "Certaines couleurs viennent d'un nom de fruit.", "Orange et marron restent invariables."],
+   ["des rubans … (rose)", "roses", "Cette couleur est une exception.", "Rose, mauve et fauve s'accordent."],
+   ["des robes … (bleu foncé)", ["bleu foncé", "bleues foncées", "bleus foncés"], "Une couleur formée de deux mots reste invariable."],
+   ["des chevaux … (brutal)", "brutaux", "Pluriel de la plupart des adjectifs en -al.", "Brutal, brutaux."],
+   ["des combats … (naval)", "navals", "C'est une exception des adjectifs en -al.", "Navals, fatals, finals, banals font exception (finals ou finaux)."],
+   ["une réponse … (net)", "nette", "On double la consonne finale.", "Net, nette."],
+   ["une boisson … (frais)", "fraîche", "Le féminin change la fin du mot.", "Frais, fraîche."],
+   ["un chou → des …", "choux", "Il fait partie des sept noms en -ou particuliers.", "Bijou, caillou, chou, genou, hibou, joujou, pou."]]}]},
  {id:"accordsv",subject:"fr",icon:"🎯",title:"Accord du verbe et du participe",lessons:["Le sujet et le verbe","Les accords sujet-verbe difficiles","Accorder le verbe avec un sujet éloigné","Accorder le sujet et le verbe dans les cas complexes","Étudier les accords dans la phrase"],series:[
   {id:"sv-1",icon:"🔎",title:"Trouver le vrai sujet",goal:"Ne pas se laisser tromper par le nom le plus proche.",items:[
    ["« Le chien des voisins aboie. » Quel mot commande l'accord du verbe ?",["chien","voisins","des"],"C'est le chien qui aboie. « Des voisins » complète le nom."],
@@ -5051,7 +5136,16 @@ const exerciseNotions=[
    ["Elles ont … toute la soirée. (danser)","dansé","Y a-t-il un COD ?","Pas de COD, et avec avoir on n'accorde pas avec le sujet : dansé."],
    ["La tarte que vous avez … est brûlée. (faire)","faite","Vous avez fait quoi ?","« Que » reprend « la tarte » : faite."],
    ["Les photos ? Nous les avons … (prendre)","prises","« Les » remplace quel nom ?","« Les » reprend « les photos » : prises."],
-   ["Marie a … ses clés. (perdre)","perdu","Le COD « ses clés » est-il avant ou après ?","Il est après : pas d'accord."]]}]},
+   ["Marie a … ses clés. (perdre)","perdu","Le COD « ses clés » est-il avant ou après ?","Il est après : pas d'accord."]]},
+  {id:"sv-4",icon:"🔗",title:"Accords difficiles",goal:"Trouver ce qui commande l'accord, même loin.",items:[
+   ["Les oiseaux que j'observe … tôt. (partir, présent)", "partent", "Qui part ? Pas « je ».", "Sujet : les oiseaux."],
+   ["Mon chat, comme mes chiens, … la pluie. (détester, présent)", ["déteste", "détestent"], "Le groupe entre virgules ne change pas le sujet : mon chat."],
+   ["Ni bruit ni lumière ne … ici. (passer, présent)", ["passent", "passes", "passez"], "Avec « ni… ni… », le verbe se met le plus souvent au pluriel."],
+   ["Chacun … sa place. (choisir, présent)", "choisit", "« Chacun » est au singulier.", "Chacun choisit."],
+   ["Beaucoup de gens … ce film. (aimer, présent)", "aiment", "On pense à plusieurs personnes.", "Après « beaucoup de + nom pluriel », le verbe est au pluriel."],
+   ["Toi et moi … le même âge. (avoir, présent)", "avons", "Remplace par un seul pronom.", "Toi et moi = nous."],
+   ["Les fleurs sont … par les enfants. (arroser)", "arrosées", "Avec être, on accorde avec le sujet.", "Les fleurs : féminin pluriel."],
+   ["La lettre et le colis sont … (arriver)", "arrivés", "Un nom féminin et un nom masculin ensemble…", "Le masculin pluriel est la règle scolaire habituelle."]]}]},
  {id:"fonctions",subject:"fr",icon:"🔬",title:"Les fonctions dans la phrase",lessons:["Les compléments du verbe","Les compléments circonstanciels","L'attribut du sujet","Identifier les constituants principaux de la phrase"],series:[
   {id:"fon-1",icon:"🎯",title:"COD ou COI ?",goal:"Regarder s'il y a une préposition.",items:[
    ["« Lina raconte une histoire. » Quelle est la fonction de « une histoire » ?",["COD","COI","Attribut du sujet"],"Lina raconte quoi ? Une histoire, sans préposition : COD."],
@@ -5079,7 +5173,16 @@ const exerciseNotions=[
    ["« Elle devient une grande nageuse. » « Une grande nageuse » est…",["attribut du sujet","COD","COI"],"Après « devenir », le groupe nominal décrit le sujet."],
    ["« Les rues restent … » Quelle forme convient ?",["désertes","déserte","déserts"],"L'attribut s'accorde avec « les rues » : féminin pluriel."],
    ["« Il reste à la maison. » « À la maison » est…",["un complément de lieu","un attribut du sujet","un COD"],"Il est où ? Le groupe indique un lieu, il ne décrit pas le sujet."],
-   ["Dans quelle phrase y a-t-il un attribut ?",["Ce gâteau paraît délicieux.","Ce gâteau contient des noix.","Ce gâteau cuit doucement."],"« Délicieux » décrit le gâteau, avec le verbe d'état « paraître »."]]}]},
+   ["Dans quelle phrase y a-t-il un attribut ?",["Ce gâteau paraît délicieux.","Ce gâteau contient des noix.","Ce gâteau cuit doucement."],"« Délicieux » décrit le gâteau, avec le verbe d'état « paraître »."]]},
+  {id:"fon-4",icon:"🧩",title:"Analyser une phrase entière",goal:"Poser les bonnes questions autour du verbe.",items:[
+   ["« Ce matin, Lucie offre des fleurs à sa mère. » Quel est le COD ?", ["des fleurs", "à sa mère", "ce matin"], "Elle offre quoi ? Des fleurs."],
+   ["« Ce matin, Lucie offre des fleurs à sa mère. » « À sa mère » est…", ["COI", "COD", "complément de lieu"], "Elle offre à qui ? Certains l'appellent complément d'objet second."],
+   ["« Dans la cour jouent des enfants. » « Des enfants » est…", ["le sujet", "le COD", "l'attribut"], "C'est le sujet inversé : ce sont des enfants qui jouent."],
+   ["« Les élèves sont attentifs. » « Attentifs » est…", ["attribut du sujet", "COD", "épithète"], "Il est relié au sujet par le verbe être."],
+   ["« Les élèves attentifs réussissent. » « Attentifs » est…", ["épithète du nom « élèves »", "attribut du sujet", "COD"], "Il est placé dans le groupe nominal, sans verbe entre les deux."],
+   ["« Je pense à lui. » Quel mot est le COI ?", ["à lui", "je", "pense"], "Je pense à qui ?"],
+   ["« Il mange le midi. » « Le midi » répond à…", ["quand ?", "quoi ?", "qui ?"], "Il ne mange pas le midi : c'est un complément de temps."],
+   ["« Nous les avons vus au stade. » Que désigne « les » ?", ["le COD, placé avant le verbe", "le sujet", "un déterminant"], "Nous avons vu qui ? « Les »."]]}]},
  {id:"classes",subject:"fr",icon:"🏷️",title:"Classes de mots et pronoms",lessons:["Les classes grammaticales","Différencier les principales classes de mots","Les pronoms personnels sujets et compléments","Le complément du nom et les expansions"],series:[
   {id:"cla-1",icon:"🏷️",title:"Quelle est la classe du mot ?",goal:"Observer le mot dans sa phrase, car il peut changer de classe.",items:[
    ["« Il ferme la porte. » « Ferme » est…",["un verbe","un nom","un adjectif"],"On peut dire « il fermait » : c'est un verbe."],
@@ -5107,7 +5210,16 @@ const exerciseNotions=[
    ["Complète : « la maison … j'habite »",["où","que","qui"],"Le pronom relatif « où » indique le lieu."],
    ["Complète : « l'oiseau … chante »",["qui","que","où"],"« Qui » est sujet du verbe chante."],
    ["Quel est le nom noyau ? « le vieux portail de la maison abandonnée »",["portail","maison","vieux"],"Tout le reste précise « portail »."],
-   ["Dans « une tasse à café », à quoi sert « à café » ?",["Il dit l'usage de la tasse","Il dit ce que contient toujours la tasse","Il dit la couleur de la tasse"],"Une tasse à café sert au café ; une tasse de café en contient."]]}]},
+   ["Dans « une tasse à café », à quoi sert « à café » ?",["Il dit l'usage de la tasse","Il dit ce que contient toujours la tasse","Il dit la couleur de la tasse"],"Une tasse à café sert au café ; une tasse de café en contient."]]},
+  {id:"cla-4",icon:"🗂️",title:"Déterminants, pronoms et mots invariables",goal:"Regarder ce que le mot accompagne ou remplace.",items:[
+   ["Dans « cette maison », « cette » est…", ["un déterminant démonstratif", "un déterminant possessif", "un pronom"], "Il montre la maison."],
+   ["Dans « ma maison », « ma » est…", ["un déterminant possessif", "un déterminant démonstratif", "un article"], "Il indique à qui est la maison."],
+   ["« Le mien est rouge. » « Le mien » est…", ["un pronom possessif", "un déterminant possessif", "un adjectif"], "Il remplace un nom."],
+   ["Quel mot est une conjonction de coordination ?", ["donc", "quand", "très"], "Mais, ou, et, donc, or, ni, car."],
+   ["Quel mot est une préposition ?", ["chez", "elle", "joli"], "Chez, dans, pour, sans, avec… introduisent un complément."],
+   ["Quel mot est un adverbe ?", ["souvent", "fenêtre", "courir"], "L'adverbe est invariable et précise un verbe, un adjectif ou un autre adverbe."],
+   ["« Le rire de Zoé est contagieux. » « Rire » est…", ["un nom", "un verbe conjugué", "un adjectif"], "Il est précédé d'un déterminant : le rire."],
+   ["« Qui a crié ? » « Qui » est…", ["un pronom interrogatif", "un déterminant", "un adverbe"], "Il sert à poser une question sur une personne."]]}]},
  {id:"phrases",subject:"fr",icon:"💬",title:"Phrases simples et complexes",lessons:["La phrase simple et la phrase complexe","Types et formes de phrases","Analyser la phrase complexe","Comprendre les relations logiques dans un texte"],series:[
   {id:"phr-1",icon:"💬",title:"Types et formes",goal:"Reconnaître et transformer une phrase.",items:[
    ["« Quel beau dessin ! » Cette phrase est…",["exclamative","interrogative","injonctive"],"Elle exprime un sentiment et finit par un point d'exclamation."],
@@ -5135,7 +5247,16 @@ const exerciseNotions=[
    ["… , casse les œufs ; ensuite, ajoute le sucre.",["D'abord","Enfin","Pourtant"],"C'est la première étape."],
    ["« Malgré la pluie, ils jouent dehors. » « Malgré » exprime…",["une opposition","une cause","un but"],"On s'attendrait à ce qu'ils rentrent."],
    ["« Grâce à toi, j'ai réussi. » « Grâce à » exprime…",["une cause positive","une conséquence","une opposition"],"On emploie « à cause de » pour une cause négative."],
-   ["Je n'ai pas faim … j'ai déjà mangé.",["car","donc","mais"],"« Car » introduit l'explication."]]}]},
+   ["Je n'ai pas faim … j'ai déjà mangé.",["car","donc","mais"],"« Car » introduit l'explication."]]},
+  {id:"phr-4",icon:"🏗️",title:"Construire et transformer",goal:"Passer d'une phrase à l'autre sans changer le sens.",items:[
+   ["Quelle phrase réunit « Il pleut. Je prends un parapluie. » ?", ["Je prends un parapluie parce qu'il pleut.", "Je prends un parapluie, mais il pleut.", "Il pleut parce que je prends un parapluie."], "La pluie est la cause."],
+   ["« Le chat poursuit la souris. » À la voix passive :", ["La souris est poursuivie par le chat.", "La souris poursuit le chat.", "Le chat est poursuivi par la souris."], "Le sens reste le même : c'est toujours le chat qui poursuit."],
+   ["« Je lis un livre. Ce livre raconte un voyage. » Avec « qui » :", ["Je lis un livre qui raconte un voyage.", "Je lis un livre qui je raconte.", "Je lis qui raconte un livre."], "« Qui » remplace « ce livre », sujet du second verbe."],
+   ["Quelle phrase est une phrase nominale ?", ["Départ du train à midi.", "Le train part à midi.", "Partez à midi."], "Elle n'a pas de verbe conjugué."],
+   ["Mets à la forme négative : « J'ai tout vu. »", ["Je n'ai rien vu.", "Je n'ai pas tout vu rien.", "J'ai rien vu."], "« Tout » a pour contraire « rien ». Il faut aussi « ne »."],
+   ["« Où habites-tu ? » est une question…", ["ouverte : on ne peut pas répondre par oui ou non", "fermée : on répond par oui ou non", "sans réponse possible"], "Il faut donner un lieu."],
+   ["Combien de propositions dans « Je crois qu'il viendra si tu l'invites » ?", "3", "Compte les verbes conjugués.", "Crois, viendra, invites : trois propositions."],
+   ["« Bien qu'il soit petit, il court vite. » « Bien que » exprime…", ["une opposition", "une cause", "un but"], "On s'attendrait au contraire."]]}]},
  {id:"vocab",subject:"fr",icon:"📚",title:"Vocabulaire et sens des mots",lessons:["Synonymes, antonymes et familles de mots ; polysémie et sens en contexte","Polysémie et sens des mots en contexte","Construire un réseau de vocabulaire","Enrichir le vocabulaire et choisir le mot juste"],series:[
   {id:"voc-1",icon:"🧱",title:"Préfixes, suffixes, familles",goal:"Comprendre comment les mots sont construits.",items:[
    ["Quel préfixe donne le contraire de « lisible » ?",["il-","in-","im-"],"Devant un l, in- devient il- : illisible."],
@@ -5163,7 +5284,16 @@ const exerciseNotions=[
    ["Quel mot appartient au champ lexical de la peur ?",["effroi","éclat","festin"],"L'effroi est une très grande peur."],
    ["Du moins fort au plus fort :",["frais, froid, glacial","glacial, froid, frais","froid, frais, glacial"],"L'intensité augmente à chaque mot."],
    ["Quel mot est du langage familier ?",["bouquin","livre","ouvrage"],"Bouquin est familier, livre est courant, ouvrage est soutenu."],
-   ["Quel verbe est le plus précis pour « parler tout bas » ?",["chuchoter","crier","répondre"],"Chuchoter : parler à voix basse."]]}]},
+   ["Quel verbe est le plus précis pour « parler tout bas » ?",["chuchoter","crier","répondre"],"Chuchoter : parler à voix basse."]]},
+  {id:"voc-4",icon:"🧠",title:"Racines, expressions et niveaux de langue",goal:"Déduire le sens d'un mot nouveau.",items:[
+   ["« Hydro » veut dire eau. Une centrale hydroélectrique produit de l'électricité grâce…", ["à l'eau", "au vent", "au soleil"], "Hydravion et hydrater ont la même racine."],
+   ["« Bio » veut dire vie. La biologie étudie…", ["les êtres vivants", "les livres", "les roches"], "-logie veut dire « étude »."],
+   ["« Chrono » veut dire temps. Un texte chronologique…", ["suit l'ordre du temps", "parle de sport", "est très court"], "Un chronomètre mesure le temps."],
+   ["« Poser un lapin » signifie…", ["ne pas venir à un rendez-vous", "offrir un animal", "courir vite"], "C'est une expression familière."],
+   ["« Avoir la main verte » signifie…", ["être doué pour le jardinage", "être malade", "peindre"], "C'est le sens figuré."],
+   ["Quel mot est du langage soutenu ?", ["une demeure", "une baraque", "une maison"], "Baraque est familier, maison est courant."],
+   ["Quel mot est un antonyme de « rapidement » ?", ["lentement", "vite", "promptement"], "Vite et promptement sont des synonymes."],
+   ["Dans « arboriculture », on reconnaît « arbre ». L'arboriculteur…", ["cultive des arbres", "élève des abeilles", "construit des bateaux"], "L'apiculteur, lui, élève des abeilles."]]}]},
  {id:"entiers",subject:"math",icon:"🔢",title:"Grands nombres",lessons:["Les grands nombres","Écrire et décomposer les grands nombres entiers"],series:[
   {id:"ent-1",icon:"✍️",title:"Lire, écrire, décomposer",goal:"Aller jusqu'aux centaines de millions.",items:[
    ["Écris en chiffres : quatre millions vingt mille six.","4 020 006","Trois classes : millions, mille, unités. Complète avec des zéros.","4 millions, 020 mille, 006 : 4 020 006.","4e6+20*1e3+6"],
@@ -5182,7 +5312,16 @@ const exerciseNotions=[
    ["Arrondis 7 860 000 au million le plus proche.","8 000 000","Regarde le chiffre des centaines de mille.","860 mille dépasse la moitié d'un million : 8 000 000.","Math.round(7.86)*1e6"],
    ["Entre quels millions se trouve 12 405 000 ?",["12 000 000 et 13 000 000","11 000 000 et 12 000 000","12 400 000 et 12 500 000"],"Il y a 12 millions entiers. Le dernier encadrement est à la centaine de mille."],
    ["25 000 × 100 = …","2 500 000","Chaque chiffre avance de deux rangs.","25 000 × 100 = 2 500 000.","25000*100"],
-   ["Quel nombre est au milieu de 1 000 000 et 2 000 000 ?","1 500 000","Ajoute la moitié de l'écart.","1 000 000 + 500 000 = 1 500 000.","(1e6+2e6)/2"]]}]},
+   ["Quel nombre est au milieu de 1 000 000 et 2 000 000 ?","1 500 000","Ajoute la moitié de l'écart.","1 000 000 + 500 000 = 1 500 000.","(1e6+2e6)/2"]]},
+  {id:"ent-3",icon:"🏙️",title:"Grands nombres en situation",goal:"Utiliser les grands nombres dans un problème.",items:[
+   ["Une ville a 208 500 habitants. Elle en gagne 11 500. Combien en a-t-elle ?", "220 000", "Ajoute d'abord les 500.", "208 500 + 11 500 = 220 000.", "208500+11500"],
+   ["Écris en chiffres : neuf millions trois cent mille sept.", "9 300 007", "Remplis chaque classe de trois chiffres.", "9 | 300 | 007.", "9300007"],
+   ["Combien y a-t-il de centaines en tout dans 45 800 ?", "458", "Combien de paquets de 100 ?", "45 800 ÷ 100 = 458.", "45800/100"],
+   ["Quel nombre vient juste après 7 099 999 ?", "7 100 000", "Ajoute 1 et fais les retenues.", "7 099 999 + 1 = 7 100 000.", "7099999+1"],
+   ["1 milliard, c'est combien de millions ?", "1 000", "Un cran au-dessus des millions.", "1 000 000 000 = 1 000 × 1 000 000.", "1000000000/1000000"],
+   ["(5 × 1 000 000) + (3 × 10 000) + (8 × 10) = …", "5 030 080", "Attention aux rangs vides.", "5 000 000 + 30 000 + 80.", "5*1000000+3*10000+8*10"],
+   ["Du plus grand au plus petit :", ["980 000 ; 908 000 ; 890 000", "908 000 ; 980 000 ; 890 000", "890 000 ; 908 000 ; 980 000"], "On compare d'abord les centaines de mille, puis les dizaines de mille."],
+   ["Un stade a 48 000 places. 3 500 sont vides. Combien de spectateurs ?", "44 500", "Enlève d'abord 3 000.", "48 000 − 3 500 = 44 500.", "48000-3500"]]}]},
  {id:"fractions",subject:"math",icon:"🍕",title:"Fractions",lessons:["Les fractions","Additionner et soustraire des fractions de même dénominateur","Les fractions : placer, comparer et encadrer","Calculer une fraction d'une quantité","Fractions supérieures à 1 : décomposer et recomposer","Placer et repérer des fractions sur une droite graduée","Comparer et ordonner des fractions de dénominateurs différents","Additionner et soustraire des fractions avec un dénominateur commun"],series:[
   {id:"fra-1",icon:"⚖️",title:"Comparer et encadrer",goal:"Se repérer par rapport à 1 et utiliser des fractions égales.",items:[
    ["Quelle fraction est plus grande que 1 ?",["9/7","7/9","7/7"],"Le numérateur est plus grand que le dénominateur : 9/7 > 1."],
@@ -5210,7 +5349,16 @@ const exerciseNotions=[
    ["7/10 de 200 g = … g","140","Calcule d'abord un dixième.","200 ÷ 10 = 20, puis 20 × 7 = 140.","200/10*7"],
    ["Dans une classe de 28 élèves, 3/7 portent des lunettes. Combien d'élèves ?","12","Calcule d'abord un septième de 28.","28 ÷ 7 = 4, puis 4 × 3 = 12.","28/7*3"],
    ["Un livre a 120 pages. J'en ai lu les 5/6. Combien de pages reste-t-il à lire ?","20","Quelle fraction reste-t-il ?","Il reste 1/6 : 120 ÷ 6 = 20.","120-120/6*5"],
-   ["1/3 d'un nombre vaut 9. Quel est ce nombre ?","27","Il y a trois tiers dans le nombre entier.","9 × 3 = 27.","9*3"]]}]},
+   ["1/3 d'un nombre vaut 9. Quel est ce nombre ?","27","Il y a trois tiers dans le nombre entier.","9 × 3 = 27.","9*3"]]},
+  {id:"fra-4",icon:"🍫",title:"Fractions : droite graduée et problèmes",goal:"Placer, transformer et résoudre.",items:[
+   ["Une unité est partagée en 5 parts. Je me place à la 8e graduation après 0. Quelle fraction ?", "8/5", "Chaque graduation vaut un cinquième.", "8 × 1/5 = 8/5.", "8/5"],
+   ["23/6 = 3 + …/6. Quel est le nombre manquant ?", "5", "3 unités font 18 sixièmes.", "23 − 18 = 5.", "23-18"],
+   ["Léa mange 1/4 d'une tablette et Tom 3/8. Quelle fraction ont-ils mangée ?", "5/8", "Transforme 1/4 en huitièmes.", "2/8 + 3/8 = 5/8.", "1/4+3/8"],
+   ["Quelle fraction de la tablette reste-t-il si 5/8 sont mangés ?", "3/8", "La tablette entière vaut 8/8.", "8/8 − 5/8 = 3/8.", "1-5/8"],
+   ["Quelle fraction est égale à un nombre entier ?", ["12/4", "12/5", "12/7"], "12 ÷ 4 = 3."],
+   ["Un trajet fait 90 km. On a parcouru 2/3. Combien de km restent-ils ? … km", "30", "Il reste un tiers.", "90 ÷ 3 = 30.", "90/3"],
+   ["Quel signe ? 7/4 … 3/2", [">", "<", "="], "3/2 = 6/4, et 7/4 est plus grand."],
+   ["3/4 d'un nombre valent 18. Quel est ce nombre ?", "24", "Cherche d'abord un quart.", "18 ÷ 3 = 6, puis 6 × 4 = 24.", "18/3*4"]]}]},
  {id:"decimaux",subject:"math",icon:"🔟",title:"Nombres décimaux",lessons:["Les nombres décimaux","Fractions décimales et écritures décimales","Lire, écrire et comparer les nombres décimaux jusqu'aux millièmes","Décomposer les nombres décimaux en unités, dixièmes, centièmes et millièmes","Intercaler, encadrer et arrondir des nombres décimaux","Utiliser les fractions décimales et les nombres décimaux","Placer des nombres entiers et décimaux sur une droite graduée"],series:[
   {id:"dec-1",icon:"🔍",title:"Lire et décomposer",goal:"Relier fractions décimales et écriture à virgule.",items:[
    ["Écris avec une virgule : 7/10","0,7","Les dixièmes sont juste après la virgule.","7 dixièmes = 0,7.","7/10"],
@@ -5229,7 +5377,16 @@ const exerciseNotions=[
    ["Du plus petit au plus grand :",["1,09 ; 1,3 ; 1,35","1,3 ; 1,09 ; 1,35","1,35 ; 1,3 ; 1,09"],"1,090 < 1,300 < 1,350."],
    ["Arrondis 8,639 à l'unité la plus proche.","9","Regarde le chiffre des dixièmes.","6 dixièmes : on arrondit à 9.","Math.round(8.639)"],
    ["Arrondis 4,27 au dixième le plus proche.","4,3","Regarde le chiffre des centièmes.","4,27 est plus proche de 4,30.","Math.round(42.7)/10"],
-   ["Sur une droite graduée en dixièmes, quel nombre est juste après 5,9 ?","6","Ajoute un dixième.","5,9 + 0,1 = 6.","5.9+0.1"]]}]},
+   ["Sur une droite graduée en dixièmes, quel nombre est juste après 5,9 ?","6","Ajoute un dixième.","5,9 + 0,1 = 6.","5.9+0.1"]]},
+  {id:"dec-3",icon:"🔬",title:"Décimaux : aller plus loin",goal:"Relier rangs, fractions et droite graduée.",items:[
+   ["Combien y a-t-il de centièmes en tout dans 2,7 ?", "270", "Une unité contient 100 centièmes.", "200 + 70 = 270.", "2.7*100"],
+   ["Écris avec une virgule : 3 045/1000", "3,045", "Trois unités, puis des millièmes.", "3 + 45/1000 = 3,045.", "3045/1000"],
+   ["Quel nombre est au milieu de 1,2 et 1,3 ?", "1,25", "Écris 1,20 et 1,30.", "Le milieu de 120 et 130 centièmes est 125 centièmes.", "(1.2+1.3)/2"],
+   ["Quel nombre vient 1 millième après 0,999 ?", "1", "Ajoute un millième.", "0,999 + 0,001 = 1.", "0.999+0.001"],
+   ["Dans 7,208, que vaut le chiffre 8 ?", ["8 millièmes", "8 centièmes", "8 dixièmes"], "C'est le troisième rang après la virgule."],
+   ["Arrondis 12,96 au dixième le plus proche.", ["13,0", "12,9", "12,10"], "12,96 est plus proche de 13,0 que de 12,9."],
+   ["Quel nombre n'est pas égal à 4,5 ?", ["4,05", "4,50", "45/10"], "4,05 = 4 unités et 5 centièmes."],
+   ["Temps de course : 12,08 s ; 12,8 s ; 12,18 s. Quel est le plus rapide ?", ["12,08 s", "12,8 s", "12,18 s"], "Le plus rapide a le temps le plus court."]]}]},
  {id:"calculdec",subject:"math",icon:"🧮",title:"Calculer avec des décimaux",lessons:["Multiplier des nombres décimaux","Effectuer des divisions décimales posées","Calculer avec des nombres décimaux","Calcul mental : décomposer et compenser"],series:[
   {id:"cde-1",icon:"➕",title:"Additionner et soustraire",goal:"Aligner les unités, dixièmes et centièmes.",items:[
    ["3,5 + 2,7 = …","6,2","5 dixièmes + 7 dixièmes = 12 dixièmes, soit une unité et 2 dixièmes.","6,2, et non 5,12.","3.5+2.7"],
@@ -5248,7 +5405,16 @@ const exerciseNotions=[
    ["1,25 × 4 = …","5","Pense à quatre quarts, en plus de quatre unités.","4 + 1 = 5.","1.25*4"],
    ["0,6 × 5 = …","3","Calcule 6 dixièmes × 5.","30 dixièmes = 3.","0.6*5"],
    ["9 ÷ 2 = … (écris le quotient décimal)","4,5","4 fois 2 font 8, il reste 1 à partager.","9 ÷ 2 = 4,5.","9/2"],
-   ["7,2 ÷ 6 = …","1,2","Calcule 72 dixièmes ÷ 6.","12 dixièmes = 1,2.","7.2/6"]]}]},
+   ["7,2 ÷ 6 = …","1,2","Calcule 72 dixièmes ÷ 6.","12 dixièmes = 1,2.","7.2/6"]]},
+  {id:"cde-3",icon:"🛒",title:"Décimaux en problèmes",goal:"Choisir l'opération, estimer, calculer.",items:[
+   ["3 baguettes à 1,15 € : combien ? … €", "3,45", "1 € × 3, puis 15 centimes × 3.", "3 + 0,45 = 3,45 €.", "3*1.15"],
+   ["Un sac de 5,4 kg et un sac de 2,75 kg. Masse totale ? … kg", "8,15", "Écris 5,40 et 2,75.", "5,40 + 2,75 = 8,15 kg.", "5.4+2.75"],
+   ["Une corde de 8,4 m est coupée en 4 morceaux égaux. Longueur d'un morceau ? … m", "2,1", "Partage 8, puis 4 dixièmes.", "8,4 ÷ 4 = 2,1 m.", "8.4/4"],
+   ["Avec 10 €, j'achète deux cahiers à 2,35 €. Combien me reste-t-il ? … €", "5,30", "Calcule d'abord le prix des deux cahiers.", "10 − 4,70 = 5,30 €.", "10-2*2.35"],
+   ["1,08 × 100 = …", "108", "Chaque chiffre prend une valeur 100 fois plus grande.", "1,08 × 100 = 108.", "1.08*100"],
+   ["6,3 ÷ 100 = …", "0,063", "Chaque chiffre prend une valeur 100 fois plus petite.", "6,3 ÷ 100 = 0,063.", "6.3/100"],
+   ["Quel est l'ordre de grandeur de 19,8 × 5 ?", ["100", "1 000", "25"], "20 × 5 = 100."],
+   ["15 ÷ 4 = … (quotient décimal)", "3,75", "Partage le reste 3 en dixièmes, puis en centièmes.", "3 + 0,75 = 3,75.", "15/4"]]}]},
  {id:"operations",subject:"math",icon:"➗",title:"Division, multiples et calcul",lessons:["Les quatre opérations","La division posée","Partager une quantité et comprendre la division","Diviseurs, multiples et critères de divisibilité","Poser et effectuer les quatre opérations","Mémoriser et mobiliser les faits numériques"],series:[
   {id:"ope-1",icon:"➗",title:"Quotient et reste",goal:"Contrôler que le reste est plus petit que le diviseur.",items:[
    ["Quel est le quotient entier de 47 ÷ 6 ?","7","6 × 7 = 42, 6 × 8 = 48.","6 × 7 = 42 : le quotient est 7.","Math.floor(47/6)"],
@@ -5276,7 +5442,16 @@ const exerciseNotions=[
    ["367 + 198 = …","565","Ajoute 200, puis corrige.","567 − 2 = 565.","367+198"],
    ["1 000 − 356 = …","644","Avance de 356 à 400, puis à 1 000.","44 + 600 = 644.","1000-356"],
    ["15 × 12 = …","180","10 fois 12, plus 5 fois 12.","120 + 60 = 180.","15*12"],
-   ["2 × 37 × 5 = …","370","Change l'ordre des facteurs.","2 × 5 = 10, puis 10 × 37 = 370.","2*37*5"]]}]},
+   ["2 × 37 × 5 = …","370","Change l'ordre des facteurs.","2 × 5 = 10, puis 10 × 37 = 370.","2*37*5"]]},
+  {id:"ope-4",icon:"⚡",title:"Tables, priorités et astuces",goal:"Calculer vite et vérifier.",items:[
+   ["7 × 8 = …", "56", "5, 6, 7, 8…", "56 = 7 × 8.", "7*8"],
+   ["9 × 6 = …", "54", "10 × 6, moins 6.", "60 − 6 = 54.", "9*6"],
+   ["5 + 3 × 4 = …", "17", "La multiplication se fait d'abord.", "5 + 12 = 17.", "5+3*4"],
+   ["(5 + 3) × 4 = …", "32", "Commence par les parenthèses.", "8 × 4 = 32.", "(5+3)*4"],
+   ["Par combien divise-t-on 72 pour obtenir 8 ?", "9", "Cherche dans la table de 8.", "72 ÷ 9 = 8.", "72/8"],
+   ["Quel calcul donne le même résultat que 24 × 50 ?", ["12 × 100", "24 × 5", "48 × 50"], "On prend la moitié de 24 et le double de 50."],
+   ["630 ÷ 9 = …", "70", "63 ÷ 9, puis pense aux dizaines.", "63 dizaines ÷ 9 = 7 dizaines.", "630/9"],
+   ["Le nombre 4 215 est divisible par…", ["3 et 5", "2 et 5", "9 et 10"], "Il finit par 5, et 4 + 2 + 1 + 5 = 12, multiple de 3 mais pas de 9."]]}]},
  {id:"mesures",subject:"math",icon:"📐",title:"Périmètres et aires",lessons:["Périmètre et aire","Les aires : comparer et mesurer"],series:[
   {id:"mes-1",icon:"📐",title:"Contour ou surface ?",goal:"Ne pas confondre périmètre et aire.",items:[
    ["Pour poser une clôture autour d'un jardin, on calcule…",["le périmètre","l'aire","le volume"],"La clôture suit le contour."],
@@ -5295,7 +5470,16 @@ const exerciseNotions=[
    ["Un côté d'un hexagone régulier mesure 6 cm. Quel est son périmètre ? … cm","36","Un hexagone a six côtés.","6 × 6 = 36 cm.","6*6"],
    ["Marie fait 3 fois le tour d'un stade rectangulaire de 100 m sur 50 m. Quelle distance ? … m","900","Calcule d'abord un tour.","Un tour : 300 m. Trois tours : 900 m.","3*2*(100+50)"],
    ["Un triangle équilatéral a un périmètre de 21 cm. Combien mesure un côté ? … cm","7","Trois côtés égaux.","21 ÷ 3 = 7 cm.","21/3"],
-   ["Quelle unité convient pour l'aire d'une chambre ?",["m²","m","km²"],"Une surface se mesure en unités carrées."]]}]},
+   ["Quelle unité convient pour l'aire d'une chambre ?",["m²","m","km²"],"Une surface se mesure en unités carrées."]]},
+  {id:"mes-3",icon:"📏",title:"Aires et unités",goal:"Calculer une aire et changer d'unité.",items:[
+   ["Aire d'un rectangle de 12 cm sur 5 cm : … cm²", "60", "Longueur × largeur.", "12 × 5 = 60 cm².", "12*5"],
+   ["Aire d'un carré de 8 m de côté : … m²", "64", "Côté × côté.", "8 × 8 = 64 m².", "8*8"],
+   ["Un rectangle a une aire de 42 cm² et une largeur de 6 cm. Sa longueur ? … cm", "7", "6 × … = 42.", "42 ÷ 6 = 7 cm.", "42/6"],
+   ["1 m² = … dm²", "100", "Dessine un carré de 10 dm de côté.", "10 × 10 = 100 dm².", "10*10"],
+   ["Une pièce de 5 m sur 4 m : combien de dalles carrées de 1 m de côté ?", "20", "Chaque dalle couvre 1 m².", "5 × 4 = 20.", "5*4"],
+   ["On double la longueur et la largeur d'un rectangle. Son aire est multipliée par…", ["4", "2", "3"], "2 × 2 = 4. Essaie avec 3 cm sur 2 cm : 6 cm², puis 24 cm²."],
+   ["Un jardin de 10 m sur 6 m contient une piscine de 4 m sur 3 m. Aire restante ? … m²", "48", "Calcule deux aires, puis soustrais.", "60 − 12 = 48 m².", "10*6-4*3"],
+   ["Un triangle rectangle est la moitié d'un rectangle de 6 cm sur 4 cm. Son aire ? … cm²", "12", "Prends la moitié de l'aire du rectangle.", "24 ÷ 2 = 12 cm².", "6*4/2"]]}]},
  {id:"proportion",subject:"math",icon:"⚖️",title:"Proportionnalité",lessons:["Proportionnalité et problèmes","Les problèmes de proportionnalité à plusieurs étapes","Construire et interpréter un tableau de proportionnalité simple"],series:[
   {id:"pro-1",icon:"🛒",title:"Doubler, ajouter, passer par un",goal:"Raisonner avec les quantités, sans recette toute faite.",items:[
    ["3 cahiers coûtent 6 €. Combien coûtent 6 cahiers ? … €","12","6 cahiers, c'est deux fois 3 cahiers.","2 × 6 = 12 €.","6/3*6"],
@@ -5314,7 +5498,16 @@ const exerciseNotions=[
    ["Sur le même plan (1 cm pour 5 m), combien de cm pour 20 m ? … cm","4","Combien de fois 5 m dans 20 m ?","20 ÷ 5 = 4 cm.","20/5"],
    ["6 croissants coûtent 7,20 €. Combien coûtent 3 croissants ? … €","3,60","3 est la moitié de 6.","7,20 ÷ 2 = 3,60 €.","7.2/2"],
    ["Un pack de 4 yaourts coûte 2 €. J'achète 12 yaourts et je paie avec 10 €. Combien me rend-on ? … €","4","Combien de packs faut-il ?","3 packs : 6 €. 10 − 6 = 4 €.","10-12/4*2"],
-   ["50 % des 80 places sont occupées. Combien de places sont libres ?","40","50 %, c'est la moitié.","La moitié de 80 est 40 : 40 occupées, 40 libres.","80-80*0.5"]]}]},
+   ["50 % des 80 places sont occupées. Combien de places sont libres ?","40","50 %, c'est la moitié.","La moitié de 80 est 40 : 40 occupées, 40 libres.","80-80*0.5"]]},
+  {id:"pro-3",icon:"💹",title:"Pourcentages, échelles et vitesses",goal:"Passer par une valeur simple.",items:[
+   ["10 % de 250 = …", "25", "C'est un dixième.", "250 ÷ 10 = 25.", "250/10"],
+   ["25 % de 80 = …", "20", "C'est un quart.", "80 ÷ 4 = 20.", "80/4"],
+   ["20 % de 60 = …", "12", "Commence par 10 %.", "10 % = 6, donc 20 % = 12.", "60*20/100"],
+   ["Une carte est à l'échelle 1/1 000. 1 cm sur la carte représente … m", "10", "1 000 cm, c'est combien de mètres ?", "1 000 cm = 10 m.", "1000/100"],
+   ["Un cycliste roule à 18 km/h. Quelle distance en 30 min ? … km", "9", "30 min, c'est une demi-heure.", "18 ÷ 2 = 9 km.", "18/2"],
+   ["8 yaourts coûtent 3,20 €. Combien coûtent 2 yaourts ? … €", "0,80", "Partage par 4.", "3,20 ÷ 4 = 0,80 €.", "3.2/4"],
+   ["Une recette pour 6 demande 240 g de farine. Combien pour 9 ? … g", "360", "Ajoute la quantité pour 3 personnes.", "240 + 120 = 360 g.", "240/6*9"],
+   ["Un vélo à 200 € augmente de 10 %. Nouveau prix ? … €", "220", "Calcule l'augmentation, puis ajoute-la.", "200 + 20 = 220 €.", "200*1.1"]]}]},
  {id:"grandeurs",subject:"math",icon:"⏱️",title:"Durées et conversions",lessons:["Durées et horaires","Convertir les longueurs et les masses","Contenances : comparer et mesurer"],series:[
   {id:"gra-1",icon:"⏱️",title:"Durées et horaires",goal:"Avancer par étapes ; une heure compte 60 minutes.",items:[
    ["De 9 h 40 à 10 h 25, combien de minutes ?","45","Va d'abord jusqu'à 10 h.","20 min + 25 min = 45 min.","(10*60+25)-(9*60+40)"],
@@ -5333,7 +5526,16 @@ const exerciseNotions=[
    ["2 L = … cL","200","1 L vaut 100 cL.","2 × 100 = 200 cL.","2*100"],
    ["33 cL = … mL","330","1 cL vaut 10 mL.","33 × 10 = 330 mL.","33*10"],
    ["Combien de verres de 20 cL remplit-on avec 1,5 L ? (verres entiers)","7","Convertis 1,5 L en centilitres.","150 ÷ 20 = 7, il reste 10 cL.","Math.floor(150/20)"],
-   ["Quelle est la plus grande longueur ?",["1,2 m","118 cm","1 m 9 cm"],"120 cm > 118 cm > 109 cm."]]}]},
+   ["Quelle est la plus grande longueur ?",["1,2 m","118 cm","1 m 9 cm"],"120 cm > 118 cm > 109 cm."]]},
+  {id:"gra-3",icon:"🕰️",title:"Durées et conversions : problèmes",goal:"Mettre tout dans la même unité.",items:[
+   ["Un film de 105 min dure 1 h … min. Quel est le nombre manquant ?", "45", "Enlève 60 minutes.", "105 − 60 = 45.", "105-60"],
+   ["Combien d'heures y a-t-il dans 3 jours ?", "72", "Un jour a 24 heures.", "3 × 24 = 72.", "3*24"],
+   ["Un robinet fuit de 2 L par jour. Combien de litres en 2 semaines ? … L", "28", "Combien de jours en 2 semaines ?", "14 × 2 = 28 L.", "2*14"],
+   ["Une boîte pèse 350 g. Combien de kg pèsent 4 boîtes ? … kg", "1,4", "Calcule en grammes, puis convertis.", "1 400 g = 1,4 kg.", "350*4/1000"],
+   ["2 km 50 m = … m", "2 050", "Attention : 50 m, pas 500 m.", "2 000 + 50 = 2 050 m.", "2*1000+50"],
+   ["Combien de sachets de 250 g fait-on avec 2 kg ?", "8", "Convertis 2 kg en grammes.", "2 000 ÷ 250 = 8.", "2000/250"],
+   ["1 tonne = … kg", "1 000", "Kilo veut dire mille… ici aussi.", "1 t = 1 000 kg.", "1*1000"],
+   ["Un trajet dure 25 min à l'aller et 35 min au retour, 4 jours par semaine. Combien d'heures en tout ? … h", "4", "Calcule d'abord un jour.", "60 min par jour, donc 4 h.", "(25+35)*4/60"]]}]},
  {id:"problemes",subject:"math",icon:"🧠",title:"Problèmes, égalités et suites",lessons:["Choisir la bonne opération dans un problème","Résoudre un problème en quatre phases","Résoudre des égalités à trous et des problèmes algébriques","Résoudre un problème en plusieurs étapes","Les programmes de calcul et les suites","Décrire un programme de calcul et raisonner sur une suite","Construire et utiliser des programmes de calcul"],series:[
   {id:"prb-1",icon:"🧠",title:"Problèmes à étapes",goal:"Repérer la question intermédiaire.",items:[
    ["Un cinéma a 12 rangées de 15 places ; 34 places sont vides. Combien de spectateurs ?","146","Calcule d'abord le nombre total de places.","12 × 15 = 180, puis 180 − 34 = 146.","12*15-34"],
@@ -5352,7 +5554,16 @@ const exerciseNotions=[
    ["4, 9, 14, 19, … Quel est le nombre suivant ?","24","Quel est l'écart entre deux nombres ?","On ajoute 5 : 24.","19+5"],
    ["3, 6, 12, 24, … Quel est le nombre suivant ?","48","L'écart change : cherche une multiplication.","On double : 48.","24*2"],
    ["Programme : choisis 6, multiplie par 3, ajoute 5. Quel résultat ?","23","Respecte l'ordre des étapes.","18 + 5 = 23.","6*3+5"],
-   ["Même programme (× 3, puis + 5). Le résultat est 35. Quel était le nombre de départ ?","10","Remonte les étapes à l'envers.","35 − 5 = 30, puis 30 ÷ 3 = 10.","(35-5)/3"]]}]},
+   ["Même programme (× 3, puis + 5). Le résultat est 35. Quel était le nombre de départ ?","10","Remonte les étapes à l'envers.","35 − 5 = 30, puis 30 ÷ 3 = 10.","(35-5)/3"]]},
+  {id:"prb-3",icon:"🕵️",title:"Problèmes pour chercheurs",goal:"Faire un schéma, essayer, vérifier.",items:[
+   ["Dans une ferme, 5 poules et 3 vaches. Combien de pattes en tout ?", "22", "2 pattes ou 4 pattes ?", "10 + 12 = 22.", "5*2+3*4"],
+   ["Des poules et des lapins : 8 têtes et 22 pattes. Combien de lapins ?", "3", "Et si c'étaient 8 poules ?", "8 poules font 16 pattes. Il en manque 6, soit 3 lapins.", "(22-16)/2"],
+   ["J'ai 3 pantalons et 4 pulls. Combien de tenues différentes ?", "12", "Chaque pantalon va avec chaque pull.", "3 × 4 = 12.", "3*4"],
+   ["Quatre amis se serrent tous la main une fois. Combien de poignées de main ?", "6", "Le premier en serre 3, le deuxième…", "3 + 2 + 1 = 6.", "3+2+1"],
+   ["On plante un arbre tous les 5 m le long d'une allée de 30 m, aux deux bouts aussi. Combien d'arbres ?", "7", "Compte les intervalles, puis pense au bout.", "30 ÷ 5 = 6 intervalles, donc 7 arbres.", "30/5+1"],
+   ["La somme de deux nombres est 50, leur différence est 10. Quel est le plus grand ?", "30", "Enlève la différence, puis partage.", "(50 + 10) ÷ 2 = 30.", "(50+10)/2"],
+   ["Dans quel énoncé manque-t-il une information ?", ["Un car transporte des élèves, 12 descendent. Combien en reste-t-il ?", "Un car a 40 élèves, 12 descendent. Combien en reste-t-il ?", "Un car de 50 places a 10 places vides. Combien de passagers ?"], "On ne sait pas combien d'élèves il y avait au départ."],
+   ["Un escargot grimpe 3 m le jour et glisse de 2 m la nuit. Le mur mesure 5 m. Quel jour arrive-t-il en haut ? (écris le numéro du jour)", "3", "Suis sa position chaque soir, pas seulement chaque matin.", "Soir 1 : 3 m, soir 2 : 4 m, soir 3 : 5 m.", "(5-3)/(3-2)+1"]]}]},
  {id:"geometrie",subject:"math",icon:"🔺",title:"Géométrie, angles et hasard",lessons:["Les angles","Les angles : comparer et mesurer en degrés","Les solides et leurs représentations","La symétrie axiale","Construire et décrire des figures géométriques","Les probabilités simples","Découvrir les probabilités dans des situations simples"],series:[
   {id:"geo-1",icon:"🔺",title:"Figures et angles",goal:"Utiliser les propriétés, pas seulement l'apparence.",items:[
    ["Combien de degrés mesure un angle droit ? … °","90","C'est le quart d'un tour complet de 360°.","360 ÷ 4 = 90°.","360/4"],
@@ -5371,8 +5582,17 @@ const exerciseNotions=[
    ["On lance un dé à six faces. Combien de chances sur 6 d'obtenir un nombre pair ?","3","Écris la liste des nombres pairs.","2, 4 et 6 : 3 chances sur 6.","6/2"],
    ["On lance une pièce équilibrée. Elle est tombée 4 fois sur pile. Au lancer suivant…",["pile et face ont autant de chances","face est plus probable","pile est plus probable"],"La pièce n'a pas de mémoire."],
    ["Un sac contient 5 billes rouges et 2 bleues. Tirer une bille verte est…",["impossible","peu probable","certain"],"Il n'y a aucune bille verte."],
-   ["Un sac contient 3 billes rouges et 7 bleues. Combien de chances sur 10 de tirer une rouge ?","3","Compte les billes rouges parmi toutes les billes.","3 rouges sur 10 billes.","3"]]}]},
- {id:"histoire",subject:"hist",icon:"🏛️",title:"Repères d'histoire",lessons:["La République en France ; citoyenneté au quotidien","La révolution industrielle","Les deux guerres mondiales ; Première Guerre mondiale ; Seconde Guerre mondiale et Résistance","La construction européenne","La République et la citoyenneté au quotidien","La Première Guerre mondiale","La Seconde Guerre mondiale et la Résistance"],series:[
+   ["Un sac contient 3 billes rouges et 7 bleues. Combien de chances sur 10 de tirer une rouge ?","3","Compte les billes rouges parmi toutes les billes.","3 rouges sur 10 billes.","3"]]},
+  {id:"geo-3",icon:"📐",title:"Triangles, cercles et constructions",goal:"Raisonner sur les propriétés d'une figure.",items:[
+   ["Un angle droit est partagé en deux angles égaux. Combien mesure chacun ? … °", "45", "La moitié de 90.", "90 ÷ 2 = 45°.", "90/2"],
+   ["Un angle plat mesure … °", "180", "Deux angles droits côte à côte.", "2 × 90 = 180°.", "2*90"],
+   ["Quel instrument sert à mesurer un angle en degrés ?", ["le rapporteur", "le compas", "la règle"], "Le compas sert à tracer des cercles et à reporter des longueurs."],
+   ["Un cercle a un diamètre de 15 cm. Quel est son rayon ? … cm", "7,5", "Le rayon est la moitié du diamètre.", "15 ÷ 2 = 7,5 cm.", "15/2"],
+   ["Tous les points d'un cercle sont…", ["à la même distance du centre", "à la même distance d'un côté", "alignés"], "Cette distance est le rayon."],
+   ["Combien d'axes de symétrie a un rectangle qui n'est pas un carré ?", ["2", "4", "1"], "Les diagonales n'en sont pas : plie une feuille pour vérifier."],
+   ["Un triangle qui a trois angles égaux est…", ["équilatéral", "rectangle", "quelconque"], "Ses trois côtés sont aussi égaux."],
+   ["Deux droites qui ne se coupent jamais, même prolongées, sont…", ["parallèles", "perpendiculaires", "sécantes"], "Sur une feuille plane, elles gardent le même écart."]]}]},
+ {id:"histoire",subject:"hist",icon:"🏛️",title:"Repères d'histoire",lessons:["La République en France ; citoyenneté au quotidien","La révolution industrielle","Les deux guerres mondiales ; Première Guerre mondiale ; Seconde Guerre mondiale et Résistance","La construction européenne","La République et la citoyenneté au quotidien","La Première Guerre mondiale","La Seconde Guerre mondiale et la Résistance","La IIIe République et l'école de Jules Ferry","Les femmes et la conquête de leurs droits","Lire une frise et étudier une source"],series:[
   {id:"his-1",icon:"🇫🇷",title:"République et âge industriel",goal:"Situer les grands changements du XIXe siècle.",items:[
    ["En quelle année la Première République est-elle proclamée en France ?",["1792","1789","1804"],"1789 est le début de la Révolution ; la République est proclamée en septembre 1792."],
    ["En quelle année l'esclavage est-il définitivement aboli dans les colonies françaises ?",["1848","1789","1905"],"Le décret préparé par Victor Schœlcher date du 27 avril 1848."],
@@ -5408,8 +5628,26 @@ const exerciseNotions=[
    ["Qui unifie les mouvements de la Résistance en 1943 ?", ["Jean Moulin", "Philippe Pétain", "Louis Pasteur"], "Il est arrêté et meurt en 1943 après avoir été torturé."],
    ["Que risquaient les personnes qui cachaient des Juifs ?", ["L'arrestation, la déportation ou la mort", "Une simple remarque", "Rien"], "Beaucoup de Justes ont pourtant agi."],
    ["En quelle année la Cinquième République est-elle fondée ?", "1958", "C'est un an après le traité de Rome.", "La Constitution actuelle date du 4 octobre 1958."],
-   ["Depuis quelle année paie-t-on en pièces et billets en euros ?", ["2002", "1992", "1958"], "L'euro existe depuis 1999, mais les pièces et les billets arrivent en 2002."]]}]},
- {id:"geographie",subject:"geo",icon:"🌍",title:"Géographie de tous les jours",lessons:["Se déplacer en France et dans le monde ; lire une carte ; espaces urbains et ruraux","Communiquer grâce à Internet","Mieux habiter","Produire, consommer et réduire les déchets","Lire une carte : légende, échelle et orientation","Les espaces urbains et ruraux en France","Développement durable et préservation des ressources"],series:[
+   ["Depuis quelle année paie-t-on en pièces et billets en euros ?", ["2002", "1992", "1958"], "L'euro existe depuis 1999, mais les pièces et les billets arrivent en 2002."]]},
+  {id:"his-5",icon:"🏫",title:"La IIIe République et l'école",goal:"Comprendre comment la République s'installe.",items:[
+   ["En quelle année la IIIe République est-elle proclamée ?", "1870", "C'est pendant la guerre contre la Prusse.", "Elle est proclamée le 4 septembre 1870, à Paris."],
+   ["Quel événement parisien du printemps 1871 se termine par une répression sanglante ?", ["La Commune de Paris", "La prise de la Bastille", "Mai 68"], "Des Parisiens se soulèvent contre le gouvernement."],
+   ["Que défend la loi de 1901 encore utilisée aujourd'hui ?", ["La liberté de créer une association", "Le droit de vote des femmes", "Le travail des enfants"], "Clubs de sport et associations de quartier s'appuient sur elle."],
+   ["Quel symbole féminin représente la République ?", ["Marianne", "Jeanne d'Arc", "La Joconde"], "On voit son buste dans les mairies."],
+   ["Pourquoi l'école gratuite change-t-elle la vie des familles pauvres ?", ["Leurs enfants peuvent apprendre sans payer", "Les enfants reçoivent un salaire", "Les parents remplacent le maître"], "L'enseignement primaire public devient gratuit en 1881."],
+   ["Qui est injustement accusé de trahison en 1894, puis innocenté en 1906 ?", ["Alfred Dreyfus", "Émile Zola", "Jules Ferry"], "L'écrivain Émile Zola l'a défendu dans « J'accuse… ! »."],
+   ["La France possède alors un empire colonial. Que subissent les peuples colonisés ?", ["Une domination et des droits inégaux", "Les mêmes droits que tous", "Aucun changement"], "La colonisation repose sur la conquête et l'inégalité."],
+   ["Combien d'années séparent 1870 de 1905 ?", "35", "Va jusqu'à 1900, puis 1905.", "30 + 5 = 35 ans.", "1905-1870"]]},
+  {id:"his-6",icon:"✊",title:"Depuis 1945 : droits et changements",goal:"Repérer les grandes évolutions de notre époque.",items:[
+   ["En quelle année les Françaises votent-elles pour la première fois ?", "1945", "C'est un an après avoir obtenu ce droit.", "Elles votent aux élections municipales d'avril 1945.", "1944+1"],
+   ["Qu'est-ce que la Sécurité sociale, créée en 1945 ?", ["Une protection face à la maladie, la vieillesse…", "Une police", "Une école"], "Chacun cotise selon ses moyens et reçoit selon ses besoins."],
+   ["Que se passe-t-il en Algérie en 1962 ?", ["Elle devient indépendante", "Elle entre dans l'Union européenne", "Elle devient un royaume français"], "L'indépendance arrive après une longue guerre, de 1954 à 1962."],
+   ["Que décide la loi de 1981 défendue par Robert Badinter ?", ["L'abolition de la peine de mort", "L'école obligatoire", "Le vote à 18 ans"], "La peine de mort est supprimée en France."],
+   ["À quel âge la majorité est-elle passée en 1974 ?", "18", "Elle était auparavant à 21 ans.", "De 21 ans, la majorité passe à 18 ans.", "21-3"],
+   ["Quel mur tombe en 1989 ?", ["Le mur de Berlin", "Le mur de l'Atlantique", "La muraille de Chine"], "Il séparait la ville en deux depuis 1961."],
+   ["Quel traité crée l'Union européenne ?", ["Le traité de Maastricht", "Le traité de Versailles", "L'édit de Nantes"], "Il est signé en 1992."],
+   ["Qu'est-ce qu'une source historique ?", ["Une trace du passé que l'on étudie", "Un film inventé", "Une prévision"], "Lettres, photos, objets, bâtiments, témoignages : on les compare."]]}]},
+ {id:"geographie",subject:"geo",icon:"🌍",title:"Géographie de tous les jours",lessons:["Se déplacer en France et dans le monde ; lire une carte ; espaces urbains et ruraux","Communiquer grâce à Internet","Mieux habiter","Produire, consommer et réduire les déchets","Lire une carte : légende, échelle et orientation","Les espaces urbains et ruraux en France","Développement durable et préservation des ressources","Reliefs, fleuves et régions de France","L'eau et l'énergie : d'où viennent-elles ?","Habiter le monde : populations et inégalités"],series:[
   {id:"gge-1",icon:"🗺️",title:"Cartes et territoires",goal:"Lire une carte et décrire un espace.",items:[
    ["À quoi sert la légende d'une carte ?",["À expliquer les couleurs et les symboles","À donner le titre","À indiquer le nord"],"Sans légende, on ne peut pas interpréter les symboles."],
    ["Sur une carte, 1 cm représente 10 km. Quelle distance réelle pour 6 cm ? … km","60","Chaque centimètre vaut 10 km.","6 × 10 = 60 km.","6*10"],
@@ -5436,7 +5674,25 @@ const exerciseNotions=[
    ["Quelle est la capitale de l'Allemagne ?", ["Berlin", "Munich", "Vienne"], "Vienne est la capitale de l'Autriche."],
    ["Quelle chaîne de montagnes sépare la France de l'Espagne ?", ["Les Pyrénées", "Les Alpes", "Le Jura"], "Les Alpes nous séparent surtout de l'Italie et de la Suisse."],
    ["Quel est l'intérêt du covoiturage ?", ["Moins de voitures sur la route", "Des trajets plus longs", "Plus de carburant utilisé"], "Plusieurs personnes partagent un seul véhicule."],
-   ["Pour bien protéger un mot de passe, il faut…", ["le garder pour soi et le choisir difficile à deviner", "le donner à ses amis", "prendre son prénom"], "Seuls les parents peuvent avoir besoin de le connaître."]]}]},
+   ["Pour bien protéger un mot de passe, il faut…", ["le garder pour soi et le choisir difficile à deviner", "le donner à ses amis", "prendre son prénom"], "Seuls les parents peuvent avoir besoin de le connaître."]]},
+  {id:"gge-4",icon:"🗺️",title:"La France et ses régions",goal:"Se repérer sur le territoire.",items:[
+   ["Quel est le plus long fleuve de France ?", ["La Loire", "La Seine", "Le Rhône"], "Elle mesure environ 1 000 km."],
+   ["Quel est le plus haut sommet des Alpes ?", ["Le mont Blanc", "Le puy de Dôme", "Le pic du Midi"], "Il dépasse 4 800 mètres."],
+   ["Combien de régions compte la France, outre-mer compris ?", "18", "13 en métropole et 5 outre-mer.", "13 + 5 = 18.", "13+5"],
+   ["Quelle mer borde Marseille ?", ["La Méditerranée", "La Manche", "La mer du Nord"], "Marseille est un grand port du Sud."],
+   ["La Réunion se trouve dans…", ["l'océan Indien", "l'océan Atlantique", "l'océan Pacifique"], "Elle est à l'est de Madagascar."],
+   ["Quel pays n'a pas de frontière avec la France métropolitaine ?", ["Le Portugal", "La Belgique", "L'Italie"], "L'Espagne nous sépare du Portugal."],
+   ["Une forte densité de population signifie…", ["beaucoup d'habitants par km²", "beaucoup de forêts", "un climat froid"], "Les grandes villes ont une forte densité."],
+   ["Pourquoi beaucoup d'usines s'installent-elles près des ports ?", ["Pour recevoir et expédier des marchandises", "Pour voir la mer", "Pour éviter les bateaux"], "On parle de zones industrialo-portuaires."]]},
+  {id:"gge-5",icon:"💧",title:"Eau, énergie et déchets",goal:"Comprendre d'où viennent les ressources et où elles vont.",items:[
+   ["D'où vient l'eau du robinet ?", ["De nappes souterraines, de lacs ou de rivières", "Directement de la mer", "Des nuages, par tuyau"], "Elle est traitée avant d'arriver au robinet."],
+   ["Où va l'eau sale de l'évier, en ville ?", ["À la station d'épuration", "Dans le robinet du voisin", "Dans la mer sans traitement"], "Elle y est nettoyée avant de rejoindre la rivière."],
+   ["Quelle énergie est fossile ?", ["Le pétrole", "Le vent", "Le soleil"], "Charbon, pétrole et gaz se sont formés il y a des millions d'années."],
+   ["Quel est le principal mode de production d'électricité en France ?", ["Le nucléaire", "Le charbon", "Les vagues"], "L'hydraulique, l'éolien et le solaire complètent."],
+   ["Une chasse d'eau utilise 6 L. Combien de litres pour 10 utilisations ? … L", "60", "Multiplie.", "6 × 10 = 60 L.", "6*10"],
+   ["Réutiliser un bocal, c'est…", ["éviter d'en fabriquer un nouveau", "le recycler en usine", "le jeter"], "Réduire, puis réutiliser, puis recycler : c'est le bon ordre."],
+   ["Que signifie « développement durable » ?", ["Répondre à nos besoins sans priver les générations futures", "Construire des routes solides", "Garder tous ses jouets"], "Il tient compte de l'environnement, de l'économie et des personnes."],
+   ["Des tomates en hiver peuvent polluer plus car…", ["elles sont souvent transportées ou cultivées sous serre chauffée", "elles sont rouges", "elles contiennent de l'eau"], "Choisir des produits de saison réduit souvent cet effet."]]}]},
  {id:"sciences",subject:"sci",icon:"🔬",title:"Sciences : comprendre et raisonner",lessons:["La matière et ses états","L'énergie et l'électricité","Le vivant et le corps humain","La Terre et les risques","Mélanges, solutions et séparation","Concevoir une expérience et rédiger un compte rendu","Les chaînes alimentaires et les relations entre êtres vivants","La Lune, ses phases et le système Soleil-Terre-Lune","La digestion : le trajet des aliments","Les circuits électriques : réaliser et expliquer un montage","Le mouvement : trajectoire et vitesse","Météo et climat : observer, comparer, distinguer","Les objets techniques : besoin, fonction et matériaux","Concevoir un objet technique : du besoin au prototype","Préserver la biodiversité et comprendre les impacts humains","CM1 • Matière, mouvements et signaux : observer et mesurer","CM1 • Unité et diversité du vivant : classer les espèces","CM1 • Reproduction, croissance et développement des animaux","CM1 • Les écosystèmes et les réseaux alimentaires","CM1 • Le cerveau : quelques grandes fonctions","CM1 • Objets techniques : besoins, fonctionnement et programmation"],series:[
   {id:"sci-1",icon:"⚗️",title:"Matière, énergie, expériences",goal:"Prévoir un résultat et le justifier.",items:[
    ["Comment s'appelle le passage de l'état liquide à l'état solide ?",["La solidification","La fusion","La vaporisation"],"La fusion est le passage inverse, de solide à liquide."],
@@ -5473,8 +5729,35 @@ const exerciseNotions=[
    ["Comment appelle-t-on la transformation de la chenille en papillon ?", ["La métamorphose", "La digestion", "La migration"], "Le corps change complètement de forme."],
    ["À quoi servent les abeilles quand elles vont de fleur en fleur ?", ["À la pollinisation", "À l'arrosage", "À la coupe des fleurs"], "Le pollen transporté permet la formation des fruits et des graines."],
    ["Que peut-il se passer si l'on supprime une espèce d'un réseau alimentaire ?", ["D'autres espèces sont touchées", "Rien, jamais", "Toutes grandissent"], "Les êtres vivants dépendent les uns des autres."],
-   ["Quel organe commande tes mouvements volontaires ?", ["Le cerveau", "L'estomac", "Le poumon"], "Le message passe par les nerfs jusqu'aux muscles."]]}]},
- {id:"anglais",subject:"eng",icon:"🇬🇧",title:"English practice",lessons:["Se présenter","Les goûts et les loisirs","La routine et l'heure","Parler de ses habitudes et de sa journée","Comprendre des consignes et dialogues en anglais","Décrire une personne en anglais","Parler de ses capacités et demander de l'aide"],series:[
+   ["Quel organe commande tes mouvements volontaires ?", ["Le cerveau", "L'estomac", "Le poumon"], "Le message passe par les nerfs jusqu'aux muscles."]]},
+  {id:"sci-5",icon:"🌍",title:"Terre, Lune et risques",goal:"Expliquer des phénomènes naturels.",items:[
+   ["Combien de temps met la Terre pour faire un tour sur elle-même ?", ["Environ 24 heures", "Environ un mois", "Environ un an"], "Un tour autour du Soleil dure un an."],
+   ["Pourquoi y a-t-il des saisons ?", ["L'axe de la Terre est incliné", "La Terre est plus près du Soleil en été", "La Lune chauffe la Terre"], "En hiver, dans l'hémisphère Nord, la Terre est même un peu plus près du Soleil."],
+   ["Combien de planètes y a-t-il dans le système solaire ?", "8", "Pluton n'est plus comptée depuis 2006.", "De Mercure à Neptune.", "9-1"],
+   ["Quelle est la planète la plus proche du Soleil ?", ["Mercure", "Vénus", "Mars"], "L'ordre : Mercure, Vénus, Terre, Mars…"],
+   ["Pendant une éclipse de Soleil, qui passe devant le Soleil ?", ["La Lune", "La Terre", "Mars"], "Il ne faut jamais regarder le Soleil sans protection spéciale."],
+   ["Que faire pendant un séisme si l'on est en classe ?", ["S'abriter sous une table solide", "Courir dans l'escalier", "Se mettre près des vitres"], "On sort ensuite, quand les secousses sont finies."],
+   ["Qu'est-ce que la lave ?", ["De la roche fondue sortie d'un volcan", "De l'eau chaude", "De la cendre froide"], "Sous terre, on l'appelle magma."],
+   ["Que signifie une vigilance rouge de Météo-France ?", ["Un danger très important", "Un temps magnifique", "Une petite pluie"], "Les couleurs vont du vert au rouge."]]},
+  {id:"sci-6",icon:"🫀",title:"Corps et santé",goal:"Comprendre comment le corps fonctionne.",items:[
+   ["Quel organe fait circuler le sang ?", ["Le cœur", "Le foie", "L'estomac"], "C'est un muscle qui se contracte sans arrêt."],
+   ["Quel gaz de l'air passe dans le sang au niveau des poumons ?", ["Le dioxygène", "L'hélium", "Le méthane"], "Le sang rejette aussi du dioxyde de carbone."],
+   ["Dans quel ordre passent les aliments ?", ["Bouche, œsophage, estomac, intestin", "Bouche, estomac, œsophage, intestin", "Estomac, bouche, intestin, œsophage"], "Les nutriments passent dans le sang au niveau de l'intestin grêle."],
+   ["Un muscle est relié aux os par…", ["des tendons", "des nerfs", "des veines"], "Les ligaments, eux, relient les os entre eux."],
+   ["Que se passe-t-il quand on plie le bras ?", ["Le biceps se contracte", "Le biceps disparaît", "L'os se plie"], "Le triceps, derrière le bras, se relâche."],
+   ["Pourquoi se laver les mains avant de manger ?", ["Pour éliminer des microbes", "Pour avoir plus faim", "Pour les réchauffer"], "Il faut du savon et environ 30 secondes."],
+   ["Un enfant dort de 21 h à 7 h. Combien d'heures dort-il ?", "10", "Va jusqu'à minuit, puis jusqu'au matin.", "3 + 7 = 10 heures.", "24-21+7"],
+   ["À quoi sert un vaccin ?", ["À préparer le corps à se défendre", "À guérir une fracture", "À remplacer le sommeil"], "Il entraîne les défenses du corps contre une maladie."]]},
+  {id:"sci-7",icon:"🧪",title:"Démarche scientifique",goal:"Raisonner comme un chercheur.",items:[
+   ["Une hypothèse est…", ["une réponse possible à tester", "une réponse toujours vraie", "une opinion sur un ami"], "L'expérience permettra de la garder ou de la rejeter."],
+   ["Pour tester l'effet de l'eau sur des graines, que faut-il changer entre les pots ?", ["Seulement la quantité d'eau", "L'eau, la lumière et la terre", "Rien du tout"], "Un seul facteur change à la fois."],
+   ["Pourquoi refaire plusieurs fois une mesure ?", ["Pour obtenir un résultat plus sûr", "Pour perdre du temps", "Pour changer le résultat"], "Une mesure isolée peut contenir une erreur."],
+   ["Ton résultat contredit ton hypothèse. Que fais-tu ?", ["Je l'écris honnêtement et je cherche pourquoi", "Je change les mesures", "Je cache le résultat"], "On apprend aussi quand on s'est trompé."],
+   ["Le sable dans l'eau se sépare facilement par…", ["filtration ou décantation", "dissolution", "congélation"], "Le sable ne se dissout pas dans l'eau."],
+   ["L'huile et l'eau forment un mélange…", ["hétérogène", "homogène", "invisible"], "On distingue deux couches : l'huile flotte."],
+   ["Une voiture parcourt 180 km en 2 h. Quelle est sa vitesse moyenne ? … km/h", "90", "Combien en une heure ?", "180 ÷ 2 = 90 km/h.", "180/2"],
+   ["À quelle température l'eau pure gèle-t-elle ? … °C", "0", "C'est le repère du thermomètre.", "L'eau pure devient glace à 0 °C."]]}]},
+ {id:"anglais",subject:"eng",icon:"🇬🇧",title:"English practice",lessons:["Se présenter","Les goûts et les loisirs","La routine et l'heure","Parler de ses habitudes et de sa journée","Comprendre des consignes et dialogues en anglais","Décrire une personne en anglais","Parler de ses capacités et demander de l'aide","La maison, la famille et la nourriture en anglais","Dire ce que l'on fait en ce moment en anglais","Découvrir les pays anglophones"],series:[
   {id:"ang-1",icon:"👋",title:"Se présenter et décrire",goal:"Utiliser be, have got, he et she.",items:[
    ["« How old are you? » Quelle réponse convient ?",["I'm ten.","I have ten.","I'm fine."],"En anglais, on dit « je suis dix » : on emploie be pour l'âge."],
    ["Complète : She … my sister.","is","Le verbe be avec she.","She is my sister."],
@@ -5519,7 +5802,25 @@ const exerciseNotions=[
    ["« It's raining. Take your umbrella! » Que faut-il prendre ?", ["Un parapluie", "Un manteau", "Des lunettes"], "Umbrella = parapluie ; it's raining = il pleut."],
    ["« Open your books at page ten, please. » Que faut-il faire ?", ["Ouvrir son livre à la page 10", "Fermer son livre", "Écrire dix pages"], "Open = ouvrir, close = fermer."],
    ["« She has long brown hair and green eyes. » De quelle couleur sont ses yeux ?", ["Verts", "Marron", "Bleus"], "Green eyes. Brown décrit ses cheveux."],
-   ["« There are twenty-four pupils in my class. » Combien d'élèves ?", "24", "Twenty = 20.", "20 + 4 = 24.", "20+4"]]}]},
+   ["« There are twenty-four pupils in my class. » Combien d'élèves ?", "24", "Twenty = 20.", "20 + 4 = 24.", "20+4"]]},
+  {id:"ang-6",icon:"🏡",title:"Family, home and food",goal:"Enrichir ton vocabulaire.",items:[
+   ["Traduis : le frère", "brother|the brother", "Le mot commence par br-.", "Brother = frère, sister = sœur."],
+   ["« Grandmother » veut dire…", ["grand-mère", "belle-mère", "grande sœur"], "Grandfather = grand-père."],
+   ["Où cuisine-t-on ?", ["in the kitchen", "in the bedroom", "in the garden"], "Kitchen = cuisine, bedroom = chambre."],
+   ["Traduis : du pain", "bread|some bread", "Cinq lettres, comme br…", "Bread = pain."],
+   ["Quel mot est un fruit ?", ["strawberry", "carrot", "cheese"], "Strawberry = fraise, carrot = carotte, cheese = fromage."],
+   ["« I'm thirsty. » Que veut cette personne ?", ["Boire", "Manger", "Dormir"], "Thirsty = avoir soif, hungry = avoir faim."],
+   ["Complète : an … (choisis le mot qui va avec « an »)", ["apple", "banana", "pear"], "On met « an » devant un son de voyelle."],
+   ["« There is a cat in the garden. » signifie…", ["Il y a un chat dans le jardin.", "Le chat aime le jardin.", "Il y a des chats partout."], "There is + singulier, there are + pluriel."]]},
+  {id:"ang-7",icon:"⏳",title:"Now, places and culture",goal:"Dire ce qui se passe et connaître le monde anglophone.",items:[
+   ["Complète : Look! She … a song. (is singing / sings / sing)", ["is singing", "sings", "sing"], "L'action se passe en ce moment : be + verbe en -ing."],
+   ["« They are playing in the park. » Que font-ils en ce moment ?", ["Ils jouent au parc", "Ils nettoient le parc", "Ils quittent le parc"], "Are playing = sont en train de jouer."],
+   ["Quelle est la capitale du Royaume-Uni ?", ["London", "Dublin", "New York"], "Dublin est la capitale de l'Irlande."],
+   ["Quelle est la capitale des États-Unis ?", ["Washington, D.C.", "New York", "Los Angeles"], "New York est la plus grande ville, mais pas la capitale."],
+   ["Quelle fête a lieu le 31 octobre ?", ["Halloween", "Christmas", "Easter"], "Les enfants disent « Trick or treat! »."],
+   ["« Turn left. » veut dire…", ["Tourne à gauche", "Tourne à droite", "Va tout droit"], "Turn right = à droite, go straight on = tout droit."],
+   ["Quel mot veut dire « bibliothèque » ?", ["library", "bookshop", "school"], "Attention au faux ami : bookshop = librairie."],
+   ["Complète : My sister … got a bike. (has / have)", "has", "Avec he, she, it.", "She has got, I have got."]]}]},
  // V150 — nouvelles notions et matières
  {id:"dialogue",subject:"fr",icon:"🗨️",title:"Dialogue, ponctuation et texte",lessons:["Le dialogue et la ponctuation","Réviser et améliorer un texte","Préparer, rédiger et réviser un texte","Planifier et améliorer un texte","Comprendre un texte","Comprendre l'implicite et justifier une réponse"],series:[
   {id:"dia-1",icon:"🗨️",title:"Ponctuer un dialogue",goal:"Placer guillemets, tirets et signes de fin de phrase.",items:[
@@ -5595,7 +5896,16 @@ const exerciseNotions=[
    ["« Mettre le score à 0. Répéter 3 fois : ajouter 10. » Quel est le score final ?","30","Ajoute une fois par tour de boucle.","10 + 10 + 10 = 30.","3*10"],
    ["« Si le score dépasse 50, afficher Gagné. » Le score est 50. Le message s'affiche-t-il ?",["Non","Oui"],"50 ne dépasse pas 50 : il faut au moins 51."],
    ["Un robot avance de 4 cases, recule de 6, puis avance de 5. De combien de cases a-t-il avancé en tout depuis le départ ?","3","Suis les étapes dans l'ordre.","4 − 6 + 5 = 3 cases vers l'avant.","4-6+5"],
-   ["À quoi sert une boucle dans un programme ?",["À répéter des instructions","À arrêter l'ordinateur","À effacer l'écran"],"Elle évite de réécrire plusieurs fois la même chose."]]}]},
+   ["À quoi sert une boucle dans un programme ?",["À répéter des instructions","À arrêter l'ordinateur","À effacer l'écran"],"Elle évite de réécrire plusieurs fois la même chose."]]},
+  {id:"don-3",icon:"📈",title:"Tableaux, graphiques et pièges",goal:"Vérifier l'échelle, l'unité et le total.",items:[
+   ["Ventes : janvier 40, février 55, mars 35. Combien de ventes de moins en mars qu'en février ?", "20", "Compare deux mois seulement.", "55 − 35 = 20.", "55-35"],
+   ["Dans un tableau, le total est 100. On lit 35, 28 et une case vide. Que vaut-elle ?", "37", "Ajoute ce que tu connais.", "100 − 63 = 37.", "100-35-28"],
+   ["Un graphique commence à 90 au lieu de 0. Quel est le risque ?", ["Les écarts paraissent plus grands", "Les nombres deviennent faux", "Rien ne change jamais"], "Toujours lire l'échelle avant de conclure."],
+   ["Pour comparer le nombre d'élèves de 5 classes, le plus clair est…", ["un diagramme en barres", "une carte", "un texte"], "On compare vite la hauteur des barres."],
+   ["Sur 20 élèves, 8 viennent à pied. Quel pourcentage ? … %", "40", "Combien sur 100 ?", "8/20 = 40/100.", "8/20*100"],
+   ["Une plante mesure 4 cm lundi, 7 cm jeudi. Peut-on être sûr qu'elle mesurait 5 cm mardi ?", ["Non, on peut seulement l'estimer", "Oui, c'est obligatoire", "Oui, le tableau le prouve"], "Elle n'a pas été mesurée mardi."],
+   ["La moyenne de deux nombres est 10. L'un vaut 6. Que vaut l'autre ?", "14", "La somme des deux vaut 2 × 10.", "20 − 6 = 14.", "2*10-6"],
+   ["Un programme : « choisir 4, ajouter 6, multiplier par 5 ». Résultat ?", "50", "Fais les étapes dans l'ordre.", "(4 + 6) × 5 = 50.", "(4+6)*5"]]}]},
  {id:"defis",subject:"math",icon:"🏆",title:"Défis de fin de CM2",lessons:["Résoudre un problème en quatre phases","Résoudre un problème en plusieurs étapes","Choisir une représentation adaptée d'un nombre","Poser et effectuer les quatre opérations"],series:[
   {id:"def-1",icon:"✍️",title:"Opérations à poser",goal:"Poser sur une feuille, estimer, puis vérifier.",items:[
    ["4 587 + 12 936 = …","17 523","Aligne bien les unités.","L'ordre de grandeur est 4 600 + 12 900 = 17 500.","4587+12936"],
@@ -5624,7 +5934,7 @@ const exerciseNotions=[
    ["10 % de 70 € = … €","7","10 %, c'est un dixième.","70 ÷ 10 = 7 €.","70/10"],
    ["Quelle écriture n'est pas égale aux autres ?",["0,3","3/100","0,03"],"0,03 = 3/100, alors que 0,3 = 30/100."],
    ["2 + 1/2 s'écrit aussi…",["2,5","2,12","1,2"],"1/2 = 0,5, donc 2 + 0,5 = 2,5."]]}]},
- {id:"emc",subject:"emc",icon:"🤝",title:"Vivre ensemble et s'informer",lessons:["Les valeurs de la République","Droits, devoirs et respect","Débattre et vérifier une information"],series:[
+ {id:"emc",subject:"emc",icon:"🤝",title:"Vivre ensemble et s'informer",lessons:["Les valeurs de la République","Droits, devoirs et respect","Débattre et vérifier une information","Voter et comprendre les institutions","Refuser les discriminations","Être responsable sur Internet"],series:[
   {id:"emc-ex-1",icon:"🇫🇷",title:"République, droits et devoirs",goal:"Relier les grands principes à des situations réelles.",items:[
    ["Quelle est la devise de la République française ?",["Liberté, Égalité, Fraternité","Paix, Travail, Partage","Force, Honneur, Union"],"Elle est inscrite dans la Constitution et sur de nombreux bâtiments publics."],
    ["Que garantit la laïcité ?",["La liberté de croire ou de ne pas croire","L'interdiction de toute religion","Une religion pour tous"],"L'État est neutre et protège la liberté de conscience."],
@@ -5642,8 +5952,17 @@ const exerciseNotions=[
    ["Un élève est insulté chaque jour par le même groupe. De quoi s'agit-il ?",["De harcèlement","D'un jeu","D'un débat"],"Des violences qui se répètent sont du harcèlement. C'est puni par la loi."],
    ["Tu es témoin de harcèlement. Que faire ?",["Prévenir un adulte de confiance","Filmer et publier","Ne rien dire"],"Le témoin peut aider beaucoup en parlant."],
    ["Quel numéro aide les victimes de harcèlement et de cyberharcèlement ?",["Le 3018","Le 15","Le 3000"],"Le 3018 est gratuit et confidentiel. Le 15 est celui du SAMU."],
-   ["Dans un débat, reformuler l'idée de l'autre sert à…",["vérifier qu'on a bien compris","gagner du temps","se moquer"],"« Si je comprends bien, tu penses que… »"]]}]},
- {id:"arts",subject:"arts",icon:"🎨",title:"Couleurs, formes et œuvres",lessons:["Formes, couleurs et composition","Observer et décrire une œuvre","Observer une œuvre et décrire ses choix"],series:[
+   ["Dans un débat, reformuler l'idée de l'autre sert à…",["vérifier qu'on a bien compris","gagner du temps","se moquer"],"« Si je comprends bien, tu penses que… »"]]},
+  {id:"emc-ex-3",icon:"🏛️",title:"Institutions et engagement",goal:"Savoir qui décide et comment participer.",items:[
+   ["Qui vote les lois en France ?", ["Le Parlement", "La police", "Les maires"], "Il est formé de l'Assemblée nationale et du Sénat."],
+   ["Pour combien d'années le Président de la République est-il élu ?", "5", "On parle de quinquennat.", "Son mandat dure cinq ans.", "5"],
+   ["Pourquoi le vote est-il secret ?", ["Pour que chacun choisisse librement", "Pour gagner du temps", "Pour cacher les résultats"], "C'est le rôle de l'isoloir et de l'enveloppe."],
+   ["À quoi servent les délégués de classe ?", ["À porter la parole des élèves", "À punir", "À faire les devoirs des autres"], "Ils représentent tous les élèves, pas seulement leurs amis."],
+   ["À quoi servent les impôts ?", ["À financer hôpitaux, écoles, routes…", "À payer les jouets du maire", "À rien"], "Ce sont des services utiles à tous."],
+   ["Refuser un élève dans un jeu à cause de sa couleur de peau, c'est…", ["du racisme, puni par la loi", "une règle du jeu", "une simple opinion"], "Toute discrimination est interdite."],
+   ["Quel numéro d'urgence fonctionne dans toute l'Union européenne ?", ["Le 112", "Le 118", "Le 999"], "En France : 15 (SAMU), 17 (police), 18 (pompiers) et 112."],
+   ["Publier la photo d'un camarade sans son accord, c'est…", ["ne pas respecter son droit à l'image", "toujours permis", "obligatoire"], "Il faut demander l'accord, et celui des parents pour un enfant."]]}]},
+ {id:"arts",subject:"arts",icon:"🎨",title:"Couleurs, formes et œuvres",lessons:["Formes, couleurs et composition","Observer et décrire une œuvre","Observer une œuvre et décrire ses choix","L'art à travers le temps","Photographie, affiche et bande dessinée"],series:[
   {id:"art-1",icon:"🎨",title:"Couleurs et composition",goal:"Prévoir un mélange et organiser une image.",items:[
    ["En peinture, bleu + jaune donne…",["du vert","de l'orange","du violet"],"C'est un mélange de deux couleurs primaires."],
    ["En peinture, rouge + jaune donne…",["de l'orange","du vert","du marron clair"],"L'orange est une couleur secondaire."],
@@ -5661,8 +5980,17 @@ const exerciseNotions=[
    ["Quel peintre a représenté de nombreux nymphéas (nénuphars) ?",["Claude Monet","Vincent van Gogh","Léonard de Vinci"],"Il les observait dans son jardin de Giverny."],
    ["Quel peintre est l'auteur de « La Nuit étoilée » de 1889 ?",["Vincent van Gogh","Claude Monet","Henri Matisse"],"Le ciel y tourbillonne au-dessus d'un village."],
    ["Laquelle de ces phrases décrit sans interpréter ?",["« Une femme en bleu est assise à gauche. »","« Elle est sûrement triste. »","« L'artiste détestait l'hiver. »"],"On décrit d'abord ce qu'on voit ; on interprète ensuite, avec des indices."],
-   ["Coller des papiers et des matières variées sur un support, c'est faire…",["un collage","une gravure","une fresque"],"Une fresque est peinte sur un enduit de mur encore frais."]]}]},
- {id:"musique",subject:"mus",icon:"🎵",title:"Écouter et reconnaître",lessons:["Le rythme et la pulsation","La voix et les familles d'instruments","Rythme, pulsation et familles d'instruments"],series:[
+   ["Coller des papiers et des matières variées sur un support, c'est faire…",["un collage","une gravure","une fresque"],"Une fresque est peinte sur un enduit de mur encore frais."]]},
+  {id:"art-3",icon:"🏺",title:"Arts à travers le temps",goal:"Situer quelques œuvres et techniques.",items:[
+   ["Les peintures de la grotte de Lascaux datent…", ["de la Préhistoire", "du Moyen Âge", "du XXe siècle"], "Elles représentent surtout des animaux."],
+   ["Une image faite de petits morceaux de pierre ou de verre est…", ["une mosaïque", "une aquarelle", "une affiche"], "Les Romains en décoraient le sol de leurs maisons."],
+   ["Où trouve-t-on souvent des vitraux ?", ["Dans les églises et les cathédrales", "Dans les grottes", "Dans les stades"], "La lumière traverse le verre coloré."],
+   ["Quel artiste a peint « Guernica » ?", ["Pablo Picasso", "Claude Monet", "Léonard de Vinci"], "Le tableau dénonce le bombardement d'une ville espagnole en 1937."],
+   ["Quel sculpteur a créé « Le Penseur » ?", ["Auguste Rodin", "Gustave Eiffel", "Henri Matisse"], "La statue montre un homme assis, plongé dans ses pensées."],
+   ["Une œuvre abstraite…", ["ne représente pas forcément un objet reconnaissable", "représente toujours une personne", "n'a pas de couleur"], "Formes et couleurs peuvent suffire."],
+   ["Photographier du bas vers le haut (contre-plongée) rend le sujet…", ["plus imposant", "plus petit", "invisible"], "La plongée, du haut vers le bas, l'écrase au contraire."],
+   ["Le cartel, à côté d'une œuvre de musée, indique…", ["l'artiste, le titre, la date…", "le prix d'entrée", "la sortie"], "On y trouve aussi souvent la technique et les dimensions."]]}]},
+ {id:"musique",subject:"mus",icon:"🎵",title:"Écouter et reconnaître",lessons:["Le rythme et la pulsation","La voix et les familles d'instruments","Rythme, pulsation et familles d'instruments","Genres musicaux et grands compositeurs","Lire et inventer une partition simple"],series:[
   {id:"mus-1",icon:"🎻",title:"Les familles d'instruments",goal:"Classer selon la façon de produire le son.",items:[
    ["Le violon appartient à la famille…",["des cordes","des vents","des percussions"],"On frotte ses cordes avec un archet."],
    ["La flûte appartient à la famille…",["des vents","des cordes","des percussions"],"Le souffle fait vibrer l'air."],
@@ -5680,8 +6008,17 @@ const exerciseNotions=[
    ["Que se passe-t-il pendant un crescendo ?",["Le son devient de plus en plus fort","La musique ralentit","Le son s'arrête"],"Le contraire est le decrescendo."],
    ["Dans une chanson, la partie qui revient plusieurs fois avec les mêmes paroles est…",["le refrain","le couplet","l'introduction"],"Les paroles des couplets changent."],
    ["Chanter en « canon », c'est…",["chanter la même mélodie en commençant l'un après l'autre","chanter très fort","chanter sans paroles"],"« Frère Jacques » se chante souvent en canon."],
-   ["Combien de temps durent 5 mesures de 4 temps ?","20","Chaque mesure compte 4 temps.","5 × 4 = 20 temps.","5*4"]]}]},
- {id:"eps",subject:"eps",icon:"⚽",title:"Bouger, jouer, se protéger",lessons:["S'échauffer et pratiquer en sécurité","Coopérer et respecter les règles","S'échauffer, récupérer et progresser"],series:[
+   ["Combien de temps durent 5 mesures de 4 temps ?","20","Chaque mesure compte 4 temps.","5 × 4 = 20 temps.","5*4"]]},
+  {id:"mus-3",icon:"🎼",title:"Musiques et musiciens",goal:"Reconnaître des genres, des voix et quelques noms.",items:[
+   ["Quel compositeur a écrit « La Flûte enchantée » ?", ["Mozart", "Beethoven", "Vivaldi"], "C'est un opéra de 1791."],
+   ["Qui a composé « Les Quatre Saisons » ?", ["Vivaldi", "Mozart", "Ravel"], "Ce sont quatre concertos pour violon."],
+   ["Un spectacle où l'histoire est surtout chantée, avec orchestre et décors, est…", ["un opéra", "un ballet", "un concert de piano"], "Le ballet raconte par la danse."],
+   ["La voix de femme la plus aiguë est…", ["soprano", "alto", "basse"], "La basse est la voix d'homme la plus grave."],
+   ["Où est né le jazz ?", ["Aux États-Unis", "En Autriche", "En Chine"], "Il est né dans les communautés afro-américaines, notamment à La Nouvelle-Orléans."],
+   ["Combien de musiciens dans un quatuor ?", "4", "Un duo, un trio, un…", "Quatuor = quatre musiciens.", "2+2"],
+   ["Combien de lignes a une portée ?", "5", "Compte les doigts d'une main.", "Les notes s'écrivent sur les lignes et entre elles.", "5"],
+   ["Pourquoi protéger ses oreilles d'un son très fort ?", ["Les dégâts peuvent être définitifs", "Le son devient faux", "Le son ralentit"], "On baisse le volume et on fait des pauses."]]}]},
+ {id:"eps",subject:"eps",icon:"⚽",title:"Bouger, jouer, se protéger",lessons:["S'échauffer et pratiquer en sécurité","Coopérer et respecter les règles","S'échauffer, récupérer et progresser","Savoir nager et se comporter près de l'eau","Danser, s'orienter, relever un défi"],series:[
   {id:"eps-ex-1",icon:"🏃",title:"Corps et sécurité",goal:"Savoir préparer son corps et réagir.",items:[
    ["Pourquoi s'échauffer ?",["Pour préparer le corps à l'effort","Pour se fatiguer avant le jeu","Pour éviter de jouer"],"Le cœur, les muscles et les articulations se préparent progressivement."],
    ["Par quoi commence un bon échauffement ?",["Une marche ou une course lente","Un sprint","Un saut le plus haut possible"],"L'intensité augmente peu à peu."],
@@ -5699,8 +6036,17 @@ const exerciseNotions=[
    ["J'ai sauté 2,45 m, puis 2,60 m. De combien de centimètres ai-je progressé ? … cm","15","Calcule l'écart en centimètres.","260 − 245 = 15 cm.","260-245"],
    ["Trois tours de piste de 250 m : quelle distance ? … m","750","Multiplie.","3 × 250 = 750 m.","3*250"],
    ["En course d'orientation, quels sont les deux outils les plus utiles ?",["Une carte et une boussole","Un sifflet et un ballon","Une montre et une corde"],"La carte montre le terrain, la boussole indique le nord."],
-   ["Dans une course longue, quelle est la meilleure façon de partir ?",["À une allure que l'on peut tenir","Le plus vite possible","En reculant"],"Un départ trop rapide fatigue vite."]]}]},
- {id:"relations",subject:"var",icon:"💛",title:"Émotions, respect et protection",lessons:["Les émotions et les relations","Le corps, l'intimité et le consentement","Amitié, coopération et résolution des conflits"],series:[
+   ["Dans une course longue, quelle est la meilleure façon de partir ?",["À une allure que l'on peut tenir","Le plus vite possible","En reculant"],"Un départ trop rapide fatigue vite."]]},
+  {id:"eps-ex-3",icon:"🏊",title:"Natation, danse, orientation",goal:"Connaître les gestes utiles dans plusieurs activités.",items:[
+   ["Avant de plonger, il faut vérifier…", ["la profondeur et l'espace libre", "la couleur de l'eau seulement", "l'heure"], "On ne plonge jamais dans une eau que l'on ne connaît pas."],
+   ["En natation, où souffle-t-on ?", ["Dans l'eau", "Seulement hors de l'eau", "Jamais"], "On inspire hors de l'eau, puis on souffle dans l'eau."],
+   ["Un camarade est en difficulté dans l'eau. Que faire ?", ["Alerter un adulte ou le maître-nageur", "Sauter sans réfléchir", "Attendre"], "On peut aussi lui lancer un objet qui flotte."],
+   ["En danse, « à l'unisson » veut dire…", ["tous le même mouvement en même temps", "chacun son tour", "sans musique"], "Le canon, au contraire, décale les danseurs."],
+   ["À vélo, le casque est obligatoire en France jusqu'à…", ["12 ans (moins de 12 ans)", "6 ans", "16 ans"], "Il reste très conseillé à tout âge."],
+   ["Un élève court 100 m en 18,4 s, puis en 17,9 s. De combien de secondes s'améliore-t-il ? … s", "0,5", "Calcule l'écart.", "18,4 − 17,9 = 0,5 s.", "18.4-17.9"],
+   ["Sur une carte d'orientation, le nord se trouve en général…", ["en haut", "en bas", "à droite"], "On oriente la carte avec la boussole."],
+   ["En lutte, si le partenaire dit « stop », on…", ["arrête tout de suite", "continue un peu", "serre plus fort"], "La sécurité passe avant la victoire."]]}]},
+ {id:"relations",subject:"var",icon:"💛",title:"Émotions, respect et protection",lessons:["Les émotions et les relations","Le corps, l'intimité et le consentement","Amitié, coopération et résolution des conflits","Grandir : la puberté","Filles et garçons : égaux et libres de choisir"],series:[
   {id:"rel-1",icon:"💬",title:"Émotions et conflits",goal:"Reconnaître ce que l'on ressent et le dire avec respect.",items:[
    ["« J'ai les poings serrés et envie de crier. » Quelle émotion est la plus probable ?",["La colère","La joie","La surprise"],"Le corps donne des signes. Chacun peut les vivre un peu différemment."],
    ["Y a-t-il de « mauvaises » émotions ?",["Non, mais tous les comportements ne sont pas acceptables","Oui, il ne faut jamais être triste","Oui, la peur est interdite"],"On a le droit d'être en colère, pas de frapper."],
@@ -5718,7 +6064,72 @@ const exerciseNotions=[
    ["Un adulte te demande de garder un secret qui te met mal à l'aise. Que fais-tu ?",["J'en parle à un adulte de confiance","Je le garde pour toujours","Je pense que c'est ma faute"],"Un secret qui fait peur ou qui pèse doit être raconté. L'enfant n'est jamais responsable."],
    ["Le premier adulte à qui tu en parles ne t'écoute pas. Que fais-tu ?",["J'en parle à un autre adulte","J'abandonne","Je me tais"],"On continue jusqu'à être entendu : famille, enseignant, infirmière, médecin…"],
    ["Quel numéro gratuit un enfant en danger peut-il appeler ?",["Le 119","Le 118","Le 100"],"Le 119, Allô Enfance en danger, répond jour et nuit."],
-   ["Quelqu'un en ligne te demande une photo de toi. Que fais-tu ?",["Je n'envoie rien et je préviens un adulte","J'en envoie une seule","Je donne mon adresse à la place"],"On ne sait pas toujours qui se cache derrière un écran."]]}]}
+   ["Quelqu'un en ligne te demande une photo de toi. Que fais-tu ?",["Je n'envoie rien et je préviens un adulte","J'en envoie une seule","Je donne mon adresse à la place"],"On ne sait pas toujours qui se cache derrière un écran."]]},
+  {id:"rel-3",icon:"🌐",title:"Grandir, écrans et égalité",goal:"Réfléchir à des situations de la vie de tous les jours.",items:[
+   ["À la puberté, le corps change…", ["à un âge différent selon chacun", "le même jour pour tous", "seulement chez les garçons"], "Aller plus vite ou plus lentement que les autres est normal."],
+   ["À qui poser une question sur les changements du corps ?", ["À un parent, un soignant ou un adulte de confiance", "À un inconnu en ligne", "À personne"], "Toutes les questions sont permises."],
+   ["Quel métier peut faire une femme ?", ["Tous les métiers", "Seulement infirmière", "Seulement maîtresse"], "C'est vrai aussi pour les hommes : le métier n'a pas de sexe."],
+   ["Un groupe de discussion se moque d'un élève. Que fais-tu ?", ["Je n'ajoute rien et je préviens un adulte", "Je mets un pouce levé", "Je partage la moquerie"], "Un « j'aime » participe déjà à la moquerie."],
+   ["À la maison, qui peut mettre la table ?", ["Chacun, selon son âge", "Seulement les filles", "Seulement maman"], "Les tâches se partagent."],
+   ["Un ami te demande ton mot de passe « pour prouver ton amitié ». Que réponds-tu ?", ["Non, je le garde pour moi", "Oui, bien sûr", "Oui, mais une seule fois"], "Une vraie amitié n'a pas besoin de cette preuve."],
+   ["Tu as fait de la peine à quelqu'un. Que peux-tu faire ?", ["Le reconnaître et t'excuser", "Dire que c'est sa faute", "L'ignorer"], "On peut aussi chercher comment réparer."],
+   ["Avoir recours à un adulte quand un copain est en danger, c'est…", ["aider", "trahir", "rapporter pour rire"], "Protéger quelqu'un est plus important que garder un secret."]]}]},
+ {id:"bilanfr",subject:"fr",icon:"🎓",title:"Bilans de français",lessons:["Étudier les accords dans la phrase", "Conjuguer les temps et les modes étudiés en CM2", "Identifier les constituants principaux de la phrase"],series:[
+  {id:"bfr-1",icon:"1️⃣",title:"Bilan de français 1",goal:"Mélanger grammaire, conjugaison et orthographe.",items:[
+   ["« Au loin, on entend les cloches. » Quel est le sujet du verbe ?", ["on", "les cloches", "au loin"], "Qui entend ? « On »."],
+   ["Hier, elles sont … à la piscine. (aller)", "allées", "Avec être, on accorde.", "Elles : féminin pluriel."],
+   ["Un vitrail → des …", "vitraux", "Comme travail.", "Vitrail, travail, corail font leur pluriel en -aux."],
+   ["« Il a perdu … gants. » (ces / ses)", "ses", "Ce sont les siens.", "Ses = les siens."],
+   ["Demain, je … ma chambre. (nettoyer)", "nettoierai", "Au futur, le y change.", "y devient i devant un e muet : nettoierai."],
+   ["« Lentement, la tortue avance. » « Lentement » indique…", ["la manière", "le lieu", "la cause"], "Elle avance comment ?"],
+   ["Quel est le contraire de « adroit » ?", ["maladroit", "inadroit", "désadroit"], "Le préfixe mal- donne ici le contraire."],
+   ["« Ils ont mangé. » Quel est l'auxiliaire ?", ["avoir", "être", "manger"], "Ont : auxiliaire avoir au présent."]]},
+  {id:"bfr-2",icon:"2️⃣",title:"Bilan de français 2",goal:"Relire comme pour une vraie évaluation.",items:[
+   ["Trouve la phrase sans erreur.", ["Les enfants jouent dehors.", "Les enfants joue dehors.", "Les enfant jouent dehors."], "Nom et verbe portent la marque du pluriel."],
+   ["Trouve la phrase sans erreur.", ["Il faut ranger la cuisine.", "Il faut rangé la cuisine.", "Il faut rangez la cuisine."], "Après « il faut », le verbe est à l'infinitif."],
+   ["Trouve la phrase sans erreur.", ["Où est-ce que tu vas ?", "Ou est-ce que tu vas ?", "Où es-ce que tu vas ?"], "Où avec accent pour le lieu, et « est-ce »."],
+   ["Quand j'étais malade, je … du thé. (boire)", "buvais", "Pars de « nous buvons ».", "Buv- + -ais."],
+   ["La vaisselle ? Je l'ai … hier. (essuyer)", "essuyée", "« L' » remplace la vaisselle, placée avant.", "COD placé avant : accord au féminin."],
+   ["« Le vélo de Sarah est neuf. » « De Sarah » est…", ["un complément du nom", "un COI", "un attribut"], "Il complète le nom « vélo »."],
+   ["Un prix très bas est un prix…", ["dérisoire", "exorbitant", "élevé"], "Exorbitant veut dire beaucoup trop élevé."],
+   ["« Prends ton manteau, … il fait froid. » Quel mot convient ?", ["car", "mais", "ni"], "Le froid est la raison."]]},
+  {id:"bfr-3",icon:"3️⃣",title:"Bilan de français 3",goal:"Le niveau de fin de CM2, tout mélangé.",items:[
+   ["Trouve la phrase sans erreur.", ["Les fleurs qu'elle a cueillies sentent bon.", "Les fleurs qu'elle a cueilli sentent bon.", "Les fleurs qu'elle a cueillies sent bon."], "COD placé avant : cueillies. Le sujet de « sentent » est « les fleurs »."],
+   ["Si tu avais su, tu … plus tôt. (venir)", ["serais venu", "viendras", "es venu"], "Une hypothèse dans le passé demande ici le conditionnel passé."],
+   ["Ils … leurs erreurs. (reconnaître, présent)", "reconnaissent", "Comme « nous reconnaissons ».", "Radical reconnaiss- + -ent."],
+   ["Nous … à la fenêtre. (se pencher, passé composé) – un groupe de garçons", ["nous sommes penchés", "nous avons penchés", "nous sommes penché"], "Verbe pronominal : auxiliaire être et accord."],
+   ["« Fatiguée, Lina s'endormit. » « Fatiguée » se rapporte à…", ["Lina", "s'endormit", "aucun mot"], "L'adjectif est au féminin singulier, comme Lina."],
+   ["Que remplace « y » ? « J'aime Paris, j'y vais souvent. »", ["à Paris", "de Paris", "Paris et moi"], "Je vais souvent à Paris."],
+   ["Une personne qui dépense peu et évite le gaspillage est…", ["économe", "gaspilleuse", "bavarde"], "Économe est de la famille d'économie."],
+   ["prudent → elle avance … (adverbe en -ment)", "prudemment", "Deux m, et la fin garde le e de l'adjectif.", "-ent donne -emment."]]}]},
+ {id:"bilanmath",subject:"math",icon:"🎓",title:"Bilans de mathématiques",lessons:["Mémoriser et mobiliser les faits numériques", "Choisir la bonne opération dans un problème"],series:[
+  {id:"bma-1",icon:"1️⃣",title:"Bilan de mathématiques 1",goal:"Mélanger nombres, calcul et mesures.",items:[
+   ["8 × 7 + 4 = …", "60", "La multiplication d'abord.", "56 + 4 = 60.", "8*7+4"],
+   ["Arrondis 48 730 au millier le plus proche.", "49 000", "Regarde le chiffre des centaines.", "730 est plus proche de 1 000 que de 0.", "Math.round(48730/1000)*1000"],
+   ["5,6 + 0,45 = …", "6,05", "Écris 5,60.", "5,60 + 0,45 = 6,05.", "5.6+0.45"],
+   ["Quel signe ? 2/3 … 3/6", [">", "<", "="], "3/6 = 1/2, et 2/3 est plus grand que 1/2."],
+   ["Périmètre d'un rectangle de 7,5 cm sur 2,5 cm : … cm", "20", "Ajoute longueur et largeur, puis double.", "(7,5 + 2,5) × 2 = 20 cm.", "(7.5+2.5)*2"],
+   ["De 13 h 25 à 15 h 10, combien de minutes ?", "105", "Va d'abord jusqu'à 14 h.", "35 + 60 + 10 = 105.", "(15*60+10)-(13*60+25)"],
+   ["Quel est le quart de 100 ?", "25", "La moitié de la moitié.", "100 ÷ 4 = 25.", "100/4"],
+   ["6 stylos coûtent 9 €. Combien coûtent 2 stylos ? … €", "3", "Partage par 3.", "9 ÷ 3 = 3 €.", "9/3"]]},
+  {id:"bma-2",icon:"2️⃣",title:"Bilan de mathématiques 2",goal:"Choisir seul la méthode qui convient.",items:[
+   ["2 005 − 678 = …", "1 327", "Vérifie avec une addition.", "1 327 + 678 = 2 005.", "2005-678"],
+   ["64 × 25 = …", "1 600", "25, c'est 100 ÷ 4.", "64 ÷ 4 = 16, puis × 100.", "64*25"],
+   ["3/5 de 45 = …", "27", "Cherche un cinquième.", "9 × 3 = 27.", "45/5*3"],
+   ["Quel nombre est le plus proche de 10 ?", ["9,98", "10,1", "9,8"], "L'écart est de 0,02 seulement."],
+   ["Un parallélépipède a combien de faces ?", "6", "Pense à une boîte à chaussures.", "Dessus, dessous et quatre côtés.", "2+4"],
+   ["Combien de boîtes de 6 œufs pour 50 œufs ? (tous rangés)", "9", "Que fait-on du reste ?", "50 ÷ 6 = 8 reste 2 : il faut une boîte de plus.", "Math.ceil(50/6)"],
+   ["0,3 kg = … g", "300", "1 kg = 1 000 g.", "0,3 × 1 000 = 300 g.", "0.3*1000"],
+   ["On lance un dé. Obtenir un nombre plus petit que 7 est…", ["certain", "impossible", "peu probable"], "Les faces vont de 1 à 6."]]},
+  {id:"bma-3",icon:"3️⃣",title:"Bilan de mathématiques 3",goal:"Le niveau de fin de CM2, tout mélangé.",items:[
+   ["12,5 × 4 = …", "50", "Double deux fois.", "12,5 → 25 → 50.", "12.5*4"],
+   ["1 − 0,37 = …", "0,63", "Écris 1,00.", "100 − 37 = 63 centièmes.", "1-0.37"],
+   ["3/4 + 1/8 = … (écris une fraction)", "7/8", "Transforme en huitièmes.", "6/8 + 1/8 = 7/8.", "3/4+1/8"],
+   ["Un carré a une aire de 49 cm². Combien mesure son côté ? … cm", "7", "Quel nombre multiplié par lui-même ?", "7 × 7 = 49.", "Math.sqrt(49)"],
+   ["Le prix de 3 places est 25,50 €. Prix d'une place ? … €", "8,50", "Partage 24, puis 1,50.", "8 + 0,50 = 8,50 €.", "25.5/3"],
+   ["2, 5, 11, 23, … (× 2, puis + 1) Quel est le nombre suivant ?", "47", "Applique la règle à 23.", "23 × 2 + 1 = 47.", "23*2+1"],
+   ["Un père a 40 ans, 4 fois l'âge de sa fille. Dans 5 ans, quel âge aura-t-elle ?", "15", "Trouve d'abord son âge actuel.", "40 ÷ 4 = 10, puis 10 + 5 = 15.", "40/4+5"],
+   ["Le double d'un nombre, plus 9, donne 31. Quel est ce nombre ?", "11", "Remonte à l'envers.", "31 − 9 = 22, puis 22 ÷ 2 = 11.", "(31-9)/2"]]}]}
 ];
 // Les séries écrites en tableau : [question, [bonne réponse, autres…], explication] ou [question, "réponse|variante", indice, explication, calcul de contrôle].
 // La bonne réponse est toujours la première dans les données ; l'ordre affiché est mélangé à chaque passage.
