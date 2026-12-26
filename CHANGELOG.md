@@ -1,5 +1,31 @@
 # Journal des modifications — Mission École
 
+## V152 — Ateliers du CM2 enrichis (26 décembre 2026)
+
+### Ajouté
+
+- **Défis de raisonnement** : 18 de plus (24), avec des enchaînements d'opérations variés.
+- **Problèmes à étapes** : 9 modèles de plus (12), nombres tirés au hasard.
+- **Atelier autonomie** : 5 types de problèmes de plus (8) et 6 sujets d'écriture de plus (9).
+- **Salle de calcul** : niveau « Nombres à virgule » (réponse avec une virgule ou un point).
+- **Lecture** : 6 textes de plus (21), 36 questions.
+- **Expliquer pour apprendre** : 15 consignes de plus (20). **Réponses libres** : 9 travaux de plus (12).
+- **Simulations 6e** : 4 de plus (8) : se faire une place, téléphone et messages, préparer une évaluation, travailler en groupe.
+
+### Corrigé
+
+- Défis « Le matériel de la classe » et « La sortie scolaire » : la bonne réponse était refusée (120 attendu au lieu de 96, 12 au lieu de 21) et des indices étaient faux.
+- Réponses libres : le texte des cases de relecture était repoussé à droite et parfois coupé.
+
+### Modifié
+
+- « Expliquer pour apprendre » et « Réponses libres » : consignes repliées, à ouvrir une par une ; celles qui ont une réponse sont signalées.
+
+### Vérifié
+
+- Dans Chromium, en local : 24 défis réussis avec de vrais clics, calculs refaits (300 tirages par modèle de problème, 2 000 calculs), profil de la V151 rouvert sans perte, pas de débordement à 360 px. Autres tests : 0 échec.
+- **Non vérifié** : tablette, relecture par un enseignant.
+
 ## V151 — 20 leçons et 328 exercices de plus en CM2 (26 décembre 2026)
 
 ### Ajouté

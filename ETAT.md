@@ -13,6 +13,12 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
+## V152 — prête sur la branche, pas encore publiée
+- Ateliers du CM2 : 24 défis, 12 modèles de problèmes à étapes, 21 textes de lecture, 20 consignes de réflexion, 12 travaux libres, 8 simulations 6e, calcul avec des nombres à virgule.
+- Deux anciens défis de maths refusaient la bonne réponse : corrigés.
+- Tests Chromium en local : ateliers 15/15, lecture 11/11, exercices 26/26, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CM2 : 0 échec. Profil de la V151 rouvert sans perte.
+- Non vérifié : tablette, relecture par un enseignant.
+
 ## V151 — publiée le 26 décembre 2026 (site public : exercices 26/26, lecture 11/11, leçons sans échec), testée par la famille : tout fonctionne
 - CM2 : 20 leçons ajoutées en fin de matière (182 en tout) et 328 exercices (1 104 en tout, 36 notions, dont des bilans de français et de mathématiques).
 - Tests Chromium en local : exercices 26/26, lecture 11/11, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CM2 : 0 échec. Profil de la V150 rouvert sans perte.
@@ -64,10 +70,10 @@
 - `index.html` : toute l'application.
 - `CHANGELOG.md` : détail des changements ; `docs/DIAGNOSTIC_V142.md` : diagnostic, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
-- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `crawl`, `matrice`, `audit-niveau`).
+- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Laisser l'enfant se servir du CM2, puis noter ce qui est trop facile, trop dur ou trop long.
-2. Ajuster le CM2 selon ces retours, ou reprendre les exercices par notion pour un autre niveau.
+1. Publier la V152 après accord, puis tester sur la tablette : les deux défis corrigés, la salle de calcul « Nombres à virgule », les consignes repliées.
+2. Laisser l'enfant se servir du CM2, puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
 3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V150 sur `main` ; les données des enfants ne sont pas touchées.
+Retour arrière : `index.html` du commit de la V151 sur `main` ; les données des enfants ne sont pas touchées.
