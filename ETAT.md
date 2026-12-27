@@ -13,6 +13,12 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
+## V157 — prête sur la branche, pas encore publiée
+- « Mes erreurs » (CP et CM2) : erreurs notées avec leur cause probable, autres exercices ciblés, vérification au moins trois jours plus tard, résumé dans l'espace parent.
+- Donnée ajoutée, facultative : `state.practice.mistakes` (80 fiches au plus par enfant). Aucune autre clé changée. Afficher les erreurs ne modifie pas le profil.
+- Tests Chromium en local : erreurs 26/26 (`tests/erreurs.test.js`), et toutes les autres suites sans échec. Profil CM2 de la V156 rouvert sans perte.
+- Non vérifié : usage réel sur la tablette, relecture par un enseignant. Autres niveaux non couverts.
+
 ## V156 — publiée le 27 décembre 2026, testée sur la tablette
 - CM2 : 46 séries tirées au hasard, 9 séries sur documents, écoute et méthodes, « Pour aujourd'hui », troisième question ajoutée à 26 leçons. Total : 46 notions, 193 séries, 1 544 exercices par passage.
 - Scores au même endroit (`state.practice.conjugation`, identifiants `lib-…`, `docu-…`, `eco-…`, `met-…`) ; aucun nouveau champ enregistré.
@@ -98,7 +104,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `cp`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Laisser les enfants se servir du CP et du CM2, puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
-2. Autres niveaux (CE1 à CM1, 6e à 3e) : à enrichir seulement sur demande.
+1. Publier la V157 après accord, puis tester sur la tablette : se tromper exprès dans une série, ouvrir « Mes erreurs », faire une séance, regarder l'espace parent.
+2. Après quelques jours d'usage, voir si les causes repérées et les exercices proposés sont justes, et ajuster.
 3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V155 sur `main` ; les données des enfants ne sont pas touchées.
+Retour arrière : `index.html` du commit de la V156 sur `main` ; les données des enfants ne sont pas touchées.
