@@ -1,5 +1,29 @@
 # Journal des modifications — Mission École
 
+## V156 — CM2 : des exercices qui changent à chaque fois (27 décembre 2026)
+
+### Ajouté
+
+- 46 séries tirées au hasard à chaque passage (repérées par « toujours nouveau » ou à écouter) :
+  - calcul mental, opérations posées, nombres et fractions, mesures et problèmes (27 séries) ;
+  - conjugaison : 34 verbes, 8 temps et modes (9 séries) ;
+  - mots à écrire sous la dictée de la tablette (96 mots), adjectifs et pluriels (6 séries) ;
+  - anglais à écouter (4 séries).
+- Lire et croiser des documents (3 séries), écouter et retenir (3 séries), méthodes pour lire à voix haute, présenter et tenir un carnet de lecteur (3 séries).
+- « Pour aujourd'hui », en haut des exercices : une série à revoir et trois à découvrir. Rien de nouveau n'est enregistré.
+
+Total : 46 notions, 193 séries, 1 544 exercices par passage. Les 182 leçons ont toutes des exercices.
+
+### Corrigé
+
+- 26 leçons annonçaient « trois questions » et n'en avaient que deux : la troisième est ajoutée. Les leçons déjà validées le restent.
+
+### Vérifié
+
+- Dans Chromium, en local : exercices 31/31 (14 720 exercices tirés et recalculés), autres tests sans échec, profil CM2 de la V155 rouvert sans perte.
+- 2 770 formes conjuguées comparées à un dictionnaire de conjugaison indépendant : seul écart, « je peux » / « je puis », deux formes correctes.
+- **Non vérifié** : la vraie voix sur ces nouveaux exercices, relecture par un enseignant.
+
 ## V155 — Parcours CP : choisir une période (27 décembre 2026)
 
 ### Corrigé
