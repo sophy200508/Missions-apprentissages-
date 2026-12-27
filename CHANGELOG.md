@@ -1,5 +1,26 @@
 # Journal des modifications — Mission École
 
+## V157 — « Mes erreurs » : d'autres exercices sur ce qui a été raté (27 décembre 2026)
+
+### Ajouté (CP et CM2)
+
+- Chaque erreur est notée : question, réponse donnée, bonne réponse, et cause probable au CM2 quand la réponse est écrite (accents, auxiliaire, mauvais temps, retenue, virgule, table voisine…).
+- Sources CM2 : exercices, leçons, bilans, examens, défi multi-matières, salle de calcul, mots des dictées (au moment où le parent ouvre l'analyse). Sources CP : exercices, leçons, bilans.
+- « Mes erreurs » propose jusqu'à six autres exercices sur le même point. Au CM2, la question ratée revient à la fin. Au CP, un mot raté revient sous d'autres formes (image, lettres manquantes, étiquettes).
+- Une erreur est corrigée après deux séances réussies, à trois jours d'écart au moins. Une nouvelle erreur rouvre le point.
+- 20 nouveaux tirages au hasard : homophones, accord du verbe, participe passé, fonctions, classes de mots, fractions, multiples, priorités de calcul, suites…
+- Espace parent : « Erreurs à surveiller », avec les causes les plus fréquentes.
+- Les erreurs d'avant la V157 sont reprises : leçons ratées et séries non réussies (sans la réponse donnée, qui n'était pas enregistrée).
+
+### Corrigé
+
+- Sur un écran de 360 px, la colonne des matières dépassait un peu.
+
+### Non couvert
+
+- Niveaux CE1 à CM1 et 6e à 3e. Rédactions, défis de raisonnement, problèmes à étapes et positionnement CM2 ne sont pas analysés. Les textes de lecture ratés sont proposés à la relecture, sans analyse.
+- Le contenu n'a pas été relu par un enseignant.
+
 ## V156 — CM2 : des exercices qui changent à chaque fois (27 décembre 2026)
 
 ### Ajouté

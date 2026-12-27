@@ -184,6 +184,7 @@ label.rubricRow{display:flex;align-items:center;gap:12px;padding:9px;border-bott
 .cpTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0}
 .cpTile{min-width:64px;min-height:64px;padding:8px 16px;border-radius:14px;border:2px solid #435170;background:#26334f;color:#fff;font-size:30px;cursor:pointer}
 .cpTile.used{opacity:.2}.cpTile.wrong{border-color:#ff6b6b;background:#5b2633}
+@media(max-width:420px){.subjectList{grid-template-columns:1fr}}
 .exDoc{white-space:pre-line;font-size:17px;line-height:1.6;background:#fff;color:#111827;border-radius:14px;padding:16px;margin:12px 0}
 .cpText{white-space:pre-line;font-size:23px;line-height:1.75;background:#fff;color:#111827;border-radius:14px;padding:16px;margin:12px 0}
 .cpAnswers{display:grid;gap:12px;margin-top:14px}
@@ -200,7 +201,7 @@ label.rubricRow{display:flex;align-items:center;gap:12px;padding:9px;border-bott
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 156</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 157</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -234,6 +235,7 @@ label.rubricRow{display:flex;align-items:center;gap:12px;padding:9px;border-bott
 <button class="subjectBtn" onclick="runAppAction('showCollegePath')"><span class="subjectIcon">🎒</span><span class="subjectName">Parcours Mission 6e</span></button>
 
 <div class="sectionTitle" style="margin-top:18px">Ateliers spéciaux</div>
+<button class="subjectBtn" onclick="runAppAction('showMistakes')"><span class="subjectIcon">🛠️</span><span class="subjectName">Mes erreurs</span></button>
 <button class="subjectBtn" onclick="runAppAction('showExerciseHub')"><span class="subjectIcon">✏️</span><span class="subjectName">Exercices par notion</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','dictation')"><span class="subjectIcon">✍️</span><span class="subjectName">Dictées</span></button>
 <button class="subjectBtn" onclick="runAppAction('showWorkshop','writing')"><span class="subjectIcon">📝</span><span class="subjectName">Rédaction</span></button>
@@ -244,11 +246,11 @@ label.rubricRow{display:flex;align-items:center;gap:12px;padding:9px;border-bott
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V156 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V157 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="156";
+const APP_VERSION="157";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -1754,7 +1756,7 @@ function showLearnerHome(){
  applyLearnerLevelView(level);
  const isCP=level==="CP",isCE1=level==="CE1",isCE2=level==="CE2",isCM1=level==="CM1",isCM2=level==="CM2",isSixE=level==="6e";const isCycle4=["5e","4e","3e"].includes(level);
  const progress=isCP?`${(state.cpCompleted||[]).length}/${cpCurriculum.length} activités CP`:(isCE1?`${(state.ce1Completed||[]).length}/${ce1Curriculum.length} séquences CE1`:(isCE2?`${(state.ce2Completed||[]).length}/${ce2Curriculum.length} séquences CE2`:(isCM1?`${(state.cm1Completed||[]).length}/${cm1Curriculum.length} séquences CM1`:(isSixE?`${(state.sixeCompleted||[]).length}/${sixeCurriculum.length} séquences 6e`:(isCM2?`${state.completed.length}/${totalLessons()} missions CM2`:(isCycle4?`${(state[cycle4CompletedKey(level)]||[]).length}/${(cycle4Curricula[level]||[]).length} séquences ${level}`:"Parcours "+level+" à construire"))))));
- const content=isCP?`<button class="btn" onclick="showCPPath()">🌱 Continuer le parcours CP</button> <button class="btn" onclick="showCPExercises()">✏️ Mes exercices CP</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCE1?`<button class="btn" onclick="showCE1Path()">🌿 Continuer le parcours CE1</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCE2?`<button class="btn" onclick="showCE2Path()">🌳 Continuer le parcours CE2</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCM1?`<button class="btn" onclick="showCM1Path()">🌲 Continuer le parcours CM1</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isSixE?`<button class="btn" onclick="showSixEPath()">🎓 Continuer le parcours 6e</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCM2?`<button class="btn" onclick="renderSubjects();renderMain()">🚀 Continuer le parcours CM2</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:(isCycle4?`<button class="btn" onclick="showCycle4Path('${level}')">Continuer le parcours ${level}</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:`<div class="callout"><strong>Parcours ${escapeHTML(level)}</strong><p>Le niveau est enregistré. Les séquences, exercices et évaluations propres à ${escapeHTML(level)} seront ajoutés dans les prochaines étapes. Les leçons CM2 ne seront pas présentées comme adaptées à ce niveau.</p><button class="smallBtn" onclick="showLearnerSchoolProfile()">Vérifier le niveau scolaire</button><button class="btn" onclick="showGradeRoadmap()">🗺️ Construire mon année scolaire</button></div>`);
+ const content=isCP?`<button class="btn" onclick="showCPPath()">🌱 Continuer le parcours CP</button> <button class="btn" onclick="showCPExercises()">✏️ Mes exercices CP</button> ${mistakeButtonHTML()}<button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCE1?`<button class="btn" onclick="showCE1Path()">🌿 Continuer le parcours CE1</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCE2?`<button class="btn" onclick="showCE2Path()">🌳 Continuer le parcours CE2</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCM1?`<button class="btn" onclick="showCM1Path()">🌲 Continuer le parcours CM1</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isSixE?`<button class="btn" onclick="showSixEPath()">🎓 Continuer le parcours 6e</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:isCM2?`<button class="btn" onclick="renderSubjects();renderMain()">🚀 Continuer le parcours CM2</button> ${mistakeButtonHTML()}<button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:(isCycle4?`<button class="btn" onclick="showCycle4Path('${level}')">Continuer le parcours ${level}</button><button class="smallBtn" onclick="showGradeRoadmap()">🗺️ Mon année scolaire</button>`:`<div class="callout"><strong>Parcours ${escapeHTML(level)}</strong><p>Le niveau est enregistré. Les séquences, exercices et évaluations propres à ${escapeHTML(level)} seront ajoutés dans les prochaines étapes. Les leçons CM2 ne seront pas présentées comme adaptées à ce niveau.</p><button class="smallBtn" onclick="showLearnerSchoolProfile()">Vérifier le niveau scolaire</button><button class="btn" onclick="showGradeRoadmap()">🗺️ Construire mon année scolaire</button></div>`);
  $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Espace personnel</div><h2>Bonjour ${escapeHTML(name)} 👋</h2><p class="tiny">Ton niveau : ${escapeHTML(level)} · ${progress}</p></div><button class="smallBtn" onclick="showFamilyHome()">← Famille</button></div><div class="parentPanel"><h3>🎯 Mon travail</h3><p class="miniNote">Retrouve ici tes activités et ta progression personnelle.</p>${content}</div><div class="familyTopActions"><button class="smallBtn" onclick="showParent()">Espace parent</button><button class="smallBtn" onclick="showLearnerSchoolProfile()">Mon profil scolaire</button></div>`;
 }
 function showAddLearnerForm(){
@@ -2092,6 +2094,7 @@ function finishCPPeriodAssessment(){
  const session=window.cpAssessmentSession;if(!session)return;
  if(Object.keys(session.answers).length!==session.questions.length){alert("Réponds à toutes les questions avant de terminer.");return;}
  const score=session.questions.reduce((n,q,i)=>n+(session.answers[i]===q.correct?1:0),0);
+ session.questions.forEach((q,i)=>{const k=q.key.lastIndexOf("-");mistakeFromCPLesson(q.key.slice(0,k),Number(q.key.slice(k+1)),session.answers[i]);});
  if(!Array.isArray(state.cpAssessments))state.cpAssessments=[];
  state.cpAssessments.push({date:new Date().toISOString(),period:session.period,score,total:session.questions.length,details:session.questions.map((q,i)=>({lesson:q.lesson,question:q.question,correct:session.answers[i]===q.correct}))});
  if(state.cpAssessments.length>100)state.cpAssessments=state.cpAssessments.slice(-100);
@@ -2588,7 +2591,7 @@ function answerCPQuestion(index,qIndex,choice){
  const q=cpCurriculum[index]?.quiz[qIndex];if(!q)return;
  window.cpAnswerState=window.cpAnswerState||{};
  window.cpAnswerState[qIndex]=choice;
- const correct=choice===q[2];
+ const correct=choice===q[2];if(!correct)mistakeFromCPLesson(cpCurriculum[index].id,qIndex,choice);
  document.querySelectorAll(`[id^="cpq-${qIndex}-"]`).forEach((el,j)=>{el.disabled=true;if(j===q[2])el.classList.add("correct");else if(j===choice)el.classList.add("wrong");});
  const fb=$("cpfb-"+qIndex);if(fb)fb.textContent=(correct?"✓ Bonne réponse. ":"✗ Réessaie lors d'une prochaine lecture. ")+q[3];cpAuto(cpLessonText((correct?"Bravo ! ":"Regarde la bonne réponse. ")+q[3],cpCurriculum[index].subject));
 }
@@ -3021,6 +3024,7 @@ function showParent(){
  <div class="parentPanel"><h3>🧭 Référentiel détaillé des compétences</h3><p class="miniNote">Suivi par compétence et par matière, avec niveau observé, période, date, observation parentale et référence à une production.</p><button class="btn" onclick="showSkillFramework()">Ouvrir le référentiel CM2</button></div>\n <div class="parentPanel"><h3>📚 Agenda scolaire et devoirs</h3><p class="miniNote">Cahier de textes, échéances et préparation du sac à partir des séances datées.</p><button class="btn" onclick="showSchoolAgenda()">Ouvrir l’agenda</button></div>
  <div class="parentPanel"><h3>🗓️ Emploi du temps hebdomadaire</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Séances prévues</span><strong>${(state.weeklySchedule||[]).filter(x=>x.status==="Prévue").length}</strong></div><div class="parentMetric"><span class="tiny">Séances réalisées</span><strong>${(state.weeklySchedule||[]).filter(x=>x.status==="Réalisée").length}</strong></div><div class="parentMetric"><span class="tiny">Temps hors écran</span><strong>${(state.weeklySchedule||[]).filter(x=>x.status==="Réalisée"&&!x.screen).reduce((n,x)=>n+(x.duration||0),0)} min</strong></div></div><p class="miniNote">Organise les apprentissages et les activités de la semaine, avec des temps libres, des pauses et des activités hors écran. Aucun volume horaire n'est imposé.</p><button class="btn" onclick="showWeeklySchedule()">Ouvrir l'emploi du temps</button></div>
  <div class="parentPanel"><h3>📒 Carnet de travaux et de preuves</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">Travaux consignés</span><strong>${(state.evidenceLog||[]).length}</strong></div><div class="parentMetric"><span class="tiny">Matières documentées</span><strong>${new Set((state.evidenceLog||[]).map(x=>x.subjectId)).size}/11</strong></div></div><p class="miniNote">Conserve les traces des activités réalisées sur papier, à l'oral, en sortie, en sport ou à la maison.</p><button class="btn" onclick="showEvidenceJournal()">Ouvrir le carnet de travaux</button></div>
+ ${mistakeParentHTML()}
  <div class="parentPanel"><h3>Maîtrise des leçons</h3><p class="miniNote">Une leçon est considérée comme acquise après un quiz réussi avec 3 bonnes réponses sur 3. Les tentatives sont suivies pour repérer les notions à retravailler.</p><div class="parentGrid"><div class="parentMetric"><span class="tiny">Tentatives enregistrées</span><strong>${Object.values(state.attempts).reduce((a,b)=>a+(b.count||0),0)}</strong></div><div class="parentMetric"><span class="tiny">Notions à revoir</span><strong>${new Set(state.errors.map(e=>e.key)).size}</strong></div></div></div>
  <div class="parentPanel"><h3>🗓️ Révisions espacées</h3><div class="parentGrid"><div class="parentMetric"><span class="tiny">À réviser</span><strong>${dueReviewEntries().length}</strong></div><div class="parentMetric"><span class="tiny">Maîtrise durable</span><strong>${Object.values(state.spacedReview||{}).filter(e=>reviewStatus(e)==="Maîtrise durable").length}</strong></div></div><button class="btn" onclick="showSpacedReviews()">Ouvrir les révisions</button><p class="miniNote">Une réussite est reprogrammée à intervalles croissants ; une erreur rapproche la prochaine révision.</p></div>
  <div class="parentPanel"><h3>🧭 Parcours adaptatif</h3><p class="miniNote">Les révisions conseillées combinent les erreurs récentes, les résultats des trois derniers bilans et les leçons non encore validées.</p><div class="parentMetric"><span class="tiny">Révisions lancées</span><strong>${(state.adaptiveLog||[]).length}</strong></div><button class="btn" onclick="showAdaptivePath()">Voir les prochaines étapes</button></div>
@@ -3777,7 +3781,7 @@ function showWorkshop(type){
   content=`<p>Chaque bilan propose des questions issues des leçons déjà disponibles. Réponds sans regarder les cours. Un bilan réussi donne 50 XP une seule fois par trimestre.</p><div class="lessonGrid">${[1,2,3].map(n=>`<div class="lessonCard"><div class="eyebrow">Bilan de période</div><h3>${["Premier trimestre","Deuxième trimestre","Troisième trimestre"][n-1]}</h3><p>10 questions variées en français, mathématiques, histoire, géographie, sciences et anglais.</p><button class="btn" onclick="startAssessment(${n})">Commencer →</button><div class="tiny">${state["assessment"+n]?"✅ Déjà validé":"À passer"}</div></div>`).join("")}</div><div id="assessmentArea"></div>`;
  }else if(type==="review"){
   const err=state.errors;
-  content=`<p>Les notions ratées dans les quiz sont conservées ici. Reprends la leçon correspondante, puis retente son quiz.</p>${err.length?`<div class="lessonGrid">${[...new Set(err.map(e=>e.key))].map(key=>{const [sid,idx]=key.split(":");const s=courses.find(x=>x.id===sid);const l=s&&s.lessons[Number(idx)];return l?`<div class="lessonCard"><div class="eyebrow">${s.name}</div><h3>${l.title}</h3><p>${l.goal}</p><button class="btn" onclick="activeSubject='${sid}';openLesson(${Number(idx)})">Revoir la leçon →</button></div>`:""}).join("")}</div>`:'<div class="callout">Aucune difficulté enregistrée pour le moment. Continue les missions pour alimenter tes révisions !</div>'}`;
+  content=`<p>Les notions ratées dans les quiz sont conservées ici. Reprends la leçon correspondante, puis retente son quiz.</p><div class="actions">${mistakeButtonHTML()}</div>${err.length?`<div class="lessonGrid">${[...new Set(err.map(e=>e.key))].map(key=>{const [sid,idx]=key.split(":");const s=courses.find(x=>x.id===sid);const l=s&&s.lessons[Number(idx)];return l?`<div class="lessonCard"><div class="eyebrow">${s.name}</div><h3>${l.title}</h3><p>${l.goal}</p><button class="btn" onclick="activeSubject='${sid}';openLesson(${Number(idx)})">Revoir la leçon →</button></div>`:""}).join("")}</div>`:'<div class="callout">Aucune difficulté enregistrée pour le moment. Continue les missions pour alimenter tes révisions !</div>'}`;
  }else{
   const days=[
    ["Lundi","Français : une leçon + un exercice de rédaction (20 min)","Mathématiques : calcul mental (10 min)"],
@@ -3999,7 +4003,7 @@ function analyzeDictation(){
  const errors=[];let a=n,b=m;
  while(a>0||b>0){
   if(a>0&&b>0&&norm(expected[a-1])===norm(actual[b-1])&&dp[a][b]===dp[a-1][b-1]){a--;b--;continue;}
-  if(a>0&&b>0&&dp[a][b]===dp[a-1][b-1]+1){errors.push({type:"Mot différent",expected:expected[a-1],actual:actual[b-1]});a--;b--;continue;}
+  if(a>0&&b>0&&dp[a][b]===dp[a-1][b-1]+1){errors.push({type:"Mot différent",expected:expected[a-1],actual:actual[b-1],i:a-1});a--;b--;continue;}
   if(a>0&&dp[a][b]===dp[a-1][b]+1){errors.push({type:"Mot oublié",expected:expected[a-1],actual:"—"});a--;continue;}
   errors.push({type:"Mot ajouté",expected:"—",actual:actual[b-1]});b--;
  }
@@ -4010,6 +4014,7 @@ function analyzeDictation(){
  const score=Math.max(0,Math.round((1-errors.length/Math.max(n,m,1))*100));
  const list=errors.length?`<ol>${errors.slice(0,20).map(e=>`<li><strong>${e.type} :</strong> ${escapeHTML(e.actual)} ${e.type==="Mot ajouté"?"(à retirer)": "→ "+escapeHTML(e.expected)}</li>`).join("")}</ol>${errors.length>20?`<p class="miniNote">Les ${errors.length-20} autres différences ne sont pas affichées.</p>`:""}`:"<p>Bravo, aucun mot différent, oublié ou ajouté dans la comparaison.</p>";
  const report=`<div class="callout"><strong>Analyse indicative de ta dictée</strong><div class="parentGrid"><div class="parentMetric"><span class="tiny">Correspondance des mots</span><strong>${score}%</strong></div><div class="parentMetric"><span class="tiny">Différences repérées</span><strong>${errors.length}</strong></div></div><p>${substitutions} mot(s) différent(s), ${omissions} oublié(s), ${additions} ajouté(s).</p>${list}<p class="miniNote">Cette comparaison repère les différences de mots, sans noter les accents, la ponctuation, les majuscules ni expliquer automatiquement la règle grammaticale.</p></div>`;
+ mistakeFromDictation(expected,errors.filter(e=>e.type==="Mot différent"));
  state.dictationReports[i]={html:report,score,errors:errors.length,date:new Date().toISOString().slice(0,10)};
  state.dictations[i]=typed;save();
  $("dictAnalysis").innerHTML=report;
@@ -4065,7 +4070,7 @@ function saveWriting(){
 let assessmentState=null;
 function startAssessment(term){
  const pool=[];
- courses.forEach(s=>s.lessons.forEach((l,i)=>l.quiz.forEach((q,j)=>pool.push({subject:s.id,lesson:i,question:q}))));
+ courses.forEach(s=>s.lessons.forEach((l,i)=>l.quiz.forEach((q,j)=>pool.push({subject:s.id,lesson:i,qi:j,sid:s.id,li:i,question:q}))));
  const picked=[];
  // Sélection déterministe, répartie dans le programme, afin de varier les disciplines.
  for(let i=0;i<10;i++)picked.push(pool[(term*37+i*19)%pool.length]);
@@ -4082,6 +4087,7 @@ function finishAssessment(){
  const a=assessmentState,score=a.questions.filter((q,i)=>a.answers[i]===q.question[2]).length;
  const key="assessment"+a.term;
  if(score>=7&&!state[key]){state[key]=true;state.xp+=50;save();}
+ if(!a.noted){a.noted=true;mistakeFromExam(a.questions,a.answers);}
  $("assessmentResult").innerHTML=`<div class="callout"><div class="scoreBig">${score}/10</div><strong>${score>=7?"Bilan réussi ! +50 XP si c'est ta première réussite.":"Continue tes efforts : relis les explications et réessaie."}</strong><p>Seuil de réussite proposé : 7 bonnes réponses sur 10.</p></div>`;
 }
 
@@ -4108,7 +4114,7 @@ function mixedAnswer(i,j){if(mixedChallenge.answers[i]!==undefined||mixedChallen
 function finishMixedChallenge(){
  const c=mixedChallenge;if(!c||c.finished)return;
  c.finished=true;const score=c.items.filter((it,i)=>c.answers[i]===it.q[2]).length;
- c.items.forEach((it,i)=>{const key=it.sid+":"+it.li;if(c.answers[i]!==it.q[2]&&!state.errors.some(e=>e.key===key&&e.q===it.qi))state.errors.push({key,q:it.qi});});
+ mistakeFromExam(c.items,c.answers);
  const xp=score*2;state.xp+=xp;save();renderMixedChallenge();
  $("mixedResult").innerHTML=`<div class="callout"><div class="scoreBig">${score}/10</div><strong>${score>=8?"Excellent travail !":score>=6?"Bon effort, continue !":"Relis les explications et entraîne-toi encore."}</strong><p>Tu gagnes ${xp} XP pour ce défi. Les notions difficiles ont été ajoutées à tes révisions.</p></div>`;
 }
@@ -4157,7 +4163,7 @@ function saveMathAnswer(i){
 }
 function checkMathRound(){
  const r=mathRound;if(!r||r.checked||Object.keys(r.answers).length!==5)return;
- r.checked=true;const score=r.questions.filter((q,i)=>Number(r.answers[i])===q.answer).length;
+ r.checked=true;mistakeFromMathGym(r);const score=r.questions.filter((q,i)=>Number(r.answers[i])===q.answer).length;
  const xp=score*3;state.xp+=xp;save();renderMathGym();
  $("mathResult").innerHTML=`<div class="callout"><div class="scoreBig">${score}/5</div><strong>${score===5?"Parfait !":"Continue à t'entraîner."}</strong><p>Tu gagnes ${xp} XP. Les corrections détaillées sont affichées sous chaque calcul.</p></div>`;
 }
@@ -4246,7 +4252,7 @@ function renderV6Evaluation(){
 function answerV6Eval(i,j){if(!v6Evaluation||v6Evaluation.done||v6Evaluation.answers[i]!==undefined)return;v6Evaluation.answers[i]=j;renderV6Evaluation();}
 function finishV6Evaluation(){
  const e=v6Evaluation;if(!e||e.done||Object.keys(e.answers).length!==e.items.length)return;
- e.done=true;const score=e.items.filter((q,i)=>e.answers[i]===q.correct).length;
+ e.done=true;e.items.forEach((q,i)=>{const [sid,li,qi]=q.key.split(":");mistakeFromLesson(sid,Number(li),Number(qi),e.answers[i]);});const score=e.items.filter((q,i)=>e.answers[i]===q.correct).length;
  const old=state.v6.evaluations[e.subject]||{best:0,attempts:0};
  old.best=Math.max(old.best,score);old.attempts++;old.last=score;state.v6.evaluations[e.subject]=old;
  state.xp+=score*4;save();renderV6Evaluation();
@@ -4404,7 +4410,7 @@ function renderDiagnostic(){
 function answerDiagnostic(i,j){if(!diagnosticCurrent||diagnosticCurrent.done||diagnosticCurrent.answers[i]!==undefined)return;diagnosticCurrent.answers[i]=j;renderDiagnostic();}
 function finishDiagnostic(){
  const d=diagnosticCurrent;if(!d||d.done||Object.keys(d.answers).length!==d.items.length)return;
- d.done=true;const correct=d.items.filter((x,i)=>d.answers[i]===x.q[2]).length;
+ d.done=true;mistakeFromExam(d.items,d.answers);const correct=d.items.filter((x,i)=>d.answers[i]===x.q[2]).length;
  const by={fr:{ok:0,total:0},math:{ok:0,total:0}};
  d.items.forEach((x,i)=>{by[x.sid].total++;if(d.answers[i]===x.q[2])by[x.sid].ok++;});
  state.finalTools.diagnostic={score:correct,total:d.items.length,by,date:new Date().toISOString().slice(0,10)};
@@ -4649,7 +4655,7 @@ function answerCompetency(i,j){
 }
 function submitCompetencyAssessment(){
  const e=competencyExam;if(!e||e.submitted||Object.keys(e.answers).length!==e.items.length)return;
- e.submitted=true;
+ e.submitted=true;mistakeFromExam(e.items,e.answers);
  const by={};
  e.items.forEach((it,i)=>{
   by[it.sid]=by[it.sid]||{name:it.subject,ok:0,total:0,lessons:[]};
@@ -4717,7 +4723,7 @@ function answerDetailedAssessment(i,j){
 }
 function finishDetailedAssessment(){
  const e=detailedExam;if(!e||e.submitted||Object.keys(e.answers).length!==e.items.length)return;
- e.submitted=true;
+ e.submitted=true;mistakeFromExam(e.items,e.answers);
  const byLesson={};
  e.items.forEach((it,i)=>{
   const key=it.lessonIndex;
@@ -4775,7 +4781,7 @@ function renderMockExamSummary(e){
 }
 function submitMockExam(){
  if(!mockExam||mockExam.items.length!==20||Object.keys(mockExam.answers).length!==20||mockExam.items.some((_,i)=>!Number.isInteger(mockExam.answers[i])))return;
- mockExam.submitted=true;
+ mockExam.submitted=true;mistakeFromExam(mockExam.items,mockExam.answers);
  const score=mockExam.items.filter((it,i)=>mockExam.answers[i]===it.q[2]).length;const by={};
  mockExam.items.forEach((it,i)=>{by[it.subject]=by[it.subject]||{ok:0,total:0};by[it.subject].total++;if(mockExam.answers[i]===it.q[2])by[it.subject].ok++;});
  state.mockExams.push({date:new Date().toISOString(),score,total:20,by});if(state.mockExams.length>30)state.mockExams=state.mockExams.slice(-30);
@@ -6629,7 +6635,7 @@ function showExerciseHub(){
  const all=exerciseNotions.flatMap(n=>n.series),done=exerciseNotions.reduce((t,n)=>t+exerciseDoneCount(n),0);
  const groups=courses.map(c=>{const list=exerciseNotions.filter(n=>n.subject===c.id);return list.length?`<h3 style="margin:20px 0 10px">${c.icon} ${c.name}</h3><div class="lessonGrid">${list.map(n=>{const d=exerciseDoneCount(n),t=n.series.length;return `<article class="lessonCard"><h3>${n.icon} ${n.title}</h3><p>${t*8} exercices en ${t} séries</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${d===t?"✅ ":""}${d}/${t} séries réussies</span><button class="btn" onclick="showExercises('${n.id}')">Ouvrir →</button></div></article>`;}).join("")}</div>`:"";}).join("");
  $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Entraînement CM2</div><h2>✏️ Exercices par notion</h2><p class="tiny">${all.reduce((t,s)=>t+s.items.length,0)} exercices • ${done}/${all.length} séries réussies</p></div><button class="smallBtn" onclick="renderMain()">Retour aux matières</button></div>
- <div class="callout"><strong>Comment ça marche ?</strong> Choisis une notion, puis une série de 8 exercices. Une série est réussie à partir de 6 bonnes réponses du premier coup. Les séries « toujours nouveau » changent à chaque passage : tu peux les refaire autant que tu veux.</div>${exerciseTodayHTML()}${groups}`;
+ <div class="callout"><strong>Comment ça marche ?</strong> Choisis une notion, puis une série de 8 exercices. Une série est réussie à partir de 6 bonnes réponses du premier coup. Les séries « toujours nouveau » changent à chaque passage : tu peux les refaire autant que tu veux.</div>${mistakeBannerHTML()}${exerciseTodayHTML()}${groups}`;
 }
 function showExercises(id){
  const n=exerciseNotion(id);if(!n)return;
@@ -6656,7 +6662,7 @@ function exerciseLoad(pos){
  const run=exerciseRun,x=run.series.items[run.list[pos]];
  let order=null;
  if(x.t==="choix"){order=x.c.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}
- Object.assign(run,{pos,x,order,tries:0,done:false,ok:false,picked:null,typed:"",note:""});
+ Object.assign(run,{pos,x,order,tries:0,done:false,ok:false,picked:null,typed:"",first:null,note:""});
  cpStopVoice();exerciseSpeak=!!x.say;
 }
 function renderExercise(){
@@ -6666,14 +6672,14 @@ function renderExercise(){
  const zone=x.t==="choix"
   ?`<div class="answers">${run.order.map((j,k)=>`<button class="answer ${run.done&&j===x.a?"correct":run.done&&j===run.picked?"wrong":""}" onclick="answerExercise(${j})" ${run.done?"disabled":""}>${String.fromCharCode(65+k)}. ${escapeHTML(x.c[j])}</button>`).join("")}</div>`
   :`<label class="tiny" for="exInput" style="display:block;margin-top:12px">Ta réponse</label><input id="exInput" type="text" ${decimal?'inputmode="decimal"':""} maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${escapeHTML(run.typed)}" ${run.done?"disabled":""} onkeydown="if(event.key==='Enter'){event.preventDefault();checkExercise();}" style="width:100%;margin-top:6px;background:#0d1527;color:var(--text);border:1px solid ${run.done?(run.ok?"var(--green)":"var(--red)"):"#435170"};border-radius:10px;padding:12px;font:inherit;font-size:17px">${run.done?"":`<div class="actions"><button class="btn" onclick="checkExercise()">Vérifier</button></div>`}`;
- $("main").innerHTML=`<div class="lesson" id="exRun"><button class="back" onclick="cpStopVoice();showExercises('${run.id}')">← Retour aux séries</button><div class="eyebrow">${exerciseNotion(run.id).title} • Série ${run.index+1}${run.retry?" • Reprise":""}</div><h2>${series.icon} ${series.title}</h2><div class="pill">Exercice ${run.pos+1} sur ${run.list.length}</div>${series.doc?`<div class="exDoc">${escapeHTML(series.doc)}</div>`:""}${series.story?exerciseHearHTML(series.story,"Écouter le texte","cpSay(exerciseRun.series.story)"):""}
+ $("main").innerHTML=`<div class="lesson" id="exRun"><button class="back" onclick="cpStopVoice();${run.fix?"showMistakes()":`showExercises('${run.id}')`}">← ${run.fix?"Mes erreurs":"Retour aux séries"}</button><div class="eyebrow">${run.fix?"Mes erreurs • d'autres exercices":`${exerciseNotion(run.id).title} • Série ${run.index+1}${run.retry?" • Reprise":""}`}</div><h2>${series.icon} ${series.title}</h2><div class="pill">Exercice ${run.pos+1} sur ${run.list.length}</div>${series.doc?`<div class="exDoc">${escapeHTML(series.doc)}</div>`:""}${series.story?exerciseHearHTML(series.story,"Écouter le texte","cpSay(exerciseRun.series.story)"):""}
  <div class="quizQ"><strong style="font-size:17px;line-height:1.5">${escapeHTML(x.q)}</strong>${x.say?exerciseHearHTML(x.say,"Écouter","cpSay(exerciseRun.x.say)"):""}${zone}<div class="feedback" id="exFeedback" role="status" style="font-size:15px;color:${run.done&&run.ok?"var(--green)":"var(--yellow)"}">${run.note}</div>${run.done?`<div class="actions"><button class="btn" id="exNext" onclick="nextExercise()">${last?"Voir mon résultat":"Suivant"} →</button></div>`:""}</div></div>`;
  const focus=$(run.done?"exNext":"exInput");if(focus)focus.focus({preventScroll:true});
  if(exerciseSpeak){exerciseSpeak=false;cpSay(x.say);}
 }
 function exerciseClose(ok){
  const run=exerciseRun;run.done=true;run.ok=ok;
- if(!ok||run.tries>1)run.missed.push(run.list[run.pos]);
+ if(!ok||run.tries>1){run.missed.push(run.list[run.pos]);mistakeFromExercise();}
 }
 function answerExercise(j){
  const run=exerciseRun;if(!run||run.done||run.x.t!=="choix"||run.x.c[j]===undefined)return;
@@ -6685,7 +6691,7 @@ function checkExercise(){
  const run=exerciseRun,input=$("exInput");if(!run||run.done||!input||run.x.t!=="ecrire")return;
  const x=run.x;run.typed=input.value;
  if(!exerciseNormalize(run.typed)){run.note="Écris d'abord ta réponse.";renderExercise();return;}
- run.tries++;
+ run.tries++;if(run.tries===1)run.first=run.typed;
  if(exerciseMatches(x,run.typed)){exerciseClose(true);run.note=(run.tries===1?"✓ Bonne réponse ! ":"✓ Bien corrigé ! ")+escapeHTML(x.e);}
  else if(run.tries===1)run.note=("✏️ Pas encore. "+exerciseDiagnose(x,run.typed)).trim()+"<br>💡 "+escapeHTML(x.h);
  else{exerciseClose(false);run.note=`✗ La bonne réponse est « ${escapeHTML(x.r[0])} ». ${escapeHTML(x.e)}`;}
@@ -6698,6 +6704,7 @@ function nextExercise(){
 }
 function finishExercises(){
  const run=exerciseRun,series=run.series,n=exerciseNotion(run.id),total=run.list.length,score=total-run.missed.length,pass=exercisePassMark(total);
+ if(run.fix){finishMistakes(run.fix,score,total);return;}
  let gain=0;
  if(!run.retry){
   const scores=exerciseScores(),old=scores[series.id]&&typeof scores[series.id]==="object"?scores[series.id]:{};
@@ -6711,7 +6718,7 @@ function finishExercises(){
  $("main").innerHTML=`<div class="lesson"><button class="back" onclick="showExercises('${n.id}')">← Retour aux séries</button><div class="eyebrow">${n.title} • Série ${index+1}</div><h2>${series.icon} ${series.title}</h2>
  <div class="callout"><div class="scoreBig">${score}/${total}</div><strong>${score===total?"Bravo, tout est juste du premier coup !":score>=pass?"Bon travail ! Reprends ce qui reste à consolider.":"Relis la leçon, puis reprends les exercices à revoir."}</strong>${gain?`<p>+${gain} XP</p>`:""}</div>
  ${missed.length?`<h3>À revoir</h3>${missed.map(i=>{const x=series.items[i];return `<div class="example" style="margin:8px 0">${escapeHTML(x.q)}<br><strong>${escapeHTML(x.t==="choix"?x.c[x.a]:x.r[0])}</strong> — ${escapeHTML(x.e)}</div>`;}).join("")}`:""}
- <div class="actions">${missed.length?`<button class="btn" onclick="startExercises('${n.id}',${index},[${missed.join(",")}])">Reprendre ${missed.length>1?"ces "+missed.length+" exercices":"cet exercice"}</button>`:""}${next?`<button class="btn ${missed.length?"secondary":""}" onclick="startExercises('${n.id}',${index+1})">Série suivante →</button>`:""}<button class="btn secondary" onclick="showExercises('${n.id}')">Séries et leçons</button><button class="btn secondary" onclick="showExerciseHub()">Toutes les notions</button></div></div>`;
+ <div class="actions">${missed.length?`<button class="btn" onclick="startMistakes('s:${series.id}')">🛠️ D'autres exercices sur mes erreurs</button><button class="btn secondary" onclick="startExercises('${n.id}',${index},[${missed.join(",")}])">Reprendre ${missed.length>1?"ces "+missed.length+" exercices":"cet exercice"}</button>`:""}${next?`<button class="btn ${missed.length?"secondary":""}" onclick="startExercises('${n.id}',${index+1})">Série suivante →</button>`:""}<button class="btn secondary" onclick="showExercises('${n.id}')">Séries et leçons</button><button class="btn secondary" onclick="showExerciseHub()">Toutes les notions</button></div></div>`;
  scrollToMainView();
 }
 
@@ -6999,7 +7006,7 @@ function showCPExercises(){
  currentLesson=null;cpExercise=null;cpStopVoice();
  const all=cpNotions.flatMap(n=>n.series),done=all.filter(cpPassed).length;
  const groups=[...new Set(cpNotions.map(n=>n.subject))].map(subject=>`<h3 style="margin:20px 0 10px">${escapeHTML(subject)}</h3><div class="lessonGrid">${cpNotions.filter(n=>n.subject===subject).map(n=>{const d=cpPassedCount(n),t=n.series.length;return `<article class="lessonCard"><h3>${n.icon} ${n.title}</h3><p>${t} séries</p><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${d===t?"✅ ":""}${d}/${t} réussies</span><button class="btn" onclick="showCPNotion('${n.id}')">Ouvrir →</button></div></article>`;}).join("")}</div>`).join("");
- $("main").innerHTML=cpHeadHTML("Entraînement CP","✏️ Mes exercices CP",`${done}/${all.length} séries réussies`,"showCPPath()","Parcours CP")+`<div class="callout"><strong>Pour l'adulte :</strong> l'application lit les consignes à voix haute. Choisis une série qui correspond à ce que l'enfant a déjà appris ; cinq à dix minutes suffisent. ${dictationSpeechAvailable()?"Vérifie que le son de la tablette est allumé.":"La voix n'est pas disponible sur ce navigateur : lis les consignes à l'enfant."}</div>${cpPathHTML()}${groups}`;
+ $("main").innerHTML=cpHeadHTML("Entraînement CP","✏️ Mes exercices CP",`${done}/${all.length} séries réussies`,"showCPPath()","Parcours CP")+`<div class="callout"><strong>Pour l'adulte :</strong> l'application lit les consignes à voix haute. Choisis une série qui correspond à ce que l'enfant a déjà appris ; cinq à dix minutes suffisent. ${dictationSpeechAvailable()?"Vérifie que le son de la tablette est allumé.":"La voix n'est pas disponible sur ce navigateur : lis les consignes à l'enfant."}</div>${mistakeBannerHTML()}${cpPathHTML()}${groups}`;
 }
 function showCPNotion(id){
  const n=cpNotion(id);if(!n)return;
@@ -7027,7 +7034,7 @@ function renderCPExercise(){
  const text=s.text?`<div class="cpText">${escapeHTML(s.text)}</div>`:"";
  const story=s.story?(voice?`<button class="btn secondary" onclick="cpSay(cpExercise.series.story)">🔊 Réécouter l'histoire</button>`:`<div class="cpText">${escapeHTML(s.story)}</div>`):"";
  const read=!voice&&x[4]?`<p class="miniNote">Un adulte lit : « ${escapeHTML(x[4].replace(/\[\/?en\]/g,""))} »</p>`:"";
- $("main").innerHTML=`<div class="lesson" id="cpEx"><button class="back" onclick="showCPNotion('${r.id}')">← Retour</button><div class="eyebrow">${escapeHTML(cpNotion(r.id).title)}</div><h2>${s.title}</h2>
+ $("main").innerHTML=`<div class="lesson" id="cpEx"><button class="back" onclick="${r.fix?"showMistakes()":`showCPNotion('${r.id}')`}">← Retour</button><div class="eyebrow">${escapeHTML(cpNotion(r.id).title)}</div><h2>${s.title}</h2>
  <div class="progressMeta"><span class="pill">${r.pos+1} sur ${r.items.length}</span>${voice?`<button class="smallBtn" onclick="cpToggleVoice()" aria-pressed="${off}">${off?"🔇 Voix coupée":"🔊 Voix automatique"}</button>`:""}</div>${text}${story}
  <div class="quizQ"><div class="cpAsk">${voice?`<button class="cpHear" onclick="cpSay(cpQuestionText())" aria-label="Écouter la consigne">🔊</button>`:""}<strong>${escapeHTML(x[0]).replace(/ ([?!:»])/g,"\u00a0$1").replace(/« /g,"«\u00a0")}</strong></div>${read}
  ${show?`<div class="cpShow">${typeof show==="object"?show.html:escapeHTML(show)}</div>`:""}
@@ -7037,22 +7044,23 @@ function renderCPExercise(){
 }
 function answerCPExercise(j){
  const r=cpExercise;if(!r||r.done||r.wrong.includes(j)||r.x[5]||r.x[2][j]===undefined)return;
- if(j===0){r.done=true;if(!r.wrong.length)r.score++;else r.missed.push(r.x);r.note=(r.wrong.length?"Oui, c'est ça ! ":"Bravo ! ")+r.x[3];}
+ if(j===0){r.done=true;if(!r.wrong.length)r.score++;else{r.missed.push(r.x);mistakeFromCP();}r.note=(r.wrong.length?"Oui, c'est ça ! ":"Bravo ! ")+r.x[3];}
  else{
   r.wrong.push(j);
-  if(r.wrong.length>1||r.x[2].length===2){r.done=true;r.missed.push(r.x);r.note="Regarde la bonne réponse. "+r.x[3];}
+  if(r.wrong.length>1||r.x[2].length===2){r.done=true;r.missed.push(r.x);mistakeFromCP();r.note="Regarde la bonne réponse. "+r.x[3];}
   else r.note="Pas encore. Essaie une autre réponse.";
  }
  renderCPExercise();cpAuto(r.note);
 }
 function finishCPExercise(){
+ if(cpExercise.fix){finishMistakes(cpExercise.fix,cpExercise.score,cpExercise.items.length);return;}
  const r=cpExercise,s=r.series,n=cpNotion(r.id),total=r.items.length,pass=exercisePassMark(total),scores=exerciseScores(),old=scores[s.id]&&typeof scores[s.id]==="object"?scores[s.id]:{};
  let gain=0;if(!old.rewarded&&r.score>=pass){gain=10;state.xp=Math.min((Number(state.xp)||0)+gain,10000000);}
  scores[s.id]={best:Math.max(Number(old.best)||0,r.score),attempts:(Number(old.attempts)||0)+1,last:r.score,rewarded:!!old.rewarded||gain>0,date:new Date().toISOString()};save();
  const next=r.index+1<n.series.length,msg=r.score===total?"Bravo, tout est juste !":r.score>=pass?"Très bien ! Tu as réussi la série.":"Tu as bien travaillé. Tu peux recommencer pour progresser.";
  $("main").innerHTML=`<div class="lesson" id="cpEx"><button class="back" onclick="showCPNotion('${n.id}')">← Retour</button><h2>${s.title}</h2><div class="callout" style="text-align:center"><div style="font-size:32px;line-height:1.4">${"⭐".repeat(r.score)}${"☆".repeat(total-r.score)}</div><div class="scoreBig">${r.score}/${total}</div><strong style="font-size:20px">${msg}</strong>${gain?`<p>+${gain} XP</p>`:""}</div>
  ${r.missed.length?`<h3>À revoir ensemble</h3>${r.missed.map(x=>`<div class="example" style="margin:8px 0">${escapeHTML(x[0])}${typeof x[1]==="string"&&x[1]?" "+escapeHTML(x[1]):""}<br><strong>${escapeHTML(x[2][0])}</strong> — ${escapeHTML(x[3])}</div>`).join("")}`:""}
- <div class="actions"><button class="btn" onclick="startCPExercise('${n.id}',${r.index})">🔁 Recommencer</button>${next?`<button class="btn" onclick="startCPExercise('${n.id}',${r.index+1})">Série suivante ➡️</button>`:""}<button class="btn secondary" onclick="showCPExercises()">Tous les exercices</button></div></div>`;
+ <div class="actions">${r.missed.length?`<button class="btn" onclick="startMistakes('c:${s.id}')">🛠️ M'entraîner sur mes erreurs</button>`:""}<button class="btn" onclick="startCPExercise('${n.id}',${r.index})">🔁 Recommencer</button>${next?`<button class="btn" onclick="startCPExercise('${n.id}',${r.index+1})">Série suivante ➡️</button>`:""}<button class="btn secondary" onclick="showCPExercises()">Tous les exercices</button></div></div>`;
  cpExercise=null;cpAuto(msg);
 }
 function cpLessonExercisesHTML(id){
@@ -7106,10 +7114,10 @@ function placeCPTile(i){
  r.bad=null;
  if(r.tiles[i]===r.x[5][r.placed]){
   r.used.push(i);r.placed++;r.note="";
-  if(r.placed===r.x[5].length){r.done=true;if(!r.wrong.length)r.score++;else r.missed.push(r.x);r.note=(r.wrong.length?"Oui, c'est ça ! ":"Bravo ! ")+r.x[3];}
+  if(r.placed===r.x[5].length){r.done=true;if(!r.wrong.length)r.score++;else{r.missed.push(r.x);mistakeFromCP();}r.note=(r.wrong.length?"Oui, c'est ça ! ":"Bravo ! ")+r.x[3];}
  }else{
   r.wrong.push(i);r.bad=i;
-  if(r.wrong.length>=4){r.placed=r.x[5].length;r.used=r.tiles.map((_,k)=>k);r.done=true;r.missed.push(r.x);r.note="Regarde la bonne réponse. "+r.x[3];}
+  if(r.wrong.length>=4){r.placed=r.x[5].length;r.used=r.tiles.map((_,k)=>k);r.done=true;r.missed.push(r.x);mistakeFromCP();r.note="Regarde la bonne réponse. "+r.x[3];}
   else r.note="Pas encore. Essaie une autre étiquette.";
  }
  renderCPExercise();if(r.note)cpAuto(r.note);
@@ -7143,6 +7151,305 @@ function cpQuizSpeech(q,choices,subject){return cpLessonText(q+" … "+choices.j
 function cpSayQuiz(index,i){const l=cpCurriculum[index],q=l?.quiz[i];if(q)cpSay(cpQuizSpeech(q[0],q[1],l.subject));}
 function cpSayAssessment(i){const q=window.cpAssessmentSession?.questions[i];if(q)cpSay(cpQuizSpeech(q.question,q.choices,q.subject));}
 
+// V157 — « Mes erreurs » (CP et CM2) : chaque erreur est notée avec sa cause probable, puis d'autres exercices du même type sont proposés.
+// Une erreur est corrigée après deux séances réussies, la seconde au moins trois jours plus tard.
+// state.practice.mistakes = {clé:{n,list:[{q,a,r,c,d,x}],step,due,last,fixed}}. Clés : s:série CM2, l:matière:leçon CM2, d:mots des dictées, c:série CP, k:leçon CP.
+Object.assign(cm2Gen,{
+ reco(){
+  const T=["pr","im","fu","pc","ps","co","pq"];
+  for(let i=0;;i++){
+   const v=cm2Pick(cm2Verbs),t=cm2Pick(T),p=t==="ps"?cm2Pick([2,5]):cm2Rand(2,5),f=cm2Form(v,t,p);
+   const same=T.filter(o=>o!==t&&(o!=="ps"||p===2||p===5)&&cm2Form(v,o,p)===f);if(same.length)continue;
+   const s=["","","Il","Nous","Vous","Ils"][p];
+   return [`« ${s} ${f} ${v.c}. » À quel temps est le verbe ?`,[cm2Tenses[t],...cm2Shuffle(T.filter(o=>o!==t)).slice(0,2).map(o=>cm2Tenses[o])],`« ${s} ${f} » : verbe ${v.inf}, ${cm2Tenses[t]}.`];
+  }
+ },
+ aux(){const v=cm2Pick(cm2Verbs),s=cm2Pick(["Il","Mon voisin","Le garçon"]),e=v.aux==="être";return [`« ${s} … ${v.pp} ${v.c}. » Quel auxiliaire faut-il ?`,e?["est","a","et"]:["a","est","à"],`${s} ${e?"est":"a"} ${v.pp} ${v.c} : le verbe ${v.inf} se conjugue avec ${v.aux}.`];},
+ ppetre(){for(;;){const x=cm2Conjugate(cm2Pick(["pc","pc","pq"]));if(cm2Verbs.some(v=>v.aux==="être"&&x[0].startsWith(`Conjugue ${v.inf} `)))return x;}},
+ ppcod(){
+  const [n,f,pl,inf,pp]=cm2Pick(cm2CodBank),end=(f?"e":"")+(pl&&!/s$/.test(pp+(f?"e":""))?"s":""),before=Math.random()<.65;
+  return before?[`Accorde le participe passé : « ${n} que nous avons … » (${inf})`,pp+end,"Où est le COD ? S'il est placé avant le verbe, le participe s'accorde avec lui.",`Nous avons ${pp} quoi ? ${n}, placé avant : ${pp+end}.`]
+  :[`Accorde le participe passé : « Nous avons … ${n[0].toLowerCase()+n.slice(1)}. » (${inf})`,pp,"Où est le COD ? S'il est placé après le verbe, le participe ne change pas.",`Le COD « ${n[0].toLowerCase()+n.slice(1)} » est placé après : ${pp}, sans accord.`];
+ },
+ sujet(){const [s,p,inf,c,why]=cm2Pick(cm2SubjectBank),t=cm2Pick(["pr","im","fu"]),v=cm2Verbs.find(x=>x.inf===inf);return [`Accorde le verbe ${inf} (${cm2Tenses[t]}) : « ${s} … ${c}. »`,cm2Form(v,t,p),"Cherche le nom noyau du sujet : qui est-ce qui fait l'action ?",`${why} : ${cm2Form(v,t,p)}.`];},
+ homo1:()=>cm2Homophone(0),homo2:()=>cm2Homophone(1),homo3:()=>cm2Homophone(2),homo4:()=>cm2Homophone(3),homo5:()=>cm2Homophone(cm2Rand(0,3)),
+ fonction(){const [s,g,f,e]=cm2Pick(cm2FunctionBank);return [`« ${s} » Quelle est la fonction de « ${g} » ?`,[f,...cm2Shuffle(["COD","COI","complément circonstanciel","sujet","attribut du sujet"].filter(x=>x!==f)).slice(0,2)],e];},
+ classe(){const [s,g,f,e]=cm2Pick(cm2ClassBank);return [`« ${s} » Quelle est la classe de « ${g} » ?`,[f,...cm2Shuffle(["un nom","un verbe","un adjectif","un adverbe","une préposition","un pronom","un déterminant"].filter(x=>x!==f)).slice(0,2)],e];},
+ compareint(){const a=cm2Rand(12,980),b=cm2Rand(101,899),n=a*1000+b,l=[n,a*1000+Number(String(b).split("").sort().join("")),(a-1)*1000+999].map(cm2Fr);if(new Set(l).size<3)return cm2Gen.compareint();return [`Quel est le plus grand nombre : ${cm2Shuffle(l).join(" ; ")} ?`,l,`Compare d'abord les milliers, puis les centaines : ${l[0]}.`];},
+ arrondint(){const [k,nm]=cm2Pick([[10,"à la dizaine"],[100,"à la centaine"],[1000,"au millier"]]);let n;do n=cm2Rand(1200,98999);while(n%k===k/2);const r=Math.floor((n+k/2)/k)*k;return cm2Num(`Arrondis ${cm2Fr(n)} ${nm}.`,r,"Regarde seulement le chiffre juste après celui que tu gardes : 5 ou plus, on monte.",`${cm2Fr(n)} est plus proche de ${cm2Fr(r)}.`,`Math.floor((${n}+${k/2})/${k})*${k}`);},
+ fraccomp(){const d=cm2Rand(5,12),l=cm2Shuffle([1,2,3,4,5,6,7,8,9].filter(x=>x<=d+2)).slice(0,3);
+  if(Math.random()<.5){l.sort((a,b)=>b-a);return [`Quelle est la plus grande fraction : ${cm2Shuffle(l).map(x=>x+"/"+d).join(" ; ")} ?`,l.map(x=>x+"/"+d),`Les parts ont la même taille : ${l[0]} parts, c'est plus que ${l[1]}.`];}
+  const n=cm2Rand(1,3),m=cm2Shuffle([4,5,6,7,8,9,10]).slice(0,3).sort((a,b)=>a-b);return [`Quelle est la plus grande fraction : ${cm2Shuffle(m).map(x=>n+"/"+x).join(" ; ")} ?`,m.map(x=>n+"/"+x),`Même nombre de parts : plus on partage en peu de parts, plus chaque part est grande. C'est ${n}/${m[0]}.`];},
+ fracencadre(){const d=cm2Rand(3,9),q=cm2Rand(1,6),n=d*q+cm2Rand(1,d-1);return [`Entre quels nombres entiers se trouve ${n}/${d} ?`,[`${q} et ${q+1}`,`${q-1} et ${q}`,`${q+1} et ${q+2}`],`${q} = ${q*d}/${d} et ${q+1} = ${(q+1)*d}/${d} : ${n}/${d} est entre les deux.`];},
+ multiple(){const k=cm2Pick([3,4,5,6,9,10,25]),r=k*cm2Rand(4,30),o=[];while(o.length<2){const x=r+cm2Rand(-12,12);if(x>0&&x%k&&!o.includes(x))o.push(x);}return [`Lequel de ces nombres est un multiple de ${k} : ${cm2Shuffle([r,...o]).join(" ; ")} ?`,[r,...o].map(String),`${k} × ${r/k} = ${r}.`];},
+ priorite(){const a=cm2Rand(2,20),b=cm2Rand(2,9),c=cm2Rand(2,9),k=cm2Rand(0,2);return k===0?cm2Num(`${a} + ${b} × ${c} = …`,a+b*c,"Sans parenthèses, la multiplication passe avant l'addition.",`${b} × ${c} = ${b*c}, puis ${a} + ${b*c} = ${a+b*c}.`,`${a}+${b}*${c}`):k===1?cm2Num(`(${a} + ${b}) × ${c} = …`,(a+b)*c,"Commence par ce qui est entre parenthèses.",`${a} + ${b} = ${a+b}, puis ${a+b} × ${c} = ${(a+b)*c}.`,`(${a}+${b})*${c}`):cm2Num(`${b*c+a} − ${b} × ${c} = …`,a,"Sans parenthèses, la multiplication passe avant la soustraction.",`${b} × ${c} = ${b*c}, puis ${b*c+a} − ${b*c} = ${a}.`,`${b*c+a}-${b}*${c}`);},
+ suite(){const a=cm2Rand(1,30),k=cm2Rand(3,15),up=Math.random()<.6,l=Math.random()<.25?[0,1,2,3].map(i=>a*2**i):[0,1,2,3].map(i=>up?a+k*i:a+k*(4-i)),d=l[1]-l[0],dbl=l[2]-l[1]!==d;return cm2Num(`Quel nombre vient ensuite : ${l.slice(0,3).join(" ; ")} ; … ?`,l[3],"Cherche comment on passe d'un nombre au suivant, et vérifie deux fois.",dbl?`On multiplie par 2 à chaque fois : ${l[3]}.`:`On ${d>0?"ajoute":"enlève"} ${Math.abs(d)} à chaque fois : ${l[3]}.`,dbl?`${l[2]}*2`:`${l[2]}+${d}`.replace("+-","-"));},
+ entplus(){const a=cm2Rand(118,989),b=cm2Rand(118,989);return cm2Num(`Pose et calcule : ${a} + ${b} = …`,a+b,"Aligne les unités et note chaque retenue.",`${a} + ${b} = ${cm2Fr(a+b)}.`,`${a}+${b}`);},
+ entmoins(){const a=cm2Rand(400,989),b=cm2Rand(118,399);return cm2Num(`Pose et calcule : ${a} − ${b} = …`,a-b,"Aligne les unités. Vérifie avec une addition.",`Vérification : ${a-b} + ${b} = ${a}.`,`${a}-${b}`);}
+});
+const cm2CodBank=[["Les pommes",1,1,"manger","mangé"],["La lettre",1,0,"écrire","écrit"],["Les fleurs",1,1,"cueillir","cueilli"],["Le film",0,0,"regarder","regardé"],["La leçon",1,0,"apprendre","appris"],["Les gâteaux",0,1,"préparer","préparé"],["Les photos",1,1,"prendre","pris"],["La porte",1,0,"ouvrir","ouvert"],["Les livres",0,1,"lire","lu"],["Les clés",1,1,"perdre","perdu"],["La chanson",1,0,"entendre","entendu"],["Le trésor",0,0,"découvrir","découvert"],["Les châteaux",0,1,"visiter","visité"],["Les histoires",1,1,"inventer","inventé"],["La cabane",1,0,"construire","construit"],["Les cadeaux",0,1,"offrir","offert"]];
+const cm2SubjectBank=[["Les feuilles de cet arbre",5,"tomber","dans le jardin","Ce sont les feuilles, au pluriel"],["Le chien de mes voisins",2,"courir","très vite","C'est le chien, au singulier"],["La sœur de mes amis",2,"arriver","demain matin","C'est la sœur, au singulier"],["Les enfants du village",5,"chanter","sur la place","Ce sont les enfants, au pluriel"],["Lina et son frère",5,"jouer","dans le parc","Deux personnes : pluriel"],["Toi et moi",3,"prendre","le même chemin","Toi et moi, c'est nous"],["Ton cousin et toi",4,"finir","le puzzle","Ton cousin et toi, c'est vous"],["Tout le monde",2,"attendre","le signal","« Tout le monde » est au singulier"],["Chacun des élèves",2,"choisir","un livre","« Chacun » est au singulier"],["Les joueurs de l'équipe",5,"partir","au stade","Ce sont les joueurs, au pluriel"],["Le groupe de visiteurs",2,"regarder","les tableaux","C'est le groupe, au singulier"],["Les habitants de l'île",5,"voir","le bateau","Ce sont les habitants, au pluriel"],["La maîtresse des grands",2,"lire","une histoire","C'est la maîtresse, au singulier"],["Mes cousines",5,"envoyer","une carte","Ce sont les cousines, au pluriel"],["Le chat, comme tous les félins,",2,"voir","la nuit","C'est le chat, au singulier"],["Les pages de ce cahier",5,"être","déchirées","Ce sont les pages, au pluriel"]];
+const cm2HomophoneBank=[
+[["Il … oublié son sac.","a","à"],["Nous allons … la plage.","à","a"],["Elle … très faim.","a","à"],["C'est une machine … laver.","à","a"],["Le bateau … quitté le port.","a","à"],["Je pense … toi.","à","a"],["Le café … froid.","est","et"],["Il mange du pain … du fromage.","et","est"],["Ma sœur … partie tôt.","est","et"],["Il pleut … il vente.","et","est"],["Léo range … bureau.","son","sont"],["Mes amis … en retard.","sont","son"],["Elle a perdu … gant.","son","sont"],["Les fruits … mûrs.","sont","son"],["Demain, … ira au zoo.","on","ont"],["Ils … gagné la partie.","ont","on"],["Mes voisins … un chien.","ont","on"],["Quand il fait froid, … se couvre.","on","ont"]],
+[["Le chat … lèche la patte.","se","ce"],["Regarde … nuage !","ce","se"],["Il … lève à sept heures.","se","ce"],["J'aime … livre.","ce","se"],["… une belle journée.","C'est","S'est"],["Il … trompé de route.","s'est","c'est"],["Elle … couchée tard.","s'est","c'est"],["Je crois que … fini.","c'est","s'est"],["… arbres que tu vois là-bas sont des chênes.","Ces","Ses"],["Paul a perdu … clés : elles étaient à lui.","ses","ces"],["Regarde … étoiles, là-haut !","ces","ses"],["Elle téléphone à … parents.","ses","ces"]],
+[["… as-tu rangé mes bottes ?","Où","Ou"],["Tu veux du thé … du lait ?","ou","où"],["Voici la maison … je suis né.","où","ou"],["Viens lundi … mardi.","ou","où"],["Pose ton sac … -bas.".replace(" -","-"),"là","la"],["Elle ferme … fenêtre.","la","là"],["Ce gâteau, il … mangé en entier.","l'a","la"],["Cette chanson, je … connais.","la","là"],["Le film ? Elle … déjà vu.","l'a","là"],["Je … donne un conseil, à mes cousins.","leur","leurs"],["Ils ont rangé … vélos.","leurs","leur"],["Les enfants aiment … grand-mère.","leur","leurs"],["Elles mettent … chaussures.","leurs","leur"],["Tu … as répondu.","leur","leurs"]],
+[["Il faut … la table. (débarrass…)","débarrasser","débarrassé","débarrassez"],["Tom a … son goûter. (partag…)","partagé","partager","partagez"],["Vous … bien ensemble. (jou…)","jouez","jouer","joué"],["Elle va … un gâteau. (prépar…)","préparer","préparé","préparez"],["Nous avons … longtemps. (march…)","marché","marcher","marchez"],["Pour …, prends la clé. (entr…)","entrer","entré","entrez"],["Demain, vous … votre lettre. (post…)","posterez","poster","posté"],["Il est … hier soir. (arriv…)","arrivé","arriver","arrivez"],["Je peux t'… (aid…)","aider","aidé","aidez"],["Il est parti sans … (parl…)","parler","parlé","parlez"],["Vous … trop vite. (mang…)","mangez","manger","mangé"],["Le vélo … par ma tante est rouge. (achet…)","acheté","acheter","achetez"]]
+];
+const cm2HomophoneWhy={"a":"« Avait » fonctionne : a.","à":"« Avait » ne fonctionne pas : à.","est":"« Était » fonctionne : est.","et":"On peut dire « et puis » : et.","son":"On peut dire « mon » : son.","sont":"« Étaient » fonctionne : sont.","on":"On peut dire « il » : on.","ont":"« Avaient » fonctionne : ont.","se":"Devant un verbe, on peut dire « me » avec je : se.","ce":"On montre quelque chose : ce.","c'est":"On peut dire « cela est » : c'est.","s'est":"Avec « je », on dirait « je me suis » : s'est.","ces":"On montre plusieurs choses : ces.","ses":"Ce sont les siens ou les siennes : ses.","où":"C'est un lieu : où.","ou":"On peut dire « ou bien » : ou.","là":"C'est un lieu : là.","la":"C'est un article ou un pronom, sans « avait » : la.","l'a":"« L'avait » fonctionne : l'a.","leur":"« Leur » est devant un verbe ou un nom au singulier.","leurs":"Le nom qui suit est au pluriel : leurs."};
+function cm2Homophone(k){const [s,ok,...o]=cm2Pick(cm2HomophoneBank[k]);return k===3?[`Choisis la bonne forme : « ${s} »`,[ok,...o],/er$/.test(ok)?`On peut mettre « vendre » à la place : terminaison -er.`:/ez$/.test(ok)?`Le sujet est « vous » : terminaison -ez.`:`On peut mettre « vendu » à la place : terminaison -é.`]:[`Complète : « ${s} »`,[ok,...o],cm2HomophoneWhy[ok.toLowerCase()]];}
+const cm2FunctionBank=[["Le jardinier arrose les fleurs.","les fleurs","COD","Il arrose quoi ? Les fleurs : COD."],["Noé écrit à sa tante.","à sa tante","COI","Il écrit à qui ? À sa tante : COI."],["Le soir, les chouettes chassent.","Le soir","complément circonstanciel","Elles chassent quand ? Le soir : on peut le déplacer."],["Dans la cour jouent deux enfants.","deux enfants","sujet","Qui est-ce qui joue ? Deux enfants : le sujet est après le verbe."],["Cette rivière semble profonde.","profonde","attribut du sujet","« Profonde » décrit la rivière, avec le verbe sembler."],["Mon oncle est boulanger.","boulanger","attribut du sujet","Il dit ce qu'est l'oncle, avec le verbe être."],["Nous mangeons sur la terrasse.","sur la terrasse","complément circonstanciel","Nous mangeons où ? Sur la terrasse."],["Elle pense à ses vacances.","à ses vacances","COI","Elle pense à quoi ? À ses vacances : COI."],["Les élèves préparent une exposition.","une exposition","COD","Ils préparent quoi ? Une exposition : COD."],["Il travaille avec soin.","avec soin","complément circonstanciel","Il travaille comment ? Avec soin."],["Le vent a cassé une branche.","Le vent","sujet","Qui est-ce qui a cassé la branche ? Le vent."],["Tu te souviens de cette histoire.","de cette histoire","COI","Tu te souviens de quoi ? De cette histoire : COI."],["Les nuages deviennent gris.","gris","attribut du sujet","« Gris » décrit les nuages, avec le verbe devenir."],["Hier, la neige recouvrait le toit.","le toit","COD","Elle recouvrait quoi ? Le toit : COD."],["Au loin brille un phare.","un phare","sujet","Qu'est-ce qui brille ? Un phare."],["Elle parle de son voyage.","de son voyage","COI","Elle parle de quoi ? De son voyage : COI."]];
+const cm2ClassBank=[["Le petit chat dort.","petit","un adjectif","« Petit » précise le nom « chat »."],["Elle court rapidement.","rapidement","un adverbe","« Rapidement » précise comment elle court et ne change jamais."],["Il marche vers la forêt.","vers","une préposition","« Vers » introduit « la forêt » et ne change jamais."],["Nous leur parlons.","leur","un pronom","« Leur » remplace des personnes."],["Leur maison est grande.","Leur","un déterminant","« Leur » est placé devant le nom « maison »."],["La montre est cassée.","montre","un nom","« La montre » : c'est un objet, avec un déterminant."],["Il montre son dessin.","montre","un verbe","On peut dire « il montrait »."],["Les enfants la regardent.","la","un pronom","« La » remplace quelqu'un, devant le verbe."],["Un jeune lit dans le bus.","jeune","un nom","« Un jeune » : ici, c'est un nom, avec un déterminant."],["Un jeune homme lit.","jeune","un adjectif","« Jeune » précise le nom « homme »."],["Le livre est sur la table.","sur","une préposition","« Sur » introduit « la table »."],["Ce chemin est long.","Ce","un déterminant","« Ce » est devant le nom « chemin »."],["Il fait très froid.","très","un adverbe","« Très » précise « froid » et ne change jamais."],["Le départ approche.","départ","un nom","« Le départ » : un déterminant et un nom."],["Cette robe est rouge.","rouge","un adjectif","« Rouge » décrit la robe."],["Tu portes un sac.","portes","un verbe","On peut dire « tu portais »."]];
+// Séries fixes : quels tirages permettent de retravailler la même difficulté avec d'autres exemples.
+const mistakeGens={"pc-1":["reco"],"pc-2":["aux"],"pc-3":["pc"],"pc-4":["ppetre"],"pc-5":["pc"],"pc-6":["pc","ppetre"],"tps-1":["reco"],"tps-2":["pr"],"tps-3":["im"],"tps-4":["fu"],"tps-5":["pr","im","fu"],"rec-1":["reco"],"rec-2":["ps"],"rec-3":["pq"],"rec-4":["ps","pq"],"mod-1":["imp"],"mod-2":["co"],"mod-3":["reco"],"mod-4":["imp","co"],"hom-1":["homo1"],"hom-2":["homo2"],"hom-3":["homo3"],"hom-4":["homo4"],"hom-5":["homo5"],"gn-1":["pluriel"],"gn-2":["adjectif"],"gn-3":["adjectif","pluriel"],"gn-4":["adjectif","pluriel"],"sv-1":["sujet"],"sv-2":["sujet"],"sv-3":["ppcod"],"sv-4":["sujet"],"fon-1":["fonction"],"fon-2":["fonction"],"fon-3":["fonction"],"fon-4":["fonction"],"cla-1":["classe"],"cla-4":["classe"],"ent-1":["grands"],"ent-2":["compareint","arrondint"],"fra-1":["fraccomp","fracencadre"],"fra-2":["fracplus"],"fra-3":["fracqte"],"fra-4":["fracencadre"],"dec-1":["position","fracdec"],"dec-2":["compare","arrondi"],"cde-1":["plusdec","moinsdec"],"cde-2":["foisdec","divdec","dix"],"cde-3":["achats"],"ope-1":["div1","partage"],"ope-2":["multiple"],"ope-3":["mental","astuce"],"ope-4":["tables","priorite"],"mes-1":["surface"],"mes-2":["surface"],"pro-1":["propor"],"pro-2":["propor","achats"],"pro-3":["pourcent","vitesse"],"gra-1":["duree"],"gra-2":["convert"],"gra-3":["duree","convert"],"prb-1":["achats","partage"],"prb-2":["suite","complement"],"def-1":["fois2","div1","plusdec"],"ort-1":["motssons"],"ort-2":["motsmuets","motsdoubles"],"ang-3":["ennombre"],"ang-6":["enmot"]};
+// Ce qu'il faut se demander avant de répondre, par notion.
+const mistakeTips={
+passecompose:"Deux mots : avoir ou être au présent, puis le participe passé. Avec être, accorde avec le sujet.",temps:"Demande-toi quand se passe l'action : hier, maintenant ou demain ? Puis regarde le sujet.",recit:"L'action soudaine est au passé simple. Ce qui s'était passé avant est au plus-que-parfait.",modes:"Ordre : pas de sujet. Conditionnel : radical du futur et terminaison de l'imparfait.",homophones:"Remplace le mot par un autre (avait, était, mon, mes…). Si la phrase marche, tu as trouvé.",accordsgn:"Trouve le nom : masculin ou féminin ? un ou plusieurs ? Tous ses mots le suivent.",accordsv:"Demande « qui est-ce qui ? » avant d'écrire la fin du verbe. Le mot juste devant peut être un piège.",fonctions:"Pose la question après le verbe : quoi ? à qui ? où ? quand ? comment ?",classes:"Regarde le mot dans la phrase : le même mot peut changer de classe.",phrases:"Compte les verbes conjugués : un seul, la phrase est simple.",vocab:"Relis toute la phrase : c'est elle qui donne le sens du mot.",dialogue:"Relis à voix haute : tu entendras les pauses et les répétitions.",orthographe:"Cherche un mot de la même famille pour entendre la lettre muette.",bilanfr:"Lis la consigne deux fois et souligne ce qu'on te demande.","conjugaison-libre":"Trois questions : quel verbe ? quel temps ? quel sujet ?","mots-oreille":"Écris le mot, cache-le, réécris-le de mémoire, puis compare.",documents:"Retourne chercher la réponse dans le texte et montre-la du doigt.",ecouter:"Écoute une fois pour comprendre, une seconde fois pour les détails.",methodes:"Demande-toi : est-ce que quelqu'un d'autre comprendrait ?",
+entiers:"Groupe les chiffres par trois en partant de la droite.",fractions:"Le nombre du bas dit en combien de parts on coupe, celui du haut combien on en prend.",decimaux:"Mets autant de chiffres après la virgule avant de comparer : 2,5 = 2,50.",calculdec:"Aligne les virgules et estime le résultat avant de calculer.",operations:"Vérifie avec l'opération inverse.",mesures:"Le tour, c'est le périmètre (cm). La surface, c'est l'aire (cm²).",proportion:"Cherche d'abord la valeur pour un seul.",grandeurs:"Écris l'égalité avant de convertir : 1 m = 100 cm, 1 h = 60 min.",problemes:"Que cherche-t-on ? Écris-le avant de calculer, puis vérifie que ta réponse est possible.",geometrie:"Fais un petit dessin et note ce que tu sais.",donnees:"Lis le titre, les lignes, les colonnes et l'unité avant de répondre.",defis:"Découpe le problème en petites questions.",bilanmath:"Estime le résultat avant de calculer.","calcul-libre":"Pars d'un résultat que tu connais par cœur, puis ajuste.","poser-libre":"Aligne bien, note les retenues, puis vérifie avec un ordre de grandeur.","nombres-libre":"Dis le nombre à voix haute avec dixièmes, centièmes, millièmes.","problemes-libre":"Écris chaque étape avec son unité.",
+histoire:"Place l'événement sur une frise : avant ou après ce que tu connais ?",geographie:"Regarde la légende et imagine le lieu.",sciences:"Demande-toi quelle observation le prouve.",anglais:"Cherche les mots que tu connais, puis devine le reste.","anglais-oreille":"Répète le mot à voix haute avant de répondre.",emc:"Demande-toi si la règle protège tout le monde.",arts:"Décris d'abord ce que tu vois.",musique:"Tape le rythme ou chante pour vérifier.",eps:"Pense d'abord à la sécurité.",relations:"Demande-toi ce que l'autre ressent."};
+const mistakeCPTips={"cpx-sons":"Fais traîner le son au début ou à la fin du mot, en regardant ta bouche.","cpx-syllabes":"Fais glisser les deux lettres l'une vers l'autre : mmm… a, ma.","cpx-mots":"Cache la fin du mot et découvre-le syllabe par syllabe.","cpx-ecrire":"Dis le mot lentement et cherche le son qui manque.","cpx-construire":"Dis chaque son en posant l'étiquette.","cpx-phrases":"Lis toute la phrase, puis redis-la avec tes mots.","cpx-vocabulaire":"Invente une phrase avec le mot.","cpx-textes":"Retrouve la réponse dans le texte et montre-la du doigt.","cpx-histoires":"Réécoute l'histoire avant de répondre.","cpx-nombres":"Prends des objets et fais des paquets de dix.","cpx-calcul":"Compte avec des objets ou tes doigts, puis essaie de tête.","cpx-problemes":"Joue l'histoire avec de vrais objets : est-ce qu'il y en a plus ou moins à la fin ?","cpx-mesures":"Cherche la même chose à la maison : une pièce, une horloge, une règle.","cpx-temps":"Récite les jours ou les mois avec un calendrier.","cpx-sciences":"Observe pour de vrai, ou dans un livre.","cpx-anglais":"Écoute, répète et montre l'objet.","cpx-vivre":"Joue la scène avec quelqu'un.","cpx-arts":"Essaie pour de vrai : peins, chante ou bouge."};
+// Lecture seule : afficher les erreurs ne modifie jamais le profil.
+function mistakeRead(){const m=state.practice?.mistakes;return m&&typeof m==="object"&&!Array.isArray(m)?m:{};}
+function mistakeBook(){
+ exerciseScores();const p=state.practice;
+ if(!p.mistakes||typeof p.mistakes!=="object"||Array.isArray(p.mistakes))p.mistakes={};
+ return p.mistakes;
+}
+// Fiche relue sans confiance : un fichier importé peut être abîmé.
+function mistakeEntry(key){
+ const e=mistakeRead()[key];if(!e||typeof e!=="object"||Array.isArray(e))return null;
+ const txt=v=>String(v??"").slice(0,400);
+ return {n:Math.max(1,Math.floor(Number(e.n))||1),step:Number(e.step)===1?1:0,due:/^\d{4}-\d\d-\d\d$/.test(e.due)?e.due:"",last:txt(e.last),fixed:/^\d{4}-\d\d-\d\d/.test(e.fixed)?e.fixed:"",
+  list:(Array.isArray(e.list)?e.list:[]).filter(m=>m&&typeof m==="object"&&m.q).slice(-12).map(m=>({q:txt(m.q),a:txt(m.a),r:txt(m.r),c:txt(m.c),e:txt(m.e),d:txt(m.d),x:mistakeItem(m.x)}))};
+}
+function mistakeItem(x){
+ const s=v=>typeof v==="string"&&v;
+ if(!x||!s(x.q)||typeof x.e!=="string"||(x.say&&!s(x.say)))return null;
+ if(x.t==="choix")return Array.isArray(x.c)&&x.c.length>1&&x.c.every(s)&&x.a===0?x:null;
+ return x.t==="ecrire"&&Array.isArray(x.r)&&x.r.length&&x.r.every(s)&&typeof x.h==="string"?x:null;
+}
+function mistakeAdd(key,m){
+ const book=mistakeBook(),old=mistakeEntry(key)||{n:0,list:[]},now=new Date().toISOString();
+ book[key]={n:old.n+1,step:0,due:"",last:now,fixed:"",list:[...old.list.filter(o=>o.q!==m.q||(m.x?.say&&o.x?.say!==m.x.say)),{...m,d:now}].slice(key.startsWith("d:")?-12:-3)};
+ // 80 fiches au plus : on retire d'abord les plus anciennes erreurs corrigées.
+ const keys=Object.keys(book);
+ if(keys.length>80)keys.sort((a,b)=>!book[b]?.fixed-!book[a]?.fixed||String(book[b]?.last).localeCompare(String(book[a]?.last))).slice(80).forEach(k=>delete book[k]);
+}
+// Cause probable, d'après la réponse donnée. Vide si rien de sûr.
+function mistakeCause(x,given){
+ if(x.t==="choix")return "";
+ if(exerciseIsNumeric(x)){
+  const got=exerciseNumber(given),want=exerciseNumber(x.r[0]);if(!got||got.fraction!==want.fraction)return "";
+  const diff=Math.abs(got.value-want.value),m=x.q.match(/^(\d+) × (\d+) = …$/),r=x.q.match(/rectangle mesure (\d+) cm sur (\d+) cm/),div=x.q.match(/^(\d+) ÷ (\d+) = …$/);
+  if(diff<1e-9)return "unité";
+  if(m&&(got.value===Number(m[1])+Number(m[2])))return "addition au lieu de multiplication";
+  if(m&&m[1]<=10&&m[2]<=10&&(diff===Number(m[1])||diff===Number(m[2])))return "résultat voisin dans la table";
+  if(div&&diff===1)return "résultat voisin dans la table";
+  if(r&&[2*(+r[1]+ +r[2]),r[1]*r[2]].includes(got.value))return "périmètre et aire confondus";
+  if(/nouveau prix/.test(x.q)&&/Réduction : ([\d ,]+) €/.test(x.e)&&got.value===exerciseNumber(x.e.match(/Réduction : ([\d ,]+) €/)[1]).value)return "réduction donnée à la place du prix final";
+  if(/quotient entier|minibus|boîtes pleines/.test(x.q)&&diff===1)return "partage : un de trop ou un de moins";
+  const ratio=got.value&&want.value?Math.log10(got.value/want.value):.5;
+  if(!want.fraction&&Math.abs(ratio-Math.round(ratio))<1e-9)return "virgule ou zéros mal placés";
+  if(/^(Pose et calcule : )?[\d ,]+ [+−×] [\d ,]+ = …$/.test(x.q)&&[.01,.1,1,10,100,1000].some(k=>Math.abs(diff-k)<1e-9))return "retenue oubliée ou petit écart de calcul";
+  return "calcul ou méthode";
+ }
+ const g=exerciseNormalize(given),w=exerciseNormalize(x.r[0]),plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,""),q=x.q.match(/^(?:Conjugue|Accorde le verbe) (.+?) \((.+?)\)/),v=q&&cm2Verbs.find(o=>o.inf===q[1]);
+ if(plain(g)===plain(w))return "accents";
+ if(v){
+  const T=Object.keys(cm2Tenses).filter(t=>t!=="imp"),t=T.find(o=>cm2Tenses[o]===q[2]),ps=[0,1,2,3,4,5],ok=(o,p)=>o!=="ps"||p===2||p===5,forms=(o,p)=>ok(o,p)?[cm2Form(v,o,p),cm2Form(v,o,p,true)]:[];
+  const who=ps.filter(p=>forms(t,p).includes(w)),other=T.find(o=>o!==t&&who.some(p=>forms(o,p).includes(g)));
+  if(other)return `${cm2Tenses[other]} à la place du ${cm2Tenses[t]}`;
+  if(ps.some(p=>forms(t,p).includes(g))){const same=g.split(" ")[0]===w.split(" ")[0];return same&&/ /.test(w)?"accord du participe passé":"terminaison qui ne va pas avec le sujet";}
+ }
+ const gp=g.split(" "),wp=w.split(" ");
+ if(wp.length===2&&/composé|plus-que-parfait/.test(x.q)){if(gp.length===1)return "auxiliaire oublié";if(gp[0]!==wp[0]&&gp[1]?.replace(/e?s?$/,"")===wp[1].replace(/e?s?$/,""))return "auxiliaire";if(gp[0]===wp[0]&&gp[1]?.replace(/e?s?$/,"")===wp[1].replace(/e?s?$/,""))return "accord du participe passé";}
+ if(/é(e|s|es)?$/.test(w)&&/(er|ez|ai|ais|ait)$/.test(g)||/er$/.test(w)&&/(é|ez)$/.test(g))return "-é, -er ou -ez";
+ const one=s=>s.replace(/(.)\1/g,"$1");
+ if(one(g)===one(w))return "lettre double";
+ if(w.startsWith(g)&&w.length-g.length<4)return "fin du mot oubliée";
+ if(g.startsWith(w)&&g.length-w.length<4)return "lettre en trop à la fin";
+ if([...g].sort().join("")===[...w].sort().join(""))return "lettres dans le désordre";
+ return "orthographe";
+}
+// — Où les erreurs sont notées —
+function mistakeFromExercise(){
+ const run=exerciseRun,x=run.x,given=x.t==="choix"?x.c[run.picked]:run.first??run.typed;
+ mistakeAdd(run.fix||"s:"+run.series.id,{q:x.q,a:given,r:x.t==="choix"?x.c[x.a]:x.r[0],c:mistakeCause(x,given),x:x.t==="choix"?{t:x.t,q:x.q,c:[x.c[x.a],...x.c.filter((_,i)=>i!==x.a)],a:0,e:x.e,...(x.say?{say:x.say}:{})}:{t:x.t,q:x.q,r:x.r,h:x.h,e:x.e,...(x.say?{say:x.say}:{})}});
+ save();
+}
+function mistakeFromLesson(sid,li,qi,choice){
+ const q=courses.find(c=>c.id===sid)?.lessons[li]?.quiz[qi];if(!q||choice===q[2])return;
+ const key=sid+":"+li;if(!state.errors.some(e=>e.key===key&&e.q===qi))state.errors.push({key,q:qi});
+ mistakeAdd("l:"+key,{q:q[0],a:q[1][choice]??"",r:q[1][q[2]],c:"",x:mistakeFromQuiz(q)});
+}
+function mistakeFromQuiz(q){return {t:"choix",q:q[0],c:[q[1][q[2]],...q[1].filter((_,i)=>i!==q[2])].map(String),a:0,e:q[3]||""};}
+// Bilans et examens CM2 : mêmes questions que les leçons.
+function mistakeFromExam(items,given){items.forEach((it,i)=>mistakeFromLesson(it.sid??it.subject,it.li??it.lessonIndex??it.lesson,it.qi,given[i]));save();}
+function mistakeFromMathGym(r){
+ r.questions.forEach((q,i)=>{
+  const m=q.text.match(/^([\d,]+) (.) ([\d,]+)/),got=Number(r.answers[i]);if(!m||got===q.answer)return;
+  const dec=r.level==="decimaux",id=dec?{"+":"lib-plusdec","-":"lib-moinsdec","×":"lib-foisdec"}[m[2]]:{"+":"fix-entplus","-":"fix-entmoins","×":Number(m[1])>12?"lib-fois2":"lib-tables","÷":"lib-tables"}[m[2]];
+  const x={t:"ecrire",q:q.text.replace("-","−").replace("?","…"),r:[cm2Fr(q.answer)],h:"Vérifie avec un ordre de grandeur ou l'opération inverse.",e:q.explain.replace(" - "," − ")};
+  mistakeAdd("s:"+id,{q:x.q,a:cm2Fr(got),r:x.r[0],c:got<0?"":mistakeCause(x,cm2Fr(got)),x});
+ });
+ save();
+}
+// Mots mal écrits d'une dictée, notés au moment où le parent ouvre l'analyse.
+function mistakeFromDictation(expected,pairs){
+ pairs.forEach(({i,actual})=>{
+  const w=expected[i].toLocaleLowerCase("fr-FR"),a=actual.toLocaleLowerCase("fr-FR"),plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(!/^\p{L}{3,}$/u.test(w)||Math.abs(w.length-a.length)>3||plain(w)[0]!==plain(a)[0])return;
+  const l=expected.slice(Math.max(0,i-3),i),r=expected.slice(i+1,i+3),x={t:"ecrire",q:`Écris le mot que tu entends : « ${[...l,"…",...r].join(" ")} »`,r:[w],h:"Réécoute le mot. Pense à un mot de la même famille et à l'accord.",e:`On écrit : ${w}.`,say:`${w}. … ${[...l,w,...r].join(" ")}. … ${w}.`};
+  mistakeAdd("d:mots",{q:x.q,a:a,r:w,c:mistakeCause(x,a),x});
+ });
+}
+function mistakeFromCP(j){
+ const r=cpExercise,x=r.x,first=r.wrong[0],a=x[5]?r.tiles[first]:x[2][first],q=[x[0],typeof x[1]==="string"?x[1]:""].join(" ").trim();
+ mistakeAdd(r.fix||"c:"+r.series.id,{q:x[4]&&!x[1]?x[4].replace(/\[\/?en\]/g,""):q,a:x[5]?"":String(a??""),r:String(x[2][0]),c:"",e:x[3]});save();
+}
+function mistakeFromCPLesson(id,qi,choice){
+ const l=cpCurriculum.find(o=>o.id===id),q=l?.quiz[qi];if(!q||choice===q[2])return;
+ mistakeAdd("k:"+id,{q:q[0],a:q[1][choice]??"",r:q[1][q[2]],c:"",x:mistakeFromQuiz(q)});save();
+}
+// — Lecture du carnet —
+function mistakeLevel(){const l=learnerLevelV146();return ["CP","CM2"].includes(l)?l:"";}
+// Lecture : relire le texte raté, puis en lire un autre du même niveau.
+function mistakeReadingHTML(){
+ const done=t=>state.readingResults?.[t.id],l=readingTexts.map((t,i)=>({t,i})).filter(({t})=>{const r=done(t);return r?.completed&&Number(r.score)<t.questions.length;}).sort((a,b)=>done(a.t).score/a.t.questions.length-done(b.t).score/b.t.questions.length).slice(0,3);
+ if(!l.length)return "";
+ const used=new Set();
+ return `<h3 style="margin:20px 0 10px">📚 Textes à reprendre</h3>${l.map(({t,i})=>{const o=readingTexts.map((z,k)=>({z,k})).filter(({z})=>!done(z)?.completed&&!used.has(z.id)&&z.level===t.level).sort((a,b)=>(b.z.genre===t.genre)-(a.z.genre===t.genre))[0];if(o)used.add(o.z.id);return `<div class="example" style="margin:8px 0">${escapeHTML(t.title)} — ${Number(done(t).score)||0}/${t.questions.length}<div class="actions"><button class="smallBtn" onclick="openReading(${i})">Relire et recommencer</button>${o?`<button class="smallBtn" onclick="openReading(${o.k})">Autre texte : ${escapeHTML(o.z.title)}</button>`:""}</div></div>`;}).join("")}`;
+}
+function mistakeSeries(id){for(const n of exerciseNotions){const i=n.series.findIndex(s=>s.id===id);if(i>=0)return {n,s:n.series[i],i};}
+ const g={"fix-entplus":["➕","Additions posées","entplus"],"fix-entmoins":["➖","Soustractions posées","entmoins"]}[id];return g?{n:exerciseNotion("poser-libre"),s:{id,icon:g[0],title:g[1],gen:g[2],items:[]},i:-1}:null;}
+function mistakeInfo(key){
+ const [k,a,b]=key.split(":");
+ if(k==="s"){const o=mistakeSeries(a);return o&&{...o,icon:o.s.icon,title:o.s.title,sub:o.n.title,subject:o.n.subject,tip:mistakeTips[o.n.id]};}
+ if(k==="l"){const c=courses.find(o=>o.id===a),l=c?.lessons[Number(b)],n=l&&exerciseNotions.find(o=>o.subject===a&&o.lessons.includes(l.title));return n?{n,l,li:Number(b),icon:c.icon,title:l.title,sub:"Leçon · "+c.name,subject:a,tip:mistakeTips[n.id]}:null;}
+ if(k==="d")return {n:exerciseNotion("mots-oreille"),icon:"✍️",title:"Mots de mes dictées",sub:"Dictées",subject:"fr",tip:mistakeTips["mots-oreille"]};
+ if(k==="c"){for(const n of cpNotions){const i=n.series.findIndex(s=>s.id===a);if(i>=0)return {n,s:n.series[i],i,icon:n.icon,title:n.series[i].title,sub:n.title,subject:n.subject,tip:mistakeCPTips[n.id]};}return null;}
+ if(k==="k"){const l=cpCurriculum.find(o=>o.id===a),n=l&&cpNotions.find(o=>o.lessons.includes(a));return n?{n,l,icon:l.icon,title:l.title,sub:"Leçon · "+l.subject,subject:l.subject,tip:mistakeCPTips[n.id]}:null;}
+ return null;
+}
+// Toutes les erreurs du niveau de l'enfant, y compris celles d'avant la V157 : leçons ratées et séries non réussies.
+function mistakeAll(){
+ const level=mistakeLevel(),book=mistakeRead(),scores=state.practice?.conjugation||{},keys=new Set(Object.keys(book)),today=utcDay();
+ if(!level)return [];
+ const old={},cp=level==="CP";
+ const add=(key,date,list,n)=>{const e=mistakeEntry(key);if(!e||(e.fixed&&e.fixed<date)){keys.add(key);old[key]={n,step:0,due:"",last:date,fixed:"",list};}};
+ if(!cp)[...new Set((state.errors||[]).map(e=>e?.key).filter(k=>typeof k==="string"))].forEach(k=>{
+  const [sid,li]=k.split(":"),l=courses.find(c=>c.id===sid)?.lessons[Number(li)],qs=l?state.errors.filter(e=>e?.key===k&&l.quiz[e.q]):[];
+  if(qs.length)add("l:"+k,"",qs.slice(-3).map(e=>{const q=l.quiz[e.q];return {q:q[0],a:"",r:q[1][q[2]],c:"",x:mistakeFromQuiz(q)};}),qs.length);
+ });
+ for(const n of cp?cpNotions:exerciseNotions)for(const s of n.series){
+  const best=cp?cpBest(s):exerciseBest(s),t=cp?cpSeriesLength(s):s.items.length;
+  if(best!==null&&best<exercisePassMark(t))add((cp?"c:":"s:")+s.id,String(scores[s.id]?.date||""),[],t-best);
+ }
+ return [...keys].filter(k=>(cp?/^[ck]:[\w-]+$/:/^([sd]:[\w-]+|l:[a-z]+:\d+)$/).test(k)).map(key=>{
+  const e=old[key]||mistakeEntry(key),i=e&&mistakeInfo(key);if(!i)return null;
+  // Leçon refaite sans faute depuis : l'erreur n'est plus à corriger.
+  if(key.startsWith("l:")&&!e.fixed&&!state.errors.some(o=>o?.key===key.slice(2)))return null;
+  return {key,e,i,status:e.fixed?"fixed":e.step===0?"todo":e.due<=today?"check":"wait"};
+ }).filter(Boolean).sort((a,b)=>(b.status==="check")-(a.status==="check")||b.e.n-a.e.n||b.e.last.localeCompare(a.e.last));
+}
+function mistakeOpenCount(){return mistakeAll().filter(o=>o.status==="todo"||o.status==="check").length;}
+function mistakeDate(d){return new Date(d+"T12:00:00Z").toLocaleDateString("fr-FR",{day:"numeric",month:"long"});}
+function mistakeListHTML(o,max){
+ return o.e.list.slice(-max).reverse().map(m=>`<div class="example" style="margin:8px 0">${escapeHTML(m.q)}${m.a?`<br>Ta réponse : <strong>${escapeHTML(m.a)}</strong>`:""}${m.r?`<br>Il fallait : <strong style="color:var(--green)">${escapeHTML(m.r)}</strong>`:""}${m.c?`<br><span class="tiny">Erreur repérée : ${escapeHTML(m.c)}</span>`:""}${m.x?.e||m.e?`<br>👉 ${escapeHTML(m.x?.e||m.e)}`:""}</div>`).join("");
+}
+function mistakeCardHTML(o){
+ return `<section class="parentPanel mistakeCard"><div class="eyebrow">${escapeHTML(o.i.sub)}${o.status==="check"?" • à revérifier aujourd'hui":""}</div><h3>${o.i.icon} ${escapeHTML(o.i.title)}</h3><p class="tiny">${o.e.n} erreur${o.e.n>1?"s":""}</p>${mistakeListHTML(o,1)}${o.i.tip?`<div class="callout"><strong>💡 Pour ne plus te tromper :</strong> ${escapeHTML(o.i.tip)}</div>`:""}<div class="actions"><button class="btn" onclick="startMistakes('${o.key}')">${o.status==="check"?"Vérifier que je sais":"M'entraîner"} →</button></div></section>`;
+}
+function showMistakes(){
+ currentLesson=null;exerciseRun=null;cpExercise=null;cpStopVoice();renderSubjects();
+ const level=mistakeLevel(),cp=level==="CP",all=mistakeAll(),open=all.filter(o=>o.status==="todo"||o.status==="check"),wait=all.filter(o=>o.status==="wait"),fixed=all.filter(o=>o.status==="fixed").length;
+ $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Entraînement ${level}</div><h2>🛠️ Mes erreurs</h2><p class="tiny">${open.length} à travailler • ${wait.length} à revérifier plus tard • ${fixed} corrigée${fixed>1?"s":""}</p></div><button class="smallBtn" onclick="${cp?"showCPExercises()":"showExerciseHub()"}">Tous les exercices</button></div>
+ ${level?`<div class="callout"><strong>Comment ça marche ?</strong> Se tromper, c'est normal. Choisis un point : l'application te donne d'autres exercices du même genre. Si tu réussis, elle te le redemande trois jours plus tard, pour être sûr que c'est bien retenu.</div>`:`<div class="callout">Cet outil existe pour le CP et le CM2.</div>`}
+ ${open.length?`<h3 style="margin:20px 0 10px">À travailler maintenant</h3>${open.slice(0,3).map(mistakeCardHTML).join("")}`:level?`<div class="callout"><strong>🎉 Rien à corriger pour le moment.</strong></div>`:""}
+ ${open.length>3?`<h3 style="margin:20px 0 10px">Ensuite</h3><div class="lessonGrid">${open.slice(3).map(o=>`<article class="lessonCard mistakeNext"><div class="eyebrow">${escapeHTML(o.i.sub)}</div><h3>${o.i.icon} ${escapeHTML(o.i.title)}</h3><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${o.e.n} erreur${o.e.n>1?"s":""}</span><button class="btn" onclick="startMistakes('${o.key}')">M'entraîner →</button></div></article>`).join("")}</div>`:""}
+ ${level==="CM2"?mistakeReadingHTML():""}
+ ${wait.length?`<h3 style="margin:20px 0 10px">Bientôt corrigées</h3>${wait.map(o=>`<div class="example" style="margin:8px 0">${o.i.icon} ${escapeHTML(o.i.title)} — à revérifier le ${mistakeDate(o.e.due)}</div>`).join("")}`:""}`;
+ scrollToMainView();
+}
+// — Choix des exercices —
+function mistakeWords(x){const t=[x.q,x.t==="choix"?x.c.join(" "):x.r[0]].join(" ").toLowerCase(),alt=(x.t==="choix"?x.c.map(c=>c.toLowerCase()):(x.q.match(/\(([^)]*\/[^)]*)\)/)?.[1]||"").toLowerCase().split("/").map(s=>s.trim())).filter(Boolean).sort().join("|");return new Set([...(t.match(/\p{L}{4,}|\d+/gu)||[]),alt]);}
+// Classe les candidats : ceux qui partagent des mots ou des nombres rares avec les erreurs passent devant.
+function mistakeRank(list,missed){
+ const bags=list.map(mistakeWords),df={},want=new Set(missed.flatMap(x=>[...mistakeWords(x)]));
+ bags.forEach(b=>b.forEach(w=>df[w]=(df[w]||0)+1));
+ return cm2Shuffle(list.map((x,i)=>({x,s:[...bags[i]].reduce((t,w)=>t+(want.has(w)?1/df[w]:0),0)}))).sort((a,b)=>b.s-a.s).map(o=>o.x);
+}
+function mistakeDrawGen(gens,missed,n){
+ const id=x=>x.q+(x.say||""),seen=new Set(missed.map(id)),pool=[];
+ for(let i=0;i<240;i++){const g=cm2Gen[gens[i%gens.length]](),x=g.row?{...exerciseRow(g.row),say:g.say}:exerciseRow(g);if(!seen.has(id(x))){seen.add(id(x));pool.push(x);}}
+ // Les deux tiers visent l'erreur (même table, même verbe, même temps…), le reste vérifie le reste.
+ const near=mistakeRank(pool,missed).slice(0,Math.ceil(n*.6));
+ return [...near,...cm2Shuffle(pool.filter(x=>!near.includes(x)))].slice(0,n);
+}
+// Cinq autres exercices, puis la dernière question ratée.
+function mistakeBuild(o){
+ const missed=o.e.list.map(m=>m.x).filter(Boolean),last=missed[missed.length-1],qs=new Set(missed.map(x=>x.q));
+ let list=[],s=o.i.s;
+ const other=l=>l.filter(x=>!qs.has(x.q));
+ if(o.key.startsWith("d:")){list=[...cm2Shuffle(missed.slice(0,-1)).slice(0,4)];list=[...list,...mistakeDrawGen(["motssons","motsmuets","motsdoubles"],missed,5-list.length)];}
+ else if(s){
+  const gens=s.gen?[s.gen]:mistakeGens[s.id],fixedDoc=s.doc||s.story;
+  if(gens){const same=s.gen?[]:mistakeRank(other(s.items),missed).slice(0,1);list=[...same,...mistakeDrawGen(gens,missed,5-same.length)];}
+  else{const near=mistakeRank(other(s.items),missed);list=near.slice(0,fixedDoc?5:3);if(!fixedDoc){const sib=other(o.i.n.series.filter(z=>z!==s&&!z.doc&&!z.story).flatMap(z=>z.items));list=[...list,...mistakeRank(sib,missed).slice(0,2),...near.slice(3)].slice(0,5);}}
+ }else{
+  const ns=exerciseNotions.filter(n=>n.subject===o.i.subject&&n.lessons.includes(o.i.l.title)),all=ns.flatMap(n=>n.series),plain=all.filter(z=>!z.doc&&!z.story);
+  if(plain.length){const pool=other(plain.flatMap(z=>z.gen?cm2Draw(z.gen):z.items)),hint={t:"choix",q:o.i.l.title+" "+o.i.l.goal,c:[""]};list=mistakeRank(pool,[...missed,hint]).slice(0,5);}
+  else{s=cm2Pick(all);list=cm2Shuffle(s.items).slice(0,5);}
+ }
+ return {items:[...cm2Shuffle(list),...(last?[last]:[])],doc:s?.doc,story:s?.story};
+}
+function mistakeCPBuild(o){
+ const s=o.i.s,list=o.e.list,name=x=>[x[0],typeof x[1]==="string"?x[1]:""].join(" ").trim(),bad=new Set(list.map(m=>m.q+m.r)),said=x=>x[4]&&!x[1]?x[4].replace(/\[\/?en\]/g,""):name(x),fresh=l=>{const seen=x=>bad.has(said(x)+x[2][0]),m=cpShuffle(l);return [...m.filter(x=>!seen(x)),...m.filter(seen)];};
+ if(!s){
+  const last=list[list.length-1]?.x,subject=o.i.l.subject,played=o.i.n.series.filter(z=>cpBest(z)!==null),src=(played.length?played:o.i.n.series.slice(0,2)).filter(z=>!z.text&&!z.story);
+  const pool=cpShuffle((src.length?src:[o.i.n.series[0]]).flatMap(z=>cpBuildItems(z)));
+  return {items:[...pool.slice(0,5),...(last?[[last.q,"",last.c,last.e||"",cpLessonText(last.q,subject)]]:[])],text:src.length?"":o.i.n.series[0].text,story:src.length?"":o.i.n.series[0].story};
+ }
+ if(!s.words)return {items:fresh(cpBuildItems(s)).slice(0,6),text:s.text,story:s.story};
+ // Mots : le même mot et le même son, sous une autre forme (image, mot, lettres manquantes, étiquettes).
+ const son=s.id.split("-").pop(),kin=cpNotions.flatMap(n=>n.series).filter(z=>z!==s&&z.words&&z.id.split("-").pop()===son),word=new Set(list.flatMap(m=>s.words[3].filter(w=>m.r===w[0]||(" "+m.q+" ").includes(" "+w[0]+" ")||m.q.startsWith("Quelle")&&m.q.includes(w[0])||m.q.includes(w[1])).map(w=>w[0])));
+ const pick=z=>z.words[3].filter(w=>word.has(w[0])).slice(0,1).map(w=>cpWordItem(z,w)),same=kin.flatMap(pick).slice(0,3);
+ return {items:[...same,...fresh(cpBuildItems(s)).slice(0,6-same.length)]};
+}
+function startMistakes(key){
+ const o=mistakeAll().find(x=>x.key===key);if(!o)return;
+ const cp=/^[ck]:/.test(key),b=cp?mistakeCPBuild(o):mistakeBuild(o);if(!b.items.length)return;
+ currentLesson=null;mistakeSession={step:o.e.step,due:o.e.due};
+ if(cp){cpExercise={id:o.i.n.id,index:-1,fix:key,series:{id:o.i.s?.id||"",title:o.i.title,hear:o.i.s?!!o.i.s.hear:true,text:b.text,story:b.story},items:b.items,pos:-1,score:0,missed:[]};nextCPExercise();scrollToMainView();return;}
+ exerciseRun={id:o.i.n.id,index:-1,fix:key,series:{id:"",icon:o.i.icon,title:o.i.title,items:b.items,doc:b.doc,story:b.story},list:b.items.map((_,i)=>i),retry:true,pos:0,missed:[]};
+ exerciseLoad(0);renderExercise();scrollToMainView();if(b.story)cpSay(b.story);
+}
+// Fin de séance : réussie, la vérification est programmée ; ratée, le point reste à travailler.
+function finishMistakes(key,score,total){
+ const book=mistakeBook(),o=mistakeAll().find(x=>x.key===key),ok=score>=exercisePassMark(total),today=utcDay();let gain=0,msg;
+ // Les erreurs faites pendant la séance ont remis la fiche à zéro : on repart de l'étape d'avant.
+ const was=mistakeSession||{step:0,due:""},e=mistakeEntry(key)||(o&&{...o.e});mistakeSession=null;
+ if(e){
+  if(!ok){e.step=0;e.due="";msg="Ce n'est pas encore sûr. Relis le conseil, puis recommence : les exercices seront différents.";}
+  else if(was.step===1&&was.due<=today){e.step=0;e.due="";e.fixed=new Date().toISOString();gain=10;state.xp=Math.min((Number(state.xp)||0)+gain,10000000);msg="Erreur corrigée ! Tu as réussi deux fois, à plusieurs jours d'écart.";if(key.startsWith("l:"))state.errors=state.errors.filter(x=>x.key!==key.slice(2));}
+  else{e.step=1;e.due=was.step===1?was.due:addUtcDays(today,3);msg=`Très bien ! On vérifiera le ${mistakeDate(e.due)} que tu sais toujours.`;}
+  book[key]=e;save();
+ }
+ const i=mistakeInfo(key),cp=/^[ck]:/.test(key),left=mistakeOpenCount();
+ exerciseRun=null;cpExercise=null;cpStopVoice();
+ $("main").innerHTML=`<div class="lesson" id="${cp?"cpEx":"exRun"}"><button class="back" onclick="showMistakes()">← Mes erreurs</button><div class="eyebrow">Mes erreurs</div><h2>${i.icon} ${escapeHTML(i.title)}</h2><div class="callout"><div class="scoreBig">${score}/${total}</div><strong>${msg||""}</strong>${gain?`<p>+${gain} XP</p>`:""}</div>${ok||!i.tip?"":`<div class="callout"><strong>💡 Pour ne plus te tromper :</strong> ${escapeHTML(i.tip)}</div>`}<div class="actions">${ok?"":`<button class="btn" onclick="startMistakes('${key}')">Essayer d'autres exercices</button>`}<button class="btn ${ok?"":"secondary"}" onclick="showMistakes()">${left?`Mes erreurs (${left})`:"Mes erreurs"}</button></div></div>`;
+ if(cp&&msg)cpAuto(msg);scrollToMainView();
+}
+let mistakeSession=null;
+function mistakeButtonHTML(){const n=mistakeOpenCount();return `<button class="btn ${n?"":"secondary"}" onclick="showMistakes()">🛠️ Mes erreurs${n?` (${n})`:""}</button>`;}
+function mistakeBannerHTML(){const n=mistakeOpenCount();return n?`<section class="parentPanel"><h3>🛠️ Mes erreurs</h3><p>${n} point${n>1?"s":""} à travailler, avec d'autres exercices.</p>${mistakeButtonHTML()}</section>`:"";}
+// Espace parent : quelles erreurs, combien, et pourquoi.
+function mistakeParentHTML(){
+ const all=mistakeAll();if(!mistakeLevel())return "";
+ const open=all.filter(o=>o.status!=="fixed"),fixed=all.length-open.length,causes={};
+ open.forEach(o=>o.e.list.forEach(m=>{if(m.c)causes[m.c]=(causes[m.c]||0)+1;}));
+ const top=Object.entries(causes).sort((a,b)=>b[1]-a[1]).slice(0,5),label={todo:"à travailler",check:"à revérifier",wait:"en vérification"};
+ return `<div class="parentPanel" id="mistakeParent"><h3>🛠️ Erreurs à surveiller</h3><p class="miniNote">Erreurs relevées dans les exercices, les leçons et les bilans. Une erreur est corrigée après deux séances réussies, à trois jours d'écart au moins.</p><div class="parentGrid"><div class="parentMetric"><span class="tiny">Points en cours</span><strong>${open.length}</strong></div><div class="parentMetric"><span class="tiny">Points corrigés</span><strong>${fixed}</strong></div></div>${top.length?`<p><strong>Causes les plus fréquentes :</strong> ${top.map(([c,n])=>`${escapeHTML(c)} (${n})`).join(" ; ")}.</p>`:""}${open.slice(0,8).map(o=>`<details class="example" style="margin:8px 0"><summary>${o.i.icon} ${escapeHTML(o.i.title)} — ${o.e.n} erreur${o.e.n>1?"s":""}, ${label[o.status]}</summary>${mistakeListHTML(o,3)||`<p class="tiny">Le détail n'était pas encore enregistré à cette date.</p>`}${o.i.tip?`<p class="miniNote">💡 ${escapeHTML(o.i.tip)}</p>`:""}</details>`).join("")}${open.length>8?`<p class="miniNote">Et ${open.length-8} autre${open.length>9?"s":""}, dans « Mes erreurs ».</p>`:""}<button class="btn" onclick="showMistakes()">Ouvrir « Mes erreurs »</button></div>`;
+}
 function selectSubject(id){activeSubject=id;currentLesson=null;renderSubjects();renderMain()}
 function renderMain(){
  if(currentLesson){renderLesson();return}
@@ -7172,7 +7479,7 @@ function choose(q,a){
  answers[q]=a;
  const l=courses.find(x=>x.id===activeSubject).lessons[currentLesson];
  const ok=a===l.quiz[q][2];
- if(!ok){const key=activeSubject+":"+currentLesson;if(!state.errors.some(e=>e.key===key&&e.q===q)){state.errors.push({key,q});save();}}
+ if(!ok){mistakeFromLesson(activeSubject,currentLesson,q,a);save();}
  $("fb"+q).textContent=(ok?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+l.quiz[q][3];
  $("fb"+q).style.color=ok?"var(--green)":"var(--yellow)";
  renderLesson();
