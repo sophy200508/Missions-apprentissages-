@@ -1,5 +1,26 @@
 # Journal des modifications — Mission École
 
+## V158 — CP : nouveaux sons, compréhension, nombres jusqu'à 99, lecture chronométrée (27 décembre 2026)
+
+### Ajouté (CP)
+
+- 122 séries de plus : 301 séries et 2 232 exercices par passage (179 et 1 320 avant), dans 19 thèmes.
+- Neuf nouveaux groupes de mots, à lire, trouver, compléter et écrire : é/er/ez, è/ê/ai/ei, s/ss/c/ç, c/k/qu, g/gu, j/g, ien/ion, b ou d, doubles consonnes (2).
+- Petits mots à lire puis à écrire en dictée avec des étiquettes ; trois séries de phrases à construire.
+- Nouveau thème « Réfléchir en lisant » : devinettes, suite logique, qui parle, où, de qui parle-t-on, émotions.
+- Phrases (couper les mots, ne… pas, féminin, hier et demain), vocabulaire, 10 textes, 6 histoires.
+- Maths : nombres en lettres jusqu'à 99, signes < et >, rang, paquets de 10, pair et impair, ligne des nombres, suites, additions à deux chiffres avec et sans retenue, +9, soustractions jusqu'à 100, sept types de problèmes, graphique, calendrier, repérage dans un tableau, unités.
+- Anglais, sciences, vivre ensemble et arts complétés.
+- « Je lis à voix haute » : une minute chronométrée, l'adulte marque le dernier mot et les erreurs ; les 10 dernières mesures sont gardées.
+- « J'écris les chiffres » : tracé au doigt, validé seulement dans le bon sens.
+- Bouton « Continuer » en haut de chaque thème.
+
+### Limites
+
+- L'application n'écoute pas l'enfant lire : c'est l'adulte qui marque les erreurs.
+- Le tracé ne concerne que les chiffres, pas l'écriture cursive.
+- Le contenu n'a pas été relu par un enseignant.
+
 ## V157 — « Mes erreurs » : d'autres exercices sur ce qui a été raté (27 décembre 2026)
 
 ### Ajouté (CP et CM2)
