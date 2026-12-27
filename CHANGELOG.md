@@ -1,5 +1,27 @@
 # Journal des modifications — Mission École
 
+## V159 — CE1 : première banque d'exercices, 18 leçons de plus, « Mes erreurs » (27 décembre 2026)
+
+### Ajouté (CE1)
+
+- « Mes exercices CE1 » : 27 thèmes, 181 séries, 1 541 exercices par passage, lus à voix haute. 87 séries changent à chaque passage.
+- Français : orthographe (m devant m/b/p, c/ç, g/gu/ge, s/ss, lettres muettes…) et dictées de mots avec des étiquettes, homophones, phrase, accords, présent, futur et imparfait, vocabulaire, phrases à construire, 16 textes, 4 histoires à écouter.
+- Mathématiques : nombres jusqu'à 1 000, calcul mental, opérations posées, tables de 2, 3, 4, 5 et 10, sept types de problèmes, fractions, monnaie, mesures, heure, géométrie, tableaux et graphiques.
+- Questionner le monde, vivre ensemble, anglais, arts et sport.
+- Pavé de chiffres pour écrire la réponse. Dans un calcul posé, les chiffres se placent à partir des unités.
+- 18 leçons de plus (44 en tout) et quatre questions par leçon ; leçons lues à voix haute.
+- « Mon chemin », « Mes erreurs », lecture chronométrée (5 textes) et espace parent pour le CE1.
+
+### Corrigé
+
+- La leçon « Écouter et coopérer » (EMC) existait mais n'apparaissait dans aucune période.
+- Le parcours CE1 annonçait 17 séquences ; il en contenait 26. Bouton « Tous » ajouté.
+
+### Limites
+
+- Le texte officiel du programme n'a pas pu être ouvert depuis l'environnement de travail : la répartition par notion s'appuie sur des sources secondaires et reste à vérifier.
+- Le contenu n'a pas été relu par un enseignant.
+
 ## V158 — CP : nouveaux sons, compréhension, nombres jusqu'à 99, lecture chronométrée (27 décembre 2026)
 
 ### Ajouté (CP)
