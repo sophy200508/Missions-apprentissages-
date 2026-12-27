@@ -23,8 +23,14 @@ const {chromium,open,alertBox,createChild,out}=require('./lib.js');
  t('trouver ou compléter un mot : le mot n\'est jamais écrit dans la consigne',items.filter(o=>/^cpx-(mot|trou)/.test(o.s.id)).every(({x})=>!x[0].includes(x[3].slice(11,-1))&&x[4].includes(x[3].slice(11,-1))));
  const L=await p.evaluate(()=>({miss:cpNotions.flatMap(n=>n.lessons.filter(l=>!cpCurriculum.some(c=>c.id===l))),per:cpCurriculum.filter(c=>!cpPeriodById[c.id]).length,pr:cpCurriculum.filter(c=>!(cpPracticeBank[c.id]||[]).length).length,ex:cpCurriculum.filter(c=>!cpNotions.some(n=>n.lessons.includes(c.id))).map(c=>c.id)}));
  t('95 leçons : période, exercices réels et exercices sur tablette',!L.miss.length&&!L.per&&!L.pr&&!L.ex.length,JSON.stringify(L));
+ // choix de la période, au doigt : le bouton choisi se voit, les bonnes leçons s'affichent juste dessous
+ await p.click('text=Continuer le parcours CP');const per=[];
+ for(const [n,k] of [['P2',2],['Tous',0],['P5',5],['P3',3],['P4',4],['P1',1]]){await p.locator('.periodTabs button',{hasText:new RegExp('^'+n+'$')}).click();
+  const r=await p.evaluate(k=>{const on=[...document.querySelectorAll('.periodTabs .active')],off=document.querySelector('.periodTabs button:not(.active)'),box=document.querySelector('.periodTabs').closest('.parentPanel');return {on:on.map(e=>e.innerText).join(),seen:getComputedStyle(on[0]).backgroundColor!==getComputedStyle(off).backgroundColor,n:document.querySelectorAll('#main .lessonCard').length,want:cpCurriculum.filter(c=>k===0||cpPeriodById[c.id]===k).length,next:!!box.nextElementSibling.querySelector('.lessonCard')};},k);
+  if(r.on!==n||!r.seen||r.n!==r.want||!r.next)per.push(n+JSON.stringify(r));}
+ t('périodes : Tous et P1 à P5 se choisissent et se voient',!per.length,per.join(' ; '));
  // parcours réel
- await p.click('text=✏️ Mes exercices CP');await p.locator('#main .btn').first().click();
+ await p.click('text=Ouvrir les exercices →');await p.locator('#main .btn').first().click();
  t('la consigne est lue toute seule',(await p.evaluate(()=>__said.join(' '))).includes('fr-FR|'));
  const wrong=async()=>{const k=await p.evaluate(()=>cpExercise.order.findIndex(j=>j!==0&&!cpExercise.wrong.includes(j)));await p.locator('#main .cpAnswerRow .answer').nth(k).click();};
  const right=async()=>{const k=await p.evaluate(()=>cpExercise.order.indexOf(0));await p.locator('#main .cpAnswerRow .answer').nth(k).click();};
