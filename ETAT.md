@@ -13,6 +13,12 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
+## V156 — prête sur la branche, pas encore publiée
+- CM2 : 46 séries tirées au hasard, 9 séries sur documents, écoute et méthodes, « Pour aujourd'hui », troisième question ajoutée à 26 leçons. Total : 46 notions, 193 séries, 1 544 exercices par passage.
+- Scores au même endroit (`state.practice.conjugation`, identifiants `lib-…`, `docu-…`, `eco-…`, `met-…`) ; aucun nouveau champ enregistré.
+- Tests Chromium en local : exercices 31/31, cp 23/23, ateliers 15/15, lecture 11/11, dictées 72/72 pour chacune des 4 parties, profils 53/53, parent 20/20, niveaux 17/17, leçons, colonne (9 niveaux), parcours aléatoires CP et CM2 : 0 échec. Profil CM2 de la V155 rouvert sans perte.
+- Non vérifié : vraie voix sur les nouveaux exercices, relecture par un enseignant.
+
 ## V155 — publiée le 27 décembre 2026 (site public : cp 23/23, ateliers 15/15, profils 53/53, leçons sans échec), testée par la famille sur tablette : tout fonctionne
 - Parcours CP : « Tous » réparé, période choisie visible (tous les niveaux), leçons juste sous le choix de la période.
 - Origine : signalé par la famille sur tablette (« impossible de sélectionner »).
@@ -90,6 +96,7 @@
 - `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `cp`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
-1. Laisser les enfants s'en servir (CP et CM2), puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
-2. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V154 sur `main` ; les données des enfants ne sont pas touchées.
+1. Publier la V156 après accord, puis tester sur la tablette : « Pour aujourd'hui », une série « toujours nouveau » faite deux fois, une dictée de mots, l'anglais à écouter.
+2. Laisser les enfants s'en servir (CP et CM2), puis noter ce qui est trop facile, trop dur ou trop long, et ajuster.
+3. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
+Retour arrière : `index.html` du commit de la V155 sur `main` ; les données des enfants ne sont pas touchées.
