@@ -1,4 +1,4 @@
-// V159 — CE1 : leçons, banque d'exercices, pavé de chiffres, calcul posé, « Mes erreurs », espace parent
+// V159 et V160 — CE1 : leçons, banque d'exercices, pavé de chiffres, calcul posé, « Mes erreurs », espace parent
 const {chromium,open,createChild,out}=require('./lib.js');
 (async()=>{
  const b=await chromium.launch(),p=await open(b);let ok=0,ko=0;
@@ -17,7 +17,7 @@ const {chromium,open,createChild,out}=require('./lib.js');
    if(!cpExercise.done)throw Error('bloqué '+r.series.id+' '+x[0]);btn('#cpNextBtn').click();}
  };});
  let r=await p.evaluate(()=>({n:ce1Notions.flatMap(n=>n.series).length,ids:new Set(ce1Notions.flatMap(n=>n.series).map(s=>s.id)).size,l:ce1Curriculum.length,no:ce1Curriculum.filter(l=>!ce1Notions.some(n=>n.lessons.includes(l.id))||l.quiz.length<4).map(l=>l.id),first:ce1Curriculum[0].id,emc:ce1Curriculum[25].id}));
- t('banque CE1 : identifiants uniques, chaque leçon a 4 questions et ses exercices',r.n>=170&&r.n===r.ids&&r.l===44&&!r.no.length&&r.first==='ce1-fr-01'&&r.emc==='ce1-emc-26',JSON.stringify(r));
+ t('banque CE1 : identifiants uniques, chaque leçon a 4 questions et ses exercices',r.n>=170&&r.n===r.ids&&r.l===51&&!r.no.length&&r.first==='ce1-fr-01'&&r.emc==='ce1-emc-26',JSON.stringify(r));
  // Recalcul indépendant des opérations
  r=await p.evaluate(()=>{const bad=[];const ev=s=>{const m=s.match(/^(\d+) ([+−×]) (\d+)$/);return m&&{'+':+m[1]+ +m[3],'−':m[1]-m[3],'×':m[1]*m[3]}[m[2]];};let n=0;
   for(const no of ce1Notions)for(const s of no.series.filter(s=>s.gen))for(let i=0;i<250;i++){const x=cpGenerators[s.gen](),a=x[2][0],txt=(typeof x[1]==='string'?x[1]:'');n++;
@@ -26,11 +26,21 @@ const {chromium,open,createChild,out}=require('./lib.js');
    if(x[8]&&(!/^\d+$/.test(a)||+a>1000&&s.gen!=='c1conv'))bad.push('nombre '+s.id+a);
    let m=txt.match(/^(\d+ [+−×] \d+) = …$/);if(m&&ev(m[1])!==+a)bad.push(s.id+txt+a);
    m=txt.match(/^(\d+) ([+×]) … = (\d+)$/);if(m&&(m[2]==='+'?+m[1]+ +a:m[1]*a)!==+m[3])bad.push(s.id+txt+a);
-   m=x[0].match(/^Pose et calcule : (.+)$/);if(m&&(ev(m[1])!==+a||+a<0))bad.push(s.id+m[1]);
+   m=x[0].match(/^Pose et calcule : (.+)$/);if(m&&((/ \+ \d+ \+ /.test(m[1])?m[1].split(' + ').reduce((q,v)=>q+ +v,0):ev(m[1]))!==+a||+a<0))bad.push(s.id+m[1]);
    m=txt.match(/^(\d+) … (\d+)$/);if(m&&a!==(+m[1]<+m[2]?'<':+m[1]>+m[2]?'>':'='))bad.push(s.id+txt);
    m=String(x[3]).match(/(\d+) ([+−×]) (\d+) = (\d+)(?! [×\d])/);if(m&&ev(m.slice(1,4).join(' '))!==+m[4]&&!/\d+ [+−×] \d+ [+−×]/.test(x[3])&&!/\d+ [+] \d+ [+]/.test(x[3]))bad.push('explication '+s.id+x[3]);
    if(s.gen==='c1ranger'){const l=a.split(' – ').map(Number);if(!(l[0]<l[1]&&l[1]<l[2]))bad.push(a);}
    if(s.gen==='c1fracadd'){m=txt.match(/^(\d+)\/(\d+) ([+−]) (\d+)\/(\d+)/);const v=m[3]==='+'?+m[1]+ +m[4]:m[1]-m[4];if(m[2]!==m[5]||a!==v+'/'+m[2]||v>+m[2]||v<1)bad.push(txt+a);}
+   if(s.gen==='c1pair'){const odd=/impair/.test(x[8]||x[1]===''?x[0]:a);if((x[1]===''||x[8]?a:x[1])%2!==(odd?1:0))bad.push(x[0]+a);}
+   if(s.gen==='c1virg'){m=txt.match(/^(\d+) € et (\d+) /);if(a!==m[1]+','+m[2].padStart(2,'0')+' €')bad.push(txt+a);}
+   if(s.gen==='c1virg2'){m=txt.match(/^(\d+),(\d\d) €/);if(m[1]*100+ +m[2]!==+a)bad.push(txt+a);}
+   if(s.gen==='c1virgcomp'){const v=x[2].map(z=>+z.replace(',','.').replace(' €',''));if(v[0]!==Math[/plus/.test(x[0])?'max':'min'](...v))bad.push(x[0]+x[2]);}
+   if(s.gen==='c1masses'){const v=x[2].map(z=>1000*(z.match(/(\d+) kg/)?.[1]||0)+ +(z.match(/(\d+) g/)?.[1]||0));if(v[0]!==Math[/lourd/.test(x[0])?'max':'min'](...v)||v.some(z=>z<=0))bad.push(x[0]+x[2]);}
+   if(s.gen==='c1duree2'){m=x[0].match(/de (\d+) h ?(\d*) à (\d+) h ?(\d*)\./);if(m?(m[3]-m[1])*60+ +m[4]-m[2]!==+a:(()=>{const v=x[2].map(z=>parseInt(z)*(/heure/.test(z)?60:1));return v[0]<=v[1];})())bad.push(x[0]+a);}
+   if(s.gen==='c1rangsuite'){const l=[...txt.replace(' …','')],u=l.length/3,k=+x[0].match(/(\d+)e/)[1];if(l[(k-1)%u]!==a)bad.push(x[0]+txt+a);}
+   if(s.gen==='c1rangfile'){m=x[0].match(/^(\d+) personnes.* (\d+)e/);if(m?m[1]-m[2]!==+a:x[0].match(/ (\d+)e/)[1]-1!==+a)bad.push(x[0]+a);}
+   if(s.gen==='c1angle'){const q=x[1].html.match(/M (\S+) (\S+) L 70 70 L (\S+) (\S+)"/).slice(1).map(z=>z-70),c=q[0]*q[2]+q[1]*q[3];if(a!==(Math.abs(c)<30?'un angle droit':c>0?'un angle aigu':'un angle obtus'))bad.push('angle '+c+a);}
+   if(s.gen==='c1fraccompl'){m=x[0].match(/^(\d+)\/(\d+)/);if(a!==(m[2]-m[1])+'/'+m[2])bad.push(x[0]+a);}
    if(s.gen==='c1lire'&&txt!==ce1NumberName(+a))bad.push(txt+a);
   }return {n,bad:[...new Set(bad)].slice(0,8)};});
  t(`calculs, comparaisons, fractions recalculés (${r.n} tirages)`,!r.bad.length,r.bad.join(' ; '));
@@ -40,14 +50,18 @@ const {chromium,open,createChild,out}=require('./lib.js');
  t('conjugaison : formes attendues',r==='chante chantes chante chantons chantez chantent|chanterai chanteras chantera chanterons chanterez chanteront|chantais chantais chantait chantions chantiez chantaient|dis dis dit disons dites disent|fais fais fait faisons faites font|viendrai viendras viendra viendrons viendrez viendront',r);
  r=await p.evaluate(()=>{const bad=[];for(const [g] of ce1ConjSeries)for(let i=0;i<300;i++){const x=cpGenerators[g]();if(/\bje [aeéêi]|j'[^aeéêi]/i.test(x[3]))bad.push(x[3]);if(g.startsWith('c1fu')&&x[2].some((c,k)=>k&&Object.keys(ce1Irregular).concat(ce1RegularNames).some(v=>ce1Forms(v,'pr').includes(c))))bad.push(x[1]+x[2]);}return bad.slice(0,5);});
  t('conjugaison : élision de « je », aucune réponse au présent proposée au futur',!r.length,r.join(' ; '));
+ r=await p.evaluate(()=>{const bad=[],av=ce1Aux.join('|');for(const g of ['c1pcer','c1pcea','c1pcmix','c1pcrec'])for(let i=0;i<400;i++){const x=cpGenerators[g]();if(x[2].length!==3||!new RegExp('(^|[ \'])('+av+') (été|eu|[a-zé]+é)( |$)').test(x[2][0]))bad.push(x[2].join());if(/je |undefined/.test(x[3]))bad.push(x[3]);const m=x[3].match(/^Hier, (j'|tu|il|elle|on|nous|vous|ils|elles) ?(ai|as|avons|avez|ont|a) /);if(g!=='c1pcrec'&&(!m||{"j'":'ai',tu:'as',il:'a',elle:'a',on:'a',nous:'avons',vous:'avez',ils:'ont',elles:'ont'}[m[1]]!==m[2]))bad.push(x[3]);}return bad.slice(0,5);});
+ t('passé composé : auxiliaire et participe justes',!r.length,r.join(' ; '));
+ r=await p.evaluate(()=>{const bad=[],irr=/\b(vais|vas|va|allons|allez|vont|fais|fait|faisons|faites|font|dis|dit|disons|dites|disent|viens|vient|venons|venez|viennent|irai|ferai|dirai|viendrai)/;for(const n of ce1Notions.filter(n=>n.id==='ce1x-conj'))for(const s of n.series)for(let i=0;i<150;i++){const x=cpGenerators[s.gen]();if(irr.test(x[1]+' '+x[2].join(' ')))bad.push(s.id+x[1]);}const pl=ce1Notions.find(n=>n.id==='ce1x-plus');if(pl.series.map(s=>s.id).join()!=='ce1x-co-prirr,ce1x-co-fuirr,ce1x-co-imirr,ce1x-pl-los')bad.push(pl.series.map(s=>s.id).join());for(let i=0;i<300;i++)if(/losange/.test(cpGenerators.c1figure()[2].join()))bad.push('losange');return bad.slice(0,4);});
+ t('conjugaison : seulement être, avoir et -er ; le CE2 est à part, avec ses anciens identifiants',!r.length,r.join(' ; '));
  // Navigation réelle
  await p.evaluate(()=>showLearnerHome());await p.click('#main button:has-text("Mes exercices CE1")');
  t('accueil : bouton vers les exercices CE1',(await main()).includes('Entraînement CE1'.toUpperCase())||(await main()).includes('Mes exercices CE1'));
- t('exercices : 27 notions, seulement du CE1',await p.evaluate(()=>{const l=[...document.querySelectorAll('#main [onclick^="showCPNotion"]')];return l.length===27&&l.every(x=>x.getAttribute('onclick').includes('ce1x-'));}));
+ t('exercices : 28 notions, seulement du CE1',await p.evaluate(()=>{const l=[...document.querySelectorAll('#main [onclick^="showCPNotion"]')];return l.length===28&&l.every(x=>x.getAttribute('onclick').includes('ce1x-'));}));
  t('mon chemin : trois séries',await p.evaluate(()=>ce1Path().length===3));
  await p.click('#main button:has-text("Parcours CE1")');
  await p.click('#main button:has-text("Tous")');
- t('parcours : « Tous » montre les 44 leçons, EMC comprise',await p.evaluate(()=>document.querySelectorAll('#main [onclick^="openCE1Lesson"]').length===44&&document.querySelector('#main').innerText.includes('Écouter et coopérer')&&document.querySelector('#main [aria-pressed=true]').textContent==='Tous'));
+ t('parcours : « Tous » montre les 51 leçons, EMC comprise',await p.evaluate(()=>document.querySelectorAll('#main [onclick^="openCE1Lesson"]').length===51&&document.querySelector('#main').innerText.includes('Écouter et coopérer')&&document.querySelector('#main [aria-pressed=true]').textContent==='Tous'));
  await p.click('#main button:has-text("P4")');
  t('parcours : une période affiche ses leçons',await p.evaluate(()=>document.querySelectorAll('#main [onclick^="openCE1Lesson"]').length===ce1Curriculum.filter(l=>l.period===4).length&&document.querySelector('#main [aria-pressed=true]').textContent==='P4'));
  // Toutes les séries, en cliquant
@@ -74,7 +88,7 @@ const {chromium,open,createChild,out}=require('./lib.js');
  r=await p.evaluate(()=>mistakeAll().map(o=>o.key+o.e.n).join()+'|'+ce1AnswerState[0]);
  t('leçon : erreur notée une fois, réponse non modifiable',r.startsWith('k:ce1-fr-291|')&&!r.endsWith('|'+await p.evaluate(()=>ce1Curriculum[28].quiz[0][2])),r);
  r=await p.evaluate(()=>{const bad=[];ce1Curriculum.forEach((l,i)=>{state.practice.mistakes={};openCE1Lesson(i);const q=l.quiz[1];answerCE1Question(i,1,(q[2]+1)%q[1].length);const o=mistakeAll()[0];if(!o){bad.push(l.id);return;}startMistakes(o.key);if(!cpExercise||cpExercise.items.length<4)bad.push('court '+l.id);else playCE1(0);});return bad;});
- t('les 44 leçons : erreurs reprises',!r.length,r.join(' ; '));
+ t('les 51 leçons : erreurs reprises',!r.length,r.join(' ; '));
  await p.evaluate(()=>openCE1Lesson(0));await p.click('#main button:has-text("Bien écrire les sons")');t('leçon → exercices de la leçon',(await main()).includes('Bien écrire les sons'));
  // Lecture chronométrée
  await p.evaluate(()=>showCPFluency());t('lecture à voix haute : textes et repère du CE1',(await main()).includes('La nuit des étoiles')&&(await main()).includes('fin de CE1 est d\'environ 70 mots')&&!(await main()).includes('Une petite histoire'));

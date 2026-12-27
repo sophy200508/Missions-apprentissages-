@@ -1,5 +1,27 @@
 # Journal des modifications — Mission École
 
+## V160 — CE1 comparé au programme officiel, points manquants ajoutés (27 décembre 2026)
+
+Français et mathématiques comparés au texte officiel du cycle 2 (annexes 3 et 4 du BO du 31 octobre 2024).
+
+### Ajouté (CE1)
+
+- 34 séries de plus (215 en tout, 1 824 exercices par passage) et 7 leçons (51 en tout).
+- Passé composé (être, avoir, verbes en -er), infinitif, radical et terminaison.
+- Vocabulaire : catégories, sens propre et figuré, langage familier, courant et soutenu.
+- Tables de 6, 7, 8 et 9 ; multiplier par 10 ; compter avec 25 ; 13 × 7 en coupant ; ajouter 29, enlever 9 ; dizaines et centaines entières ; addition posée de trois nombres.
+- Pair et impair, rang dans une course ou une suite, complément d'une fraction.
+- Prix à virgule, montre à chiffres, quarts d'heure, comparaison de masses, mètres et kilomètre, angles aigus et obtus.
+
+### Modifié (CE1)
+
+- Aller, faire, dire, venir, le losange et la symétrie sont du CE2 : ils sont dans « Pour aller plus loin ». Les scores déjà enregistrés sont gardés.
+
+### Limites
+
+- Les homophones ne sont pas cités dans le programme de français : gardés, car utiles pour écrire.
+- Seuls le français et les mathématiques du CE1 ont été comparés. Le contenu n'a pas été relu par un enseignant.
+
 ## V159 — CE1 : première banque d'exercices, 18 leçons de plus, « Mes erreurs » (27 décembre 2026)
 
 ### Ajouté (CE1)
