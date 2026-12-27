@@ -13,11 +13,18 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V159 — prête sur la branche, pas encore publiée
+## V160 — prête sur la branche, pas encore publiée
+- CE1 comparé au programme officiel (français, maths) : 28 thèmes, 215 séries, 1 824 exercices par passage, 51 leçons. Notions du CE2 regroupées dans « Pour aller plus loin ».
+- Aucun nouveau champ enregistré ; identifiants des séries et des leçons gardés.
+- Tests Chromium en local : ce1 32/32, et toutes les autres suites sans échec. Profil CE1 de la V159 rouvert sans perte.
+- Non vérifié : essai sur la tablette, relecture par un enseignant.
+
+## V159 — publiée le 27 décembre 2026, essai sur la tablette non confirmé
 - CE1 : 27 thèmes, 181 séries, 1 541 exercices par passage ; 44 leçons à quatre questions ; pavé de chiffres et calcul posé ; « Mes erreurs », « Mon chemin », lecture chronométrée et espace parent étendus au CE1.
 - Scores au même endroit (`state.practice.conjugation`, identifiants `ce1x-…`) ; aucun nouveau champ enregistré. Les 26 anciennes leçons gardent leur numéro et leur identifiant.
 - Tests Chromium en local : ce1 30/30 (`tests/ce1.test.js`), et toutes les autres suites sans échec. Profil CE1 de la V158 rouvert sans perte.
-- Non vérifié : essai sur la tablette, relecture par un enseignant, conformité au texte officiel du programme (sites du ministère inaccessibles depuis l'environnement de travail).
+- Site public identique au fichier du dépôt ; ce1 30/30, cp 23/23, cp2 15/15, erreurs 26/26, exercices 31/31, parent 20/20, ateliers 15/15, profils 53/53, niveaux 17/17 et leçons relancés sur le site : 0 échec.
+- Non vérifié : relecture par un enseignant.
 
 ## V158 — publiée le 27 décembre 2026, testée sur la tablette
 - CP : 19 thèmes, 301 séries, 2 232 exercices par passage ; lecture à voix haute chronométrée ; tracé des chiffres au doigt.
@@ -123,6 +130,6 @@
 1. À partir du 30 décembre 2026 : vérifier sur la tablette que les points réussis reviennent bien « à revérifier ».
 2. Après quelques jours d'usage, voir si les causes repérées et les exercices proposés sont justes, et ajuster.
 3. « Mes erreurs » pour les autres niveaux (CE2, CM1, collège) : seulement sur demande (il faudrait d'abord y créer des exercices).
-4. Comparer les thèmes du CE1 au programme officiel (cycle 2, BO du 31 octobre 2024).
+4. Comparer le CP, le CM2 et les autres matières au programme officiel, seulement sur demande.
 5. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V158 sur `main` ; les données des enfants ne sont pas touchées.
+Retour arrière : `index.html` du commit de la V159 sur `main` ; les données des enfants ne sont pas touchées.
