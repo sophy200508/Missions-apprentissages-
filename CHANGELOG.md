@@ -1,5 +1,17 @@
 # Journal des modifications — Mission École
 
+## V155 — Parcours CP : choisir une période (27 décembre 2026)
+
+### Corrigé
+
+- « Tous » affichait toujours la période 1.
+- P1 à P5 changeaient bien de période, mais rien ne le montrait : le bouton choisi est maintenant en violet (dans tous les niveaux) et les boutons de période du CP sont plus gros.
+- Les leçons du CP s'affichent juste sous le choix de la période. Avant, il fallait descendre sous les ateliers et l'évaluation. Aucun bloc n'est supprimé.
+
+### Vérifié
+
+- Dans Chromium, en local : cp 23/23, autres tests sans échec, profil CP de la V154 rouvert sans perte.
+
 ## V154 — CP : écrire, lire davantage, leçons lues à voix haute (26 décembre 2026)
 
 ### Ajouté
