@@ -1,5 +1,26 @@
 # Journal des modifications — Mission École
 
+## V161 — CP comparé au programme officiel, points manquants ajoutés (27 décembre 2026)
+
+Français et mathématiques du CP comparés au texte officiel du cycle 2 (annexes 3 et 4 du BO du 31 octobre 2024).
+
+### Ajouté (CP)
+
+- 125 séries de plus (426 en tout, 3 144 exercices par passage), 14 leçons (109 en tout) et 3 thèmes : « Les mots et les accords », « Les pièges de l'écriture », « Poser une addition ».
+- Français : nom, verbe, adjectif, déterminant ; masculin et féminin, singulier et pluriel, accords ; être et avoir au présent, fin des verbes ; raconter, demander, ordonner.
+- Écriture : lettres muettes, m devant m/b/p, s et ss, c et g, accents, petites dictées de groupes de mots et de verbes avec des étiquettes.
+- Vocabulaire : ordre alphabétique, refaire et défaire, coiffeur, cerisier, tablette, plusieurs sens, mots qui font image, langage familier ou courant.
+- Lecture : 10 textes plus longs (40 en tout), 6 histoires à écouter (20 en tout), mots inventés, mots qui remplacent, « pourquoi », ordre des actions, 3 lectures chronométrées.
+- Nombres et calcul : pavé de chiffres au CP, dictée de nombres, compter à l'envers, place dans une file, signe égal, tables d'addition, doubles et moitiés de dizaines, moitié de 46, 50 − 6, 47 + 8, addition posée avec ou sans retenue et à trois nombres.
+- Problèmes : trois parties, deux étapes, équipes, partages, « de plus » qui demande une soustraction.
+- Mesures et espace : billets et pièces, comparer deux bourses, payer avec le moins de pièces, 1 m = 100 cm, côtés et sommets, points alignés, plan de la classe, avancer et tourner, tableau à double entrée, diagramme en barres.
+- Quelques séries de temps, sciences, anglais, vivre ensemble et arts, non comparées au programme.
+
+### Limites
+
+- L'application n'évalue ni l'écriture à la main, ni la lecture à voix haute, ni le tracé à la règle, ni l'oral libre.
+- Contenu non relu par un enseignant.
+
 ## V160 — CE1 comparé au programme officiel, points manquants ajoutés (27 décembre 2026)
 
 Français et mathématiques comparés au texte officiel du cycle 2 (annexes 3 et 4 du BO du 31 octobre 2024).
