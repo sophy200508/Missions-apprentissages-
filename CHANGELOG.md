@@ -1,5 +1,29 @@
 # Journal des modifications — Mission École
 
+## V162 — CM2 comparé au programme officiel, points manquants ajoutés (28 décembre 2026)
+
+Français et mathématiques du CM2 comparés aux programmes officiels du cycle 3 ([français](https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf), [mathématiques](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf)).
+
+### Ajouté (CM2)
+
+- 16 notions et 87 séries de plus (62 notions, 280 séries, 2 240 exercices par passage), 16 leçons. 55 séries sont tirées au hasard à chaque passage.
+- Des dessins dans les exercices : droite graduée, motifs, quadrillages, angles, horloge, figures codées, droites, symétrie, patrons, solides, empilements de cubes, robot, diagramme circulaire, courbe, barres.
+- Français : sujet inversé, compléments de temps, lieu, cause et manière, classe ou fonction, prépositions, conjonctions, pronoms compléments, épithète ou attribut, phrase complexe ; négation aux temps composés, marques de temps et de personne, verbes qui changent de radical ; comprendre un mot inconnu, dictionnaire, verbes des consignes ; genres littéraires, 3 textes, un documentaire avec tableau, 2 écoutes ; écrire un texte cohérent, décrire, insérer un dialogue.
+- Nombres et calcul : diviseurs et multiples communs, fractions et droite graduée, moitié des nombres impairs, parenthèses, ordre de grandeur, division d'un nombre à virgule.
+- Problèmes : fois plus et fois moins, dénombrer, optimiser, nombres cachés, programmes de calcul, suites de motifs, proportionnel ou non.
+- Mesures et géométrie : cm², dm² et m², figures en L, angles, heures-minutes-secondes, propriétés et codages des figures, symétrie, patrons, cubes, programmation.
+- Données et hasard : diagramme circulaire, courbe, deux tirages de suite, indépendance.
+
+### Modifié
+
+- Impératif, conditionnel, pourcentages, échelles et vitesses : gardés, avec la mention « Pour préparer la 6e ».
+- « Mes erreurs » : pour une question avec un dessin, six nouveaux dessins sont proposés ; le dessin d'origine n'est pas enregistré.
+
+### Limites
+
+- L'application n'évalue ni l'écriture à la main, ni l'oral, ni les tracés à la règle et au compas.
+- Contenu non relu par un enseignant. Les autres matières n'ont pas été comparées au programme.
+
 ## V161 — CP comparé au programme officiel, points manquants ajoutés (27 décembre 2026)
 
 Français et mathématiques du CP comparés au texte officiel du cycle 2 (annexes 3 et 4 du BO du 31 octobre 2024).
