@@ -13,12 +13,20 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V161 — prête sur la branche, pas encore publiée
+## V162 — prête sur la branche, pas encore publiée
+- CM2 comparé au programme officiel du cycle 3 (français et mathématiques) : 16 notions, 87 séries et 16 leçons de plus (62 notions, 280 séries, 2 240 exercices par passage).
+- Notions, séries et leçons ajoutées à la suite : identifiants, numéros et scores existants inchangés, aucun nouveau champ enregistré. Les dessins ne sont jamais enregistrés.
+- Code : bloc « V162 » juste avant la ligne qui prépare les séries (`exerciseNotions.forEach(n=>n.series.forEach(s=>{s.items=…`) : `cm2Fig` (dessins), nouveaux tirages dans `cm2Gen`, séries. Leçons ajoutées à la fin de `cm2AdditionalLessons`.
+- Tests Chromium en local : nouveau `tests/cm2b.test.js` 9/9 (55 tirages refaits à part, à partir du texte ou du dessin), et toutes les autres suites sans échec. `tests/erreurs.test.js` adapté : une question avec dessin est refaite avec six nouveaux dessins. Profil CM2 de la V161 rouvert sans perte.
+- Non vérifié : tablette, relecture par un enseignant.
+
+## V161 — publiée le 28 décembre 2026 (site public : 11 suites sans échec), testée sur la tablette
 - CP comparé au programme officiel (français et mathématiques) : 125 séries et 14 leçons de plus (426 séries, 109 leçons), 3 nouveaux thèmes.
 - Séries et leçons ajoutées à la suite : identifiants, ordre et scores existants inchangés, aucun nouveau champ enregistré.
 - Code : bloc « V161 » juste avant `const ce1Notions` ; il réutilise le pavé de chiffres et l'addition posée du CE1. Leçons juste après `cpDiscoveryDeepening`.
 - Tests Chromium en local : nouveau `tests/cp3.test.js` 12/12 (58 tirages refaits à part), et toutes les autres suites sans échec. Profil CP de la V160 rouvert sans perte.
-- Non vérifié : tablette, relecture par un enseignant.
+- Validée par la famille sur la tablette (« Testé, tout fonctionne »).
+- Non vérifié : relecture par un enseignant.
 
 ## V160 — publiée le 27 décembre 2026 (site public : 10 suites sans échec), essai sur la tablette non confirmé
 - CE1 comparé au programme officiel (français, maths) : 28 thèmes, 215 séries, 1 824 exercices par passage, 51 leçons. Notions du CE2 regroupées dans « Pour aller plus loin ».
@@ -137,6 +145,6 @@
 1. À partir du 30 décembre 2026 : vérifier sur la tablette que les points réussis reviennent bien « à revérifier ».
 2. Après quelques jours d'usage, voir si les causes repérées et les exercices proposés sont justes, et ajuster.
 3. « Mes erreurs » pour les autres niveaux (CE2, CM1, collège) : seulement sur demande (il faudrait d'abord y créer des exercices).
-4. Comparer le CM2 et les autres matières au programme officiel, seulement sur demande.
+4. Publier la V162 après accord, puis l'essayer sur la tablette (dessins, séries à écouter). Comparer les autres matières et les autres niveaux au programme : seulement sur demande.
 5. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` du commit de la V160 sur `main` ; les données des enfants ne sont pas touchées.
+Retour arrière : `index.html` de la V161 (commit 8b95457 sur `main`) ; les données des enfants ne sont pas touchées.
