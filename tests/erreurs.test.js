@@ -81,7 +81,7 @@ let ok=0,ko=0;const t=(n,c,i='')=>{c?ok++:ko++;console.log(`${c?'PASS':'FAIL'} |
  await p.click('#main button:has-text("Mes erreurs (2)")');t('accueil CP : accès direct',(await p.locator('.mistakeCard').count())===2);
  await p.setViewportSize({width:800,height:1300});await p.waitForTimeout(500);await p.screenshot({path:out('err-cp.png')});
  await p.evaluate(()=>{showParent();document.querySelector('#mistakeParent details').open=true;document.querySelector('#mistakeParent').scrollIntoView();});await p.waitForTimeout(700);await p.evaluate(()=>document.querySelector('#mistakeParent').scrollIntoView());await p.screenshot({path:out('err-parent.png')});
- await createChild(p,'Autre','CE2');await p.evaluate(()=>showMistakes());t('autre niveau : message clair, pas de bouton',(await main()).includes('pour le CP, le CE1 et le CM2')&&await p.evaluate(()=>{showLearnerHome();return !document.querySelector('#main').innerText.includes('Mes erreurs');}));
+ await createChild(p,'Autre','CE2');await p.evaluate(()=>showMistakes());t('autre niveau : message clair, pas de bouton',(await main()).includes('pour le CP, le CE1, le CM1 et le CM2')&&await p.evaluate(()=>{showLearnerHome();return !document.querySelector('#main').innerText.includes('Mes erreurs');}));
  t('aucune erreur JavaScript',!p.errs.length,p.errs.join(' ; '));
  console.log(`TOTAL ${ok}/${ok+ko} FAIL=${ko}`);await b.close();process.exit(ko?1:0);
 })();

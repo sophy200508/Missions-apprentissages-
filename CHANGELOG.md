@@ -1,5 +1,32 @@
 # Journal des modifications — Mission École
 
+## V163 — CM1 comparé aux programmes officiels, exercices et « Mes erreurs » (28 décembre 2026)
+
+CM1 comparé aux programmes officiels du cycle 3 : [français](https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf), [mathématiques](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf), [histoire-géographie](https://www.education.gouv.fr/sites/default/files/document/annexe-4-programme-d-histoire-geographie-cycle-3-516779.pdf), [sciences et technologie](https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-de-sciences-et-technologie-du-cycle-3-519023.pdf), [anglais](https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2012%20du%2019%20mars%202026-481193.pdf).
+
+### Ajouté (CM1)
+
+- « Mes exercices CM1 », la première banque d'exercices du CM1 : 44 notions, 222 séries, 1 776 exercices par passage, avec indices et explications. 107 séries sont tirées au hasard à chaque passage.
+- 64 leçons de plus (148 en tout). Toutes les leçons ont maintenant quatre questions, et un lien vers les exercices de la même notion.
+- Français : types et formes de phrases, sujet et accords, COD, COI et compléments circonstanciels, déterminants, pronoms et mots invariables, conjugaison (présent, imparfait, futur, passé composé), homophones, vocabulaire et dictionnaire, orthographe, écriture, 8 textes à lire et 3 textes à écouter.
+- Mathématiques : nombres jusqu'à 999 999, multiples et diviseurs, fractions, nombres décimaux, calcul mental, opérations posées, problèmes, nombres cachés, programmes et suites, mesures, aires, durées, angles, figures, symétrie, solides, déplacements, tableaux et courbes, hasard, proportionnalité.
+- Histoire-géographie : vie au Moyen Âge, rois de France, explorations, esclavage et traite, année 1789 ; se nourrir, se déplacer et communiquer dans le monde.
+- Sciences et technologie : masse, mélanges, mouvement, ombres, phases de la Lune, classification, naissance, écosystèmes, météo, cerveau, objets et programmes.
+- Anglais, vivre ensemble, arts plastiques, musique, EPS, émotions et protection.
+- « Mes erreurs » pour le CM1 : erreurs des leçons et des exercices, conseils et nouveaux exercices du même type.
+- Espace parent : nombre de séries réussies au CM1.
+
+### Modifié (CM1)
+
+- Les leçons d'un programme plus ancien sont gardées et signalées « Pour aller plus loin ».
+- Le pourcentage du parcours baisse, car il y a plus de leçons. Les leçons déjà réussies restent réussies.
+
+### Limites
+
+- Enseignement moral et civique, arts plastiques, musique et EPS : contenu ajouté, mais non comparé en détail à leur programme.
+- L'application n'évalue ni l'écriture à la main, ni l'oral, ni les tracés à la règle et au compas.
+- Contenu non relu par un enseignant.
+
 ## V162 — CM2 comparé au programme officiel, points manquants ajoutés (28 décembre 2026)
 
 Français et mathématiques du CM2 comparés aux programmes officiels du cycle 3 ([français](https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf), [mathématiques](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf)).

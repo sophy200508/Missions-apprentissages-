@@ -1,4 +1,4 @@
-# État du projet — Mission École (23 décembre 2026)
+# État du projet — Mission École (28 décembre 2026)
 
 ## Fait (V142, fusionnée dans `main` et publiée le 15 décembre 2026)
 - Plantage au chargement corrigé (`cpOfficialLessonMap` utilisé avant sa déclaration) : « Ouvrir son espace », défis et ateliers refonctionnent.
@@ -13,12 +13,20 @@
 - V144 : correction des dictées sous code parent ; 5 dictées de 75 à 95 mots.
 - V145 (fusionnée le 16 décembre 2026) : mot de secours pour remplacer un code parent oublié. Site publié : dictées 94/94 sur Chromium ; mot de secours et « Code oublié ? » confirmés par la famille sur tablette Samsung le 17 décembre 2026.
 
-## V162 — prête sur la branche, pas encore publiée
+## V163 — prête sur la branche, pas encore publiée
+- CM1 comparé aux programmes officiels du cycle 3 (français, mathématiques, histoire-géographie, sciences et technologie, anglais) : première banque d'exercices (44 notions, 222 séries, 1 776 exercices par passage), 64 leçons de plus (148 en tout, quatre questions chacune), « Mes erreurs », compteur dans l'espace parent.
+- Enregistrement : scores au même endroit (`state.practice.conjugation`, identifiants `cm1x-…`) ; erreurs des leçons dans `state.practice.mistakes`, avec des clés `n:<identifiant de la leçon>`. Anciennes leçons : identifiants, ordre et questions gardés, questions ajoutées à la suite.
+- Code : leçons juste avant `function showCM1Path` ; tirages (`cm2Gen.c1…`), séries et `exerciseBank()` juste avant le commentaire « Séries fixes : quels tirages permettent de retravailler ». Le CM1 utilise le moteur d'exercices du CM2.
+- Tests Chromium en local : nouveau `tests/cm1.test.js` 18/18 (107 tirages refaits à part), et toutes les autres suites sans échec. `tests/verifs.js` : vérificateurs communs à `cm1` et `cm2b`. `tests/erreurs.test.js` adapté : l'outil existe maintenant aussi au CM1. Profils de la V162 (7 niveaux) rouverts sans perte.
+- Non vérifié : tablette, relecture par un enseignant. Enseignement moral et civique, arts plastiques, musique et EPS non comparés en détail à leur programme.
+
+## V162 — publiée le 28 décembre 2026 (site public : 12 suites sans échec), testée sur la tablette
 - CM2 comparé au programme officiel du cycle 3 (français et mathématiques) : 16 notions, 87 séries et 16 leçons de plus (62 notions, 280 séries, 2 240 exercices par passage).
 - Notions, séries et leçons ajoutées à la suite : identifiants, numéros et scores existants inchangés, aucun nouveau champ enregistré. Les dessins ne sont jamais enregistrés.
 - Code : bloc « V162 » juste avant la ligne qui prépare les séries (`exerciseNotions.forEach(n=>n.series.forEach(s=>{s.items=…`) : `cm2Fig` (dessins), nouveaux tirages dans `cm2Gen`, séries. Leçons ajoutées à la fin de `cm2AdditionalLessons`.
 - Tests Chromium en local : nouveau `tests/cm2b.test.js` 9/9 (55 tirages refaits à part, à partir du texte ou du dessin), et toutes les autres suites sans échec. `tests/erreurs.test.js` adapté : une question avec dessin est refaite avec six nouveaux dessins. Profil CM2 de la V161 rouvert sans perte.
-- Non vérifié : tablette, relecture par un enseignant.
+- Validée par la famille (« Testé, tout fonctionne »).
+- Non vérifié : relecture par un enseignant.
 
 ## V161 — publiée le 28 décembre 2026 (site public : 11 suites sans échec), testée sur la tablette
 - CP comparé au programme officiel (français et mathématiques) : 125 séries et 14 leçons de plus (426 séries, 109 leçons), 3 nouveaux thèmes.
@@ -139,12 +147,12 @@
 - `index.html` : toute l'application.
 - `CHANGELOG.md` : détail des changements ; `docs/DIAGNOSTIC_V142.md` : diagnostic, déploiement.
 - `docs/MATRICE_TESTS_V142.md` : matrice PASS / FAIL / NON TESTÉ.
-- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `cp`, `crawl`, `matrice`, `audit-niveau`).
+- `tests/` : scripts Playwright (`profiles`, `parent`, `sidebar`, `lessons`, `monkey`, `dictation`, `niveaux`, `exercices`, `lecture`, `ateliers`, `cp`, `cp2`, `cp3`, `ce1`, `cm1`, `cm2b`, `erreurs`, `crawl`, `matrice`, `audit-niveau`).
 
 ## Prochaine étape exacte
 1. À partir du 30 décembre 2026 : vérifier sur la tablette que les points réussis reviennent bien « à revérifier ».
 2. Après quelques jours d'usage, voir si les causes repérées et les exercices proposés sont justes, et ajuster.
-3. « Mes erreurs » pour les autres niveaux (CE2, CM1, collège) : seulement sur demande (il faudrait d'abord y créer des exercices).
-4. Publier la V162 après accord, puis l'essayer sur la tablette (dessins, séries à écouter). Comparer les autres matières et les autres niveaux au programme : seulement sur demande.
+3. « Mes erreurs » pour les autres niveaux (CE2, collège) : seulement sur demande (il faudrait d'abord y créer des exercices).
+4. Publier la V163 après accord, puis l'essayer sur la tablette avec un profil CM1 (exercices, dessins, textes à écouter, « Mes erreurs »). Comparer les autres matières et les autres niveaux au programme : seulement sur demande.
 5. Toujours à vérifier pour la V146 : espace parent et dossier annuel d'un enfant qui n'est pas en CM2.
-Retour arrière : `index.html` de la V161 (commit 8b95457 sur `main`) ; les données des enfants ne sont pas touchées.
+Retour arrière : `index.html` de la V162 (commit f740f98 sur `main`) ; les données des enfants ne sont pas touchées.
