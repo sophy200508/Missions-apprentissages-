@@ -1,7 +1,11 @@
 # Journal des modifications — Mission École
 
-## À publier avec la prochaine version
+## V164 — dossier annuel bloqué depuis le 1er janvier (1er janvier 2027)
 
+- Dossier annuel : la date de début proposée était le 1er septembre de l'année en cours, donc dans le futur de janvier à août. L'application répondait « La date de début doit précéder la date de fin » et le dossier ne s'ouvrait pas. Elle propose maintenant le 1er septembre de l'année scolaire en cours.
+- Dossier annuel imprimé : les barres de la colonne « Progression » sortaient vides, elles s'impriment.
+- « Mes erreurs » : au-delà des trois premiers points, « à revérifier aujourd'hui » n'était pas signalé ; il l'est, avec un bouton « Vérifier ».
+- Nouveau `tests/calendrier.test.js` : horloge avancée, application fermée puis rouverte, tablette simulée à l'heure de Paris.
 - CM1, « Arrondir » : la question ne porte plus jamais sur un nombre déjà rond (« Arrondis 69 000 au millier »).
 
 ## V163 — CM1 comparé aux programmes officiels, exercices et « Mes erreurs » (28 décembre 2026)
