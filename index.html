@@ -222,7 +222,7 @@ label.rubricRow{display:flex;align-items:center;gap:12px;padding:9px;border-bott
 <body>
 <div class="app">
 <header>
- <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 163</div></div></div>
+ <div class="logo"><div class="logoMark" id="logoMark">🚀</div><div><h1>MISSION CM2</h1><div class="subtitle">Parcours scolaire du CP à la 3e • Version 164</div></div></div>
  <div class="stats"><div class="stat">⭐ <span id="xp">0</span> XP</div><div class="stat">🏅 <span id="done">0</span> leçons</div><button id="parentAccessButton" type="button" class="btn secondary" onclick="window.openFamilyManagement()">👨‍👩‍👧 Parents</button></div>
 </header>
 <section class="hero">
@@ -267,11 +267,11 @@ label.rubricRow{display:flex;align-items:center;gap:12px;padding:9px;border-bott
 <div class="sectionTitle" style="margin-top:20px">Tes trophées</div><div class="badgeGrid" id="badges"><span class="tiny">Termine une leçon pour gagner ton premier trophée.</span></div></aside>
 <main class="main" id="main"><div class="empty">Chargement de tes missions…</div></main>
 </div>
-<footer>Mission École V163 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
+<footer>Mission École V164 • Application éducative autonome • Gestion familiale locale • Progression enregistrée sur cet appareil • Pense à exporter régulièrement ta sauvegarde</footer>
 </div>
 <script>
 // Version unique de l'application : à modifier ici, dans l'en-tête et dans le pied de page.
-const APP_VERSION="163";
+const APP_VERSION="164";
 const courses = [
 { id:"fr",name:"Français",icon:"📖",lessons:[
 {title:"Les classes grammaticales",level:"Fondamentaux",goal:"Reconnaître la nature des mots.",body:[["À quoi sert la grammaire ?","Chaque mot appartient à une classe grammaticale. Pour trouver sa classe, observe son rôle dans la phrase."],["Les principales classes","Le nom désigne une personne, un animal, une chose ou une idée. Le déterminant accompagne le nom. L'adjectif précise le nom. Le verbe exprime une action ou un état. Le pronom remplace souvent un nom. L'adverbe précise un verbe, un adjectif ou un autre adverbe. La préposition introduit un complément. La conjonction relie des mots ou des propositions."],["Astuce","Cherche d'abord le verbe, puis le nom autour duquel le groupe nominal est construit."]],example:"Dans « Les petits oiseaux chantent doucement », « Les » est un déterminant, « petits » un adjectif, « oiseaux » un nom, « chantent » un verbe et « doucement » un adverbe.",quiz:[["Dans « La voiture rouge roule », quel mot est le verbe ?",["voiture","rouge","roule"],2,"« Roule » exprime l'action : c'est le verbe."],["Dans « un grand arbre », quelle est la nature de « grand » ?",["Nom","Adjectif","Déterminant"],1,"« Grand » donne une précision sur le nom arbre : c'est un adjectif."],["Quel mot remplace un nom ?",["Le pronom","La préposition","L'adverbe"],0,"Un pronom peut remplacer un nom : il, elle, nous…"]]},
@@ -3947,6 +3947,8 @@ function exportEvidenceCSV(){
  a.href=url;a.download="mission-cm2-carnet-travaux-"+localDateValue()+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
+// V164 — de janvier à août, l'année scolaire a commencé le 1er septembre de l'année d'avant.
+function schoolYearStartV164(d=new Date()){return (d.getMonth()<8?d.getFullYear()-1:d.getFullYear())+"-09-01";}
 function showIEFReport(){
  currentLesson=null;
  const profile=state.familyProfile||{};
@@ -3956,7 +3958,7 @@ function showIEFReport(){
  <div class="parentPanel"><h3>Informations du dossier</h3><div class="weeklyForm">
  <div><label for="iefLearner">Prénom de l'enfant</label><input id="iefLearner" maxlength="80" value="${escapeHTML(profile.learnerName||"")}" placeholder="Prénom"></div>
  <div><label for="iefParent">Parent / responsable</label><input id="iefParent" maxlength="100" value="${escapeHTML(profile.parentNote||"")}" placeholder="Nom du parent (facultatif)"></div>
- <div><label for="iefStart">Début de la période</label><input id="iefStart" type="date" value="${new Date().getFullYear()}-09-01"></div>
+ <div><label for="iefStart">Début de la période</label><input id="iefStart" type="date" value="${schoolYearStartV164()}"></div>
  <div><label for="iefEnd">Fin de la période</label><input id="iefEnd" type="date" value="${today}"></div>
  <div class="wide"><label for="iefSummary">Bilan général / observations du parent</label><textarea id="iefSummary" rows="4" maxlength="2000" placeholder="Évolutions constatées, intérêts développés, points d'appui, besoins de poursuite…">${escapeHTML(profile.parentNote||"")}</textarea></div>
  <div class="wide"><label><input id="iefIncludeAttachments" type="checkbox" checked> Inclure les aperçus des pièces jointes image dans le dossier</label></div>
@@ -4006,7 +4008,7 @@ function generateIEFReport(){
  h1{font-size:23pt;margin:0 0 6px;color:#15264b}h2{font-size:16pt;margin:24px 0 9px;border-bottom:2px solid #dce4f2;padding-bottom:5px;color:#213b68}h3{font-size:12pt;margin:13px 0 5px}
  p{margin:4px 0 8px}.muted{color:#5d687b;font-size:9pt}.cover{padding:24px 0 18px;border-bottom:3px solid #314e82}.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.pill{background:#edf2fa;padding:6px 9px;border-radius:6px}
  table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:9.5pt}th,td{border:1px solid #d5dce8;padding:6px;text-align:left;vertical-align:top}th{background:#edf2fa}
- .bar{height:8px;background:#e6eaf1;border-radius:10px;overflow:hidden}.bar>i{display:block;height:100%;background:#4567a5}
+ .bar{height:8px;background:#e6eaf1;border-radius:10px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar>i{display:block;height:100%;background:#4567a5}
  .subject{margin:10px 0;padding:8px;border:1px solid #dce2ec;border-radius:7px;break-inside:avoid}
  .evidence{border:1px solid #dce2ec;padding:9px;margin:8px 0;border-radius:7px;break-inside:avoid}
  .evidence img{max-width:180px;max-height:140px;object-fit:contain;display:block;margin-top:6px}
@@ -9583,7 +9585,7 @@ Object.assign(cm2Gen,{
  c1pr:()=>cm1Conjugate("pr"),c1im:()=>cm1Conjugate("im"),c1fu:()=>cm1Conjugate("fu"),c1pc:()=>cm1Conjugate("pc"),c1pcetre:()=>cm1Conjugate("pc",v=>v.aux==="être"),c1mixte:()=>cm1Conjugate(cm2Pick(["pr","im","fu","pc"])),
  c1reco(){for(;;){const T=["pr","im","fu","pc"],v=cm2Pick(cm1Verbs),t=cm2Pick(T),p=cm2Rand(2,5),f=cm2Form(v,t,p);if(T.some(o=>o!==t&&cm2Form(v,o,p)===f))continue;const s=["","","Il","Nous","Vous","Ils"][p];return [`« ${s} ${f} ${v.c}. » À quel temps est le verbe ?`,[cm2Tenses[t],...cm2Shuffle(T.filter(o=>o!==t)).slice(0,2).map(o=>cm2Tenses[o])],`« ${s} ${f} » : verbe ${v.inf}, au ${cm2Tenses[t]}.`.replace("au imparfait","à l'imparfait")];}},
  c1inf(){const v=cm2Pick(cm1Verbs),t=cm2Pick(["pr","im","fu","pc"]),p=cm2Rand(2,5),s=["","","Elle","Nous","Vous","Ils"][p],f=cm2Form(v,t,p,p===2);return [`Quel est l'infinitif du verbe dans « ${s} ${f} ${v.c}. » ?`,v.inf,"Dis : « Il faut… » devant le verbe. Au passé composé, cherche le verbe qui dit l'action, pas l'auxiliaire.",`Il faut ${v.inf} : le verbe est ${v.inf}.`];},
- c1arrondint:()=>cm1Until("arrondint",r=>!r[0].includes(" "+r[1]+" à")),
+ c1arrondint:()=>cm1Until("arrondint",r=>!r[0].includes(" "+r[1]+" ")),
  c1neg:()=>cm1Until("negcomp",r=>!r[2].startsWith("Au plus-que-parfait")&&!(r[3]||"").startsWith("Au plus-que-parfait")&&!/partir|parti/.test(r[0]+r[1])&&!(/ne… plus/.test(r[0])&&/passé composé/.test(r[2]+(r[3]||"")))),
  c1radical:()=>cm1Until("radical",()=>true),
  c1sujet(){for(;;){const [s,p,inf,c,why]=cm2Pick(cm2SubjectBank),v=cm1Verbs.find(x=>x.inf===inf);if(!v)continue;const t=cm2Pick(["pr","im","fu"]);return [`Accorde le verbe ${inf} (${cm2Tenses[t]}) : « ${s} … ${c}. »`,cm2Form(v,t,p),"Demande « qui est-ce qui ? » et cherche le nom principal du sujet.",`${why} : ${cm2Form(v,t,p)}.`];}},
@@ -10987,7 +10989,7 @@ function showMistakes(){
  $("main").innerHTML=`<div class="mainTop"><div><div class="eyebrow">Entraînement ${level}</div><h2>🛠️ Mes erreurs</h2><p class="tiny">${open.length} à travailler • ${wait.length} à revérifier plus tard • ${fixed} corrigée${fixed>1?"s":""}</p></div><button class="smallBtn" onclick="${cp?"showCPExercises()":"showExerciseHub()"}">Tous les exercices</button></div>
  ${level?`<div class="callout"><strong>Comment ça marche ?</strong> Se tromper, c'est normal. Choisis un point : l'application te donne d'autres exercices du même genre. Si tu réussis, elle te le redemande trois jours plus tard, pour être sûr que c'est bien retenu.</div>`:`<div class="callout">Cet outil existe pour le CP, le CE1, le CM1 et le CM2.</div>`}
  ${open.length?`<h3 style="margin:20px 0 10px">À travailler maintenant</h3>${open.slice(0,3).map(mistakeCardHTML).join("")}`:level?`<div class="callout"><strong>🎉 Rien à corriger pour le moment.</strong></div>`:""}
- ${open.length>3?`<h3 style="margin:20px 0 10px">Ensuite</h3><div class="lessonGrid">${open.slice(3).map(o=>`<article class="lessonCard mistakeNext"><div class="eyebrow">${escapeHTML(o.i.sub)}</div><h3>${o.i.icon} ${escapeHTML(o.i.title)}</h3><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${o.e.n} erreur${o.e.n>1?"s":""}</span><button class="btn" onclick="startMistakes('${o.key}')">M'entraîner →</button></div></article>`).join("")}</div>`:""}
+ ${open.length>3?`<h3 style="margin:20px 0 10px">Ensuite</h3><div class="lessonGrid">${open.slice(3).map(o=>`<article class="lessonCard mistakeNext"><div class="eyebrow">${escapeHTML(o.i.sub)}${o.status==="check"?" • à revérifier aujourd'hui":""}</div><h3>${o.i.icon} ${escapeHTML(o.i.title)}</h3><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny">${o.e.n} erreur${o.e.n>1?"s":""}</span><button class="btn" onclick="startMistakes('${o.key}')">${o.status==="check"?"Vérifier":"M'entraîner"} →</button></div></article>`).join("")}</div>`:""}
  ${level==="CM2"?mistakeReadingHTML():""}
  ${wait.length?`<h3 style="margin:20px 0 10px">Bientôt corrigées</h3>${wait.map(o=>`<div class="example" style="margin:8px 0">${o.i.icon} ${escapeHTML(o.i.title)} — à revérifier le ${mistakeDate(o.e.due)}</div>`).join("")}`:""}`;
  scrollToMainView();

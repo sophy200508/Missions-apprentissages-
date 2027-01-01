@@ -1,5 +1,13 @@
 # Journal des modifications — Mission École
 
+## V164 — dossier annuel bloqué depuis le 1er janvier (1er janvier 2027)
+
+- Dossier annuel : la date de début proposée était le 1er septembre de l'année en cours, donc dans le futur de janvier à août. L'application répondait « La date de début doit précéder la date de fin » et le dossier ne s'ouvrait pas. Elle propose maintenant le 1er septembre de l'année scolaire en cours.
+- Dossier annuel imprimé : les barres de la colonne « Progression » sortaient vides, elles s'impriment.
+- « Mes erreurs » : au-delà des trois premiers points, « à revérifier aujourd'hui » n'était pas signalé ; il l'est, avec un bouton « Vérifier ».
+- Nouveau `tests/calendrier.test.js` : horloge avancée, application fermée puis rouverte, tablette simulée à l'heure de Paris.
+- CM1, « Arrondir » : la question ne porte plus jamais sur un nombre déjà rond (« Arrondis 69 000 au millier »).
+
 ## V163 — CM1 comparé aux programmes officiels, exercices et « Mes erreurs » (28 décembre 2026)
 
 CM1 comparé aux programmes officiels du cycle 3 : [français](https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf), [mathématiques](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf), [histoire-géographie](https://www.education.gouv.fr/sites/default/files/document/annexe-4-programme-d-histoire-geographie-cycle-3-516779.pdf), [sciences et technologie](https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-de-sciences-et-technologie-du-cycle-3-519023.pdf), [anglais](https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2012%20du%2019%20mars%202026-481193.pdf).
